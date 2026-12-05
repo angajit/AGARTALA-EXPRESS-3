@@ -3,19 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Tripppp! — Agartala</title>
+  <title>Tripppp! — Premium Drinks. Delivered.</title>
   <style>
     :root {
       --bg: #000000;
-      --bg-2: #0A0A0D;
-      --card: #111115;
-      --card-2: #18181E;
+      --bg-2: #0C0C10;
+      --card: #141419;
+      --card-2: #1C1C23;
       --text: #FFFFFF;
       --muted: #8E8E98;
-      --line: rgba(255,255,255,0.09);
+      --line: rgba(255,255,255,0.08);
       --accent: #FFD000;
       --accent-ink: #000000;
-      --amber: #FBBF24;
       --red: #FF4D4F;
       --red-bg: rgba(255,77,79,0.14);
       --green: #22C55E;
@@ -24,111 +23,134 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif; }
     html, body { width: 100%; max-width: 100vw; overflow-x: hidden; background: var(--bg); color: var(--text); min-height: 100vh; }
-    body { padding-bottom: 104px; }
+    body { padding-bottom: 96px; }
     input, select, textarea { font-size: 16px !important; }
 
-    /* Official Tripppp! Logo */
+    /* Splash Screen */
+    .splash { position: fixed; inset: 0; background: #000; z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; transition: opacity 0.35s ease; }
+    .splash.hide { opacity: 0; pointer-events: none; }
+    .splash-bar { width: 140px; height: 3px; background: #1E1E24; border-radius: 99px; overflow: hidden; margin-top: 26px; }
+    .splash-fill { height: 100%; width: 0%; background: var(--accent); animation: splashLoad 0.85s ease forwards; }
+    @keyframes splashLoad { to { width: 100%; } }
+
+    /* Crisp Official Logo */
     .tripppp-logo { display: inline-flex; align-items: center; user-select: none; }
-    .tripppp-logo svg { height: 32px; width: auto; display: block; }
-    .tripppp-logo.lg svg { height: 44px; }
-    .tripppp-logo.sm svg { height: 24px; }
+    .tripppp-logo img { height: 30px; width: auto; display: block; object-fit: contain; }
+    .tripppp-logo svg { height: 30px; width: auto; display: block; }
+    .tripppp-logo.lg img, .tripppp-logo.lg svg { height: 46px; }
+    .tripppp-logo.sm img, .tripppp-logo.sm svg { height: 24px; }
 
     /* Top Header */
-    .top-bar { padding: 14px 16px 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--bg); position: sticky; top: 0; z-index: 40; }
-    .signin-pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--accent); background: rgba(255,208,0,0.06); color: #FFF; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .signin-pill.ok { background: rgba(255,208,0,0.16); color: var(--accent); }
+    .top-bar { padding: 16px 18px 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: rgba(0,0,0,0.92); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 40; }
+    .user-circle { width: 38px; height: 38px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--card); color: #FFF; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .user-circle.ok { border-color: var(--accent); color: var(--accent); background: rgba(255,208,0,0.1); }
 
-    .loc-bar { padding: 2px 16px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .loc-bar { padding: 4px 18px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .loc-btn { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: none; color: #FFF; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .loc-pin { color: var(--accent); font-size: 15px; }
-
-    .search-wrap { padding: 0 16px 12px; position: relative; }
-    .search-wrap input { width: 100%; padding: 13px 16px 13px 42px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: #FFF; font-weight: 500; }
+    .search-wrap { padding: 0 18px 16px; position: relative; }
+    .search-wrap input { width: 100%; padding: 13px 16px 13px 44px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: #FFF; font-weight: 500; }
     .search-wrap input:focus { outline: none; border-color: var(--accent); }
-    .search-icon { position: absolute; left: 32px; top: 50%; transform: translateY(-65%); color: var(--muted); font-size: 15px; pointer-events: none; }
+    .search-icon { position: absolute; left: 34px; top: 50%; transform: translateY(-65%); color: var(--muted); font-size: 15px; pointer-events: none; }
 
-    /* Views & Layout */
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px 14px; display: flex; flex-direction: column; gap: 18px; }
+    /* Spacious Container */
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 18px 20px; display: flex; flex-direction: column; gap: 22px; }
     .view { display: none; width: 100%; overflow-x: hidden; }
     .view.active { display: block; }
 
-    /* Auto-Scrolling Hero Carousel */
-    .hero-carousel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 4px; }
+    /* Hero Carousel */
+    .hero-carousel { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; }
     .hero-carousel::-webkit-scrollbar { display: none; }
-    .hero-slide { flex: 0 0 100%; scroll-snap-align: center; position: relative; min-height: 174px; border-radius: 22px; border: 1px solid var(--line); overflow: hidden; background: #0B0B0E; display: flex; align-items: center; padding: 20px; }
+    .hero-slide { flex: 0 0 100%; scroll-snap-align: center; position: relative; min-height: 178px; border-radius: 22px; border: 1px solid var(--line); overflow: hidden; background: #0C0C10; display: flex; align-items: center; padding: 22px; }
     .hero-slide img { position: absolute; right: 0; top: 0; width: 58%; height: 100%; object-fit: cover; opacity: 0.92; mask-image: linear-gradient(90deg, transparent 0%, #000 38%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%); }
     .hero-content { position: relative; z-index: 2; max-width: 62%; }
     .hero-h { font-size: 23px; font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; font-style: italic; }
     .hero-h span { color: var(--accent); display: block; }
-    .hero-cta { margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 99px; border: 1.5px solid var(--accent); background: rgba(0,0,0,0.6); color: #FFF; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: -10px; }
+    .hero-cta { margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 99px; border: 1.5px solid var(--accent); background: rgba(0,0,0,0.65); color: #FFF; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
     .c-dot { width: 6px; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.2); transition: all 0.25s; }
     .c-dot.active { width: 18px; background: var(--accent); }
 
     /* Section Header */
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .sec-head h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .sec-head h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
     .sec-link { font-size: 12px; font-weight: 700; color: var(--accent); background: none; border: none; cursor: pointer; }
 
-    /* Popular Categories Photo Tiles */
-    .cat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-    .cat-tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px 4px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; transition: border-color 0.15s; }
+    /* 4x2 Categories Grid (Matches Mockup) */
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .cat-tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; transition: border-color 0.15s; }
     .cat-tile.active { border-color: var(--accent); background: rgba(255,208,0,0.08); }
-    .cat-tile img { width: 42px; height: 42px; object-fit: cover; border-radius: 10px; background: #000; }
+    .cat-tile img { width: 46px; height: 46px; object-fit: cover; border-radius: 11px; background: #0A0A0D; }
     .cat-tile span { font-size: 11px; font-weight: 600; color: #D4D4D8; }
     .cat-tile.active span { color: var(--accent); font-weight: 800; }
 
-    /* Promo Banner Card (Matches Mockup) */
-    .promo-card { background: linear-gradient(135deg, #15151B 0%, #0D0D11 100%); border: 1px solid var(--line); border-radius: 20px; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
-    .promo-left { display: flex; align-items: center; gap: 12px; }
+    /* Promo Card */
+    .promo-card { background: linear-gradient(135deg, #16161D 0%, #0E0E13 100%); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+    .promo-left { display: flex; align-items: center; gap: 14px; }
     .promo-bolt { font-size: 26px; color: var(--accent); line-height: 1; }
-    .promo-title { font-size: 17px; font-weight: 800; }
+    .promo-title { font-size: 16px; font-weight: 800; }
     .promo-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .promo-code-box { border-left: 1px solid var(--line); padding-left: 12px; }
-    .promo-pill { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 7px 11px; text-align: left; }
+    .promo-pill { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; text-align: left; }
     .promo-pill small { display: block; font-size: 9px; color: var(--muted); }
     .promo-pill strong { font-size: 13px; color: var(--accent); letter-spacing: 0.6px; }
 
-    /* Product Cards (Horizontal Luxury Layout like Mockup) */
-    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    /* Spacious Product Cards */
+    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (min-width: 720px) { .prod-grid { grid-template-columns: repeat(3, 1fr); } }
-    .p-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 12px 10px; display: flex; gap: 8px; align-items: center; position: relative; }
+    .p-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
     .p-card.oos { opacity: 0.4; }
-    .p-img-wrap { width: 58px; height: 96px; flex-shrink: 0; border-radius: 12px; overflow: hidden; background: #070709; display: flex; align-items: center; justify-content: center; }
+    .p-img-wrap { width: 100%; height: 118px; border-radius: 14px; overflow: hidden; background: #09090C; position: relative; }
     .p-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .p-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
-    .p-name { font-size: 13px; font-weight: 700; line-height: 1.25; color: #FFF; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .p-size-pill { display: inline-block; align-self: flex-start; background: var(--card-2); border: 1px solid var(--line); color: var(--muted); font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
-    .p-foot { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-top: 2px; }
-    .p-price { font-size: 15px; font-weight: 800; color: #FFF; }
-    .btn-plus { width: 30px; height: 30px; border-radius: 9px; border: none; background: var(--accent); color: var(--accent-ink); font-size: 18px; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .stepper { display: inline-flex; align-items: center; background: var(--accent); color: var(--accent-ink); border-radius: 9px; overflow: hidden; }
-    .stepper button { width: 24px; height: 28px; border: none; background: transparent; color: var(--accent-ink); font-size: 15px; font-weight: 900; cursor: pointer; }
-    .stepper span { min-width: 18px; text-align: center; font-size: 12px; font-weight: 900; }
+    .p-size-pill { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.78); border: 1px solid var(--line); color: #FFF; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+    .p-name { font-size: 13px; font-weight: 700; line-height: 1.3; color: #FFF; min-height: 34px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .p-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .p-price { font-size: 16px; font-weight: 800; color: #FFF; }
+    .p-mrp { font-size: 11px; color: var(--muted); text-decoration: line-through; margin-left: 4px; }
+    .btn-plus { width: 32px; height: 32px; border-radius: 10px; border: none; background: var(--accent); color: var(--accent-ink); font-size: 19px; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .stepper { display: inline-flex; align-items: center; background: var(--accent); color: var(--accent-ink); border-radius: 10px; overflow: hidden; }
+    .stepper button { width: 26px; height: 30px; border: none; background: transparent; color: var(--accent-ink); font-size: 15px; font-weight: 900; cursor: pointer; }
+    .stepper span { min-width: 20px; text-align: center; font-size: 12px; font-weight: 900; }
 
-    /* Floating Pill Bottom Nav (Matches Mockup) */
-    .bottom-nav { position: fixed; bottom: 14px; left: 14px; right: 14px; max-width: 520px; margin: 0 auto; background: rgba(18,18,22,0.92); backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 99px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 10px; z-index: 60; box-shadow: 0 16px 40px rgba(0,0,0,0.8); }
-    .nav-btn { background: transparent; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 700; cursor: pointer; position: relative; padding: 4px 0; }
+    /* Clean Docked Bottom Navigation (No Overlap) */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(12,12,16,0.96); backdrop-filter: blur(18px); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); z-index: 60; }
+    .nav-btn { background: transparent; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; cursor: pointer; position: relative; }
     .nav-btn.active { color: var(--accent); }
-    .nav-btn.active::after { content: ""; position: absolute; bottom: -2px; width: 26px; height: 2.5px; border-radius: 99px; background: var(--accent); }
-    .nav-ico { font-size: 17px; line-height: 1; }
-    .nav-badge { position: absolute; top: 0; right: 22%; background: var(--accent); color: var(--accent-ink); font-size: 10px; font-weight: 900; min-width: 17px; height: 17px; border-radius: 99px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
+    .nav-ico { font-size: 18px; line-height: 1; }
+    .nav-badge { position: absolute; top: -3px; right: 24%; background: var(--accent); color: var(--accent-ink); font-size: 10px; font-weight: 900; min-width: 17px; height: 17px; border-radius: 99px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
 
-    /* Premium Backend Headers & Cards */
-    .pro-hero { background: linear-gradient(180deg, #121218 0%, #000 100%); border-bottom: 1px solid var(--line); padding: 18px 16px; }
+    /* Account Menu List (Matches Mockup) */
+    .menu-list { display: flex; flex-direction: column; gap: 8px; }
+    .menu-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: #FFF; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .menu-row span:last-child { color: var(--muted); }
+
+    /* Vertical Order Timeline (Matches Mockup) */
+    .v-timeline { display: flex; flex-direction: column; gap: 14px; margin: 14px 0; padding-left: 10px; border-left: 2px solid var(--line); }
+    .v-step { position: relative; padding-left: 16px; }
+    .v-step::before { content: ""; position: absolute; left: -17px; top: 3px; width: 12px; height: 12px; border-radius: 99px; background: var(--card-2); border: 2px solid var(--muted); }
+    .v-step.done::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 10px rgba(255,208,0,0.4); }
+    .v-step strong { font-size: 13px; display: block; color: var(--muted); }
+    .v-step.done strong { color: #FFF; }
+    .v-step small { font-size: 11px; color: var(--muted); }
+
+    /* Star Rating */
+    .stars { display: flex; gap: 8px; justify-content: center; margin: 12px 0; }
+    .star-btn { font-size: 32px; background: none; border: none; color: #333; cursor: pointer; transition: transform 0.12s; }
+    .star-btn.on { color: var(--accent); transform: scale(1.1); }
+
+    /* Shared UI Components */
+    .pro-hero { background: linear-gradient(180deg, #121218 0%, #000 100%); border-bottom: 1px solid var(--line); padding: 18px 18px; }
     .pro-hero-top { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .role-tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); background: rgba(255,208,0,0.1); border: 1px solid rgba(255,208,0,0.28); padding: 3px 9px; border-radius: 99px; margin-bottom: 6px; }
 
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
-    .sec-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+    .sec-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 12px; }
     .kpi .k-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .kpi .k-val { font-size: 21px; font-weight: 900; margin-top: 4px; }
+    .kpi .k-val { font-size: 20px; font-weight: 900; margin-top: 4px; }
 
-    .btn { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-2); color: #FFF; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn { padding: 11px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-2); color: #FFF; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-gold { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 900; }
@@ -137,67 +159,64 @@
     .btn-sm { padding: 7px 11px; font-size: 11px; border-radius: 9px; }
     .btn-full { width: 100%; }
 
-    .field { margin-bottom: 10px; }
+    .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .field input, .field select, .field textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; font-weight: 500; background: var(--bg-2); color: #FFF; }
+    .field input, .field select, .field textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; font-weight: 500; background: var(--bg-2); color: #FFF; }
     .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
 
-    .sub-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .sub-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
     .sub-tabs::-webkit-scrollbar { display: none; }
-    .a-tab { flex: 0 0 auto; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .a-tab { flex: 0 0 auto; padding: 8px 15px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
     .a-tab.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 900; }
 
-    .order-item { border: 1px solid var(--line); border-radius: 14px; padding: 13px; margin-bottom: 10px; background: var(--bg-2); }
+    .order-item { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; background: var(--bg-2); }
     .order-item:last-child { margin-bottom: 0; }
     .badge { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: var(--card-2); color: #FFF; text-transform: uppercase; }
     .badge.ok { background: rgba(255,208,0,0.16); color: var(--accent); }
     .badge.err { background: var(--red-bg); color: var(--red); }
     .badge.grn { background: var(--green-bg); color: var(--green); }
 
-    .dry-notice { background: linear-gradient(135deg, rgba(255,208,0,0.12), rgba(255,255,255,0.03)); border: 1px solid rgba(255,208,0,0.35); color: #FFF; padding: 13px 15px; border-radius: 16px; font-size: 12px; line-height: 1.5; display: none; }
+    .dry-notice { background: linear-gradient(135deg, rgba(255,208,0,0.12), rgba(255,255,255,0.03)); border: 1px solid rgba(255,208,0,0.35); color: #FFF; padding: 14px 16px; border-radius: 16px; font-size: 12px; line-height: 1.5; display: none; }
     .dry-notice strong { color: var(--accent); display: block; font-size: 13px; margin-bottom: 2px; }
-    .surge-strip { background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.3); color: var(--amber); padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 700; display: none; }
-    .meter-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; }
-    .meter-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+    .surge-strip { background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.3); color: #FBBF24; padding: 11px 14px; border-radius: 12px; font-size: 12px; font-weight: 700; display: none; }
+    .meter-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+    .meter-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; margin-bottom: 7px; }
     .meter-track { height: 5px; background: var(--card-2); border-radius: 99px; overflow: hidden; }
     .meter-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s; }
     .meter-fill.warn { background: var(--red); }
 
-    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 12px; }
-    .step { font-size: 10px; text-align: center; padding: 7px 2px; border-radius: 8px; background: var(--card-2); color: var(--muted); font-weight: 700; }
-    .step.done { background: var(--accent); color: var(--accent-ink); font-weight: 900; }
-    .otp-strip { margin-top: 10px; padding: 10px 12px; background: var(--card); border: 1px dashed var(--accent); border-radius: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
-    .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; gap: 10px; background: var(--bg-2); }
-    .pay-box { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; background: var(--bg-2); }
+    .otp-strip { margin-top: 12px; padding: 11px 14px; background: var(--card); border: 1px dashed var(--accent); border-radius: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; gap: 10px; background: var(--bg-2); }
+    .pay-box { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; background: var(--bg-2); }
     .pay-box.selected { border-color: var(--accent); background: rgba(255,208,0,0.08); }
     .pay-box.disabled { opacity: 0.45; }
 
-    /* Auth Gate (Backend Portals) */
+    /* Auth Gate */
     .auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at 50% 0%, rgba(255,208,0,0.12), #000 55%); }
-    .auth-card { background: var(--card); border: 1px solid var(--line); width: 100%; max-width: 380px; border-radius: 22px; padding: 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.8); }
+    .auth-card { background: var(--card); border: 1px solid var(--line); width: 100%; max-width: 380px; border-radius: 22px; padding: 26px; }
     .auth-card h2 { font-size: 20px; font-weight: 800; margin: 12px 0 4px; }
     .auth-card p { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
 
-    /* Centered Fast-Animated Modals */
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.82); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 120; animation: fadeInBg 0.14s ease-out; }
+    /* Centered Modals */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.84); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 120; animation: fadeInBg 0.14s ease-out; }
     @keyframes fadeInBg { from { opacity: 0; } to { opacity: 1; } }
-    .sheet { background: var(--card); border: 1px solid var(--line); width: 100%; max-width: 440px; border-radius: 24px; padding: 20px; max-height: 86vh; overflow-y: auto; box-shadow: 0 24px 64px rgba(0,0,0,0.85); animation: popModal 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+    .sheet { background: var(--card); border: 1px solid var(--line); width: 100%; max-width: 440px; border-radius: 24px; padding: 22px; max-height: 86vh; overflow-y: auto; box-shadow: 0 24px 64px rgba(0,0,0,0.85); animation: popModal 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
     @keyframes popModal { from { opacity: 0; transform: scale(0.92) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .sheet.wide { max-width: 680px; }
-    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
     .sheet-head h3 { font-size: 17px; font-weight: 800; }
     .close-x { width: 32px; height: 32px; border-radius: 99px; border: 1px solid var(--line); background: var(--card-2); color: #FFF; font-weight: 700; cursor: pointer; }
-    .bill-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin: 5px 0; }
+    .bill-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin: 6px 0; }
     .bill-tot { display: flex; justify-content: space-between; font-size: 16px; font-weight: 900; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 8px; color: #FFF; }
 
-    /* Order Confirmation Animation */
-    .anim-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.95); backdrop-filter: blur(12px); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 200; color: #FFF; text-align: center; padding: 24px; }
-    .anim-circle { width: 84px; height: 84px; border-radius: 99px; background: var(--accent); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 18px rgba(255,208,0,0.16); animation: popIn 0.38s cubic-bezier(0.175,0.885,0.32,1.275); }
+    /* Order Confirmation Overlay */
+    .anim-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.96); backdrop-filter: blur(12px); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 200; color: #FFF; text-align: center; padding: 24px; }
+    .anim-circle { width: 84px; height: 84px; border-radius: 99px; background: var(--green); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 18px rgba(34,197,94,0.16); animation: popIn 0.38s cubic-bezier(0.175,0.885,0.32,1.275); }
     @keyframes popIn { 0% { transform: scale(0.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
     .anim-check { stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawCheck 0.45s 0.2s forwards ease-out; }
     @keyframes drawCheck { to { stroke-dashoffset: 0; } }
 
-    /* A4 Invoice Styling */
+    /* A4 Invoice */
     .a4-doc { background: #FFF; border-radius: 10px; padding: 20px; color: #0F172A; font-size: 12px; line-height: 1.5; }
     .a4-doc table { width: 100%; border-collapse: collapse; }
     .a4-doc th, .a4-doc td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #E2E8F0; color: #0F172A; }
@@ -217,23 +236,33 @@
 </head>
 <body>
 
-  <!-- ORDER CONFIRMATION ANIMATION -->
+  <!-- SPLASH SCREEN -->
+  <div id="splashScreen" class="splash">
+    <div class="tripppp-logo lg" data-logo></div>
+    <div style="font-size:13px;color:var(--muted);font-style:italic;">Premium Drinks. Delivered.</div>
+    <div class="splash-bar"><div class="splash-fill"></div></div>
+  </div>
+
+  <!-- ORDER PLACED SCREEN -->
   <div id="orderAnimOverlay" class="anim-overlay">
-    <div class="tripppp-logo lg" style="margin-bottom:20px;" data-logo></div>
     <div class="anim-circle">
       <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
-        <path class="anim-check" d="M10 22L18 30L33 13" stroke="#000000" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="anim-check" d="M10 22L18 30L33 13" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <h2 style="margin-top:20px;font-size:22px;font-weight:900;">Order Confirmed!</h2>
+    <h2 style="margin-top:22px;font-size:24px;font-weight:900;">Order Placed!</h2>
     <p id="animSub" style="margin-top:6px;font-size:13px;color:var(--muted);"></p>
+    <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:280px;margin-top:24px;">
+      <button class="btn btn-gold btn-full" onclick="orderAnimOverlay.style.display='none';switchCustNav('orders')">Track Order</button>
+      <button class="btn btn-full" onclick="orderAnimOverlay.style.display='none'">Continue Shopping</button>
+    </div>
   </div>
 
   <!-- WELCOME OFFER POPUP -->
   <div id="welcomeOfferModal" class="modal-bg">
     <div class="sheet" style="text-align:center;border-color:rgba(255,208,0,0.4);">
       <div class="tripppp-logo sm" style="margin-bottom:10px;" data-logo></div>
-      <div style="font-size:36px;color:var(--accent);margin:6px 0;">⚡</div>
+      <div style="font-size:34px;color:var(--accent);margin:6px 0;">⚡</div>
       <h3 style="font-size:22px;font-weight:900;">Flat ₹50 Off Your Drop</h3>
       <p style="font-size:13px;color:var(--muted);margin:6px 0 16px;">Plus complimentary Peanut Masala Chakna on your first Tripppp! order in Agartala.</p>
       <div style="background:var(--bg-2);border:1px dashed var(--accent);border-radius:12px;padding:10px;margin-bottom:16px;">
@@ -249,30 +278,31 @@
   <section id="view-customer" class="view">
     <div class="top-bar">
       <div class="tripppp-logo" data-logo></div>
-      <button id="profileBtn" class="signin-pill" onclick="openAccountModal()"><span>👤</span><span id="profileBtnTxt">Sign In</span></button>
+      <button id="profileBtn" class="user-circle" onclick="switchCustNav('account')">👤</button>
     </div>
 
-    <div class="loc-bar">
-      <button class="loc-btn" onclick="openStorePickerModal()">
-        <span class="loc-pin">📍</span>
-        <span id="activeStoreLbl">Agartala • Battala Fine Spirits</span>
-        <span style="color:var(--muted);font-size:12px;">▾</span>
-      </button>
-      <span id="uiEta" style="font-size:11px;font-weight:700;color:var(--accent);">18 MINS</span>
+    <div id="custHeaderSub">
+      <div class="loc-bar">
+        <button class="loc-btn" onclick="openStorePickerModal()">
+          <span style="color:var(--accent);">📍</span>
+          <span id="activeStoreLbl">Agartala • Battala Fine Spirits</span>
+          <span style="color:var(--muted);font-size:12px;">▾</span>
+        </button>
+        <span id="uiEta" style="font-size:11px;font-weight:800;color:var(--accent);">18 MINS</span>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="text" placeholder="Search whisky, beer, rum, vodka, mixers..." oninput="renderCustomer()" />
+      </div>
     </div>
 
-    <div class="search-wrap" id="custSearchWrap">
-      <span class="search-icon">⌕</span>
-      <input id="searchInput" type="text" placeholder="Search whisky, beer, rum, vodka, mixers..." oninput="renderCustomer()" />
-    </div>
-
-    <!-- Home Tab -->
+    <!-- TAB 1: HOME -->
     <div id="cust-sec-home" class="wrap">
       <div id="dryDayNotice" class="dry-notice"></div>
       <div id="surgeStrip" class="surge-strip"></div>
       <div id="activeOrderCard" class="card" style="display:none;"></div>
 
-      <!-- Auto-Scrolling Hero Banner Carousel -->
+      <!-- Hero Carousel -->
       <div>
         <div id="heroCarousel" class="hero-carousel">
           <div class="hero-slide">
@@ -283,7 +313,7 @@
             </div>
           </div>
           <div class="hero-slide">
-            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80" alt="Nightlife" />
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80" alt="Beer" />
             <div class="hero-content">
               <div class="hero-h">Chilled Beers.<span>In 18 Mins.</span></div>
               <button class="hero-cta" onclick="selectedCat='Beer';renderCustomer();document.getElementById('prodGrid').scrollIntoView({behavior:'smooth'})">Explore Beer →</button>
@@ -297,36 +327,32 @@
             </div>
           </div>
         </div>
-        <div class="carousel-dots" style="margin-top:8px;">
-          <span class="c-dot active" data-dot="0"></span>
-          <span class="c-dot" data-dot="1"></span>
-          <span class="c-dot" data-dot="2"></span>
+        <div class="carousel-dots">
+          <span class="c-dot active" data-dot="0"></span><span class="c-dot" data-dot="1"></span><span class="c-dot" data-dot="2"></span>
         </div>
       </div>
 
-      <!-- Popular Categories -->
+      <!-- 4x2 Categories -->
       <div>
         <div class="sec-head">
-          <h3>Popular Categories</h3>
+          <h3>Categories</h3>
           <button class="sec-link" onclick="selectedCat='All';renderCustomer()">See All →</button>
         </div>
         <div id="catGrid" class="cat-grid"></div>
       </div>
 
-      <!-- Featured Promo Banner -->
-      <div id="featuredPromoCard" class="promo-card" onclick="applyFeaturedPromo()">
+      <!-- Featured Promo Card -->
+      <div class="promo-card" onclick="applyFeaturedPromo()">
         <div class="promo-left">
           <div class="promo-bolt">⚡</div>
           <div>
             <div class="promo-title" id="fpTitle">Flat ₹50 Off</div>
-            <div class="promo-sub" id="fpSub">on your first order</div>
+            <div class="promo-sub">on your first order</div>
           </div>
         </div>
-        <div class="promo-code-box">
-          <div class="promo-pill">
-            <small>Use Code</small>
-            <strong id="fpCode">TRIP50</strong>
-          </div>
+        <div class="promo-pill">
+          <small>Use Code</small>
+          <strong id="fpCode">TRIP50</strong>
         </div>
       </div>
 
@@ -339,7 +365,7 @@
         <div class="meter-track"><div id="mlFill" class="meter-fill"></div></div>
       </div>
 
-      <!-- Top Picks / Product Grid -->
+      <!-- Top Picks -->
       <div>
         <div class="sec-head">
           <h3 id="prodSecTitle">Top Picks for You</h3>
@@ -349,20 +375,29 @@
       </div>
     </div>
 
-    <!-- Orders Tab -->
-    <div id="cust-sec-orders" class="wrap" style="display:none;">
-      <div class="card">
-        <div class="sec-title"><span>My Orders & A4 Bills</span></div>
-        <div id="custOrdersTabBody"></div>
+    <!-- TAB 2: MY ORDERS (WITH FILTERS + RIDER RATING) -->
+    <div id="cust-sec-orders" class="wrap" style="display:none;padding-top:12px;">
+      <div class="sec-head" style="margin-bottom:0;"><h3>My Orders</h3></div>
+      <div class="sub-tabs">
+        <button class="a-tab active" data-ofilt="all" onclick="setOrderFilter('all')">All</button>
+        <button class="a-tab" data-ofilt="ongoing" onclick="setOrderFilter('ongoing')">Ongoing</button>
+        <button class="a-tab" data-ofilt="delivered" onclick="setOrderFilter('delivered')">Delivered</button>
+        <button class="a-tab" data-ofilt="cancelled" onclick="setOrderFilter('cancelled')">Cancelled</button>
       </div>
+      <div id="custOrdersTabBody"></div>
     </div>
 
-    <!-- Floating Pill Bottom Navigation -->
+    <!-- TAB 3: ACCOUNT PAGE (MATCHES MOCKUP) -->
+    <div id="cust-sec-account" class="wrap" style="display:none;padding-top:12px;">
+      <div id="accPageBody"></div>
+    </div>
+
+    <!-- CLEAN DOCKED BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-cnav="home" onclick="switchCustNav('home')"><span class="nav-ico">⌂</span><span>Home</span></button>
       <button class="nav-btn" data-cnav="orders" onclick="switchCustNav('orders')"><span class="nav-ico">☰</span><span>Orders</span></button>
       <button class="nav-btn" data-cnav="cart" onclick="openCartModal()"><span class="nav-ico">🛒</span><span id="navCartBadge" class="nav-badge">0</span><span>Cart</span></button>
-      <button class="nav-btn" data-cnav="more" onclick="openMoreModal()"><span class="nav-ico">•••</span><span>More</span></button>
+      <button class="nav-btn" data-cnav="account" onclick="switchCustNav('account')"><span class="nav-ico">👤</span><span>Account</span></button>
     </nav>
   </section>
 
@@ -378,78 +413,44 @@
         <button class="btn btn-gold btn-full" onclick="loginPortal('store')">Unlock Store Tablet</button>
       </div>
     </div>
-
     <div id="storeApp" style="display:none;">
-      <div class="pro-hero">
-        <div class="pro-hero-top">
-          <div>
-            <span class="role-tag">MERCHANT CONSOLE</span>
-            <div style="font-size:20px;font-weight:800;" id="storeNameHead">Store Console</div>
-            <div style="font-size:12px;color:var(--muted);" id="storeLicSub"></div>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button id="storeOpenBtn" class="btn btn-sm" onclick="toggleCurrentStoreOpen()">OPEN</button>
-            <button class="btn btn-sm" onclick="logoutPortal('store')">Lock</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="wrap" style="padding-top:14px;">
+      <div class="pro-hero"><div class="pro-hero-top">
+        <div><span class="role-tag">MERCHANT CONSOLE</span><div style="font-size:20px;font-weight:800;" id="storeNameHead">Store Console</div><div style="font-size:12px;color:var(--muted);" id="storeLicSub"></div></div>
+        <div style="display:flex;gap:8px;"><button id="storeOpenBtn" class="btn btn-sm" onclick="toggleCurrentStoreOpen()">OPEN</button><button class="btn btn-sm" onclick="logoutPortal('store')">Lock</button></div>
+      </div></div>
+      <div class="wrap" style="padding-top:16px;">
         <div class="kpi-grid">
           <div class="kpi"><div class="k-lbl">Pending</div><div class="k-val" id="stKpiPend">0</div></div>
           <div class="kpi"><div class="k-lbl">In Transit</div><div class="k-val" id="stKpiAct">0</div></div>
-          <div class="kpi"><div class="k-lbl">Delivered Sales</div><div class="k-val" id="stKpiRev" style="color:var(--accent);">₹0</div></div>
+          <div class="kpi"><div class="k-lbl">Sales</div><div class="k-val" id="stKpiRev" style="color:var(--accent);">₹0</div></div>
         </div>
-
         <div class="sub-tabs">
           <button class="a-tab active" data-sttab="live" onclick="switchStoreTab('live')">Live Orders</button>
-          <button class="a-tab" data-sttab="history" onclick="switchStoreTab('history')">Order History & Bills</button>
+          <button class="a-tab" data-sttab="history" onclick="switchStoreTab('history')">History & Bills</button>
           <button class="a-tab" data-sttab="stock" onclick="switchStoreTab('stock')">Inventory</button>
-          <button class="a-tab" data-sttab="offers" onclick="switchStoreTab('offers')">Store Offers</button>
+          <button class="a-tab" data-sttab="offers" onclick="switchStoreTab('offers')">Offers</button>
         </div>
-
-        <div id="sttab-live" class="grid-2">
-          <div class="card"><div class="sec-title">Incoming Orders</div><div id="stPendingList"></div></div>
-          <div class="card"><div class="sec-title">Active Dispatch</div><div id="stActiveList"></div></div>
-        </div>
-
-        <div id="sttab-history" class="card" style="display:none;">
-          <div class="sec-title">All Store Orders & A4 Invoices</div>
-          <div id="stHistoryList"></div>
-        </div>
-
+        <div id="sttab-live" class="grid-2"><div class="card"><div class="sec-title">Incoming Orders</div><div id="stPendingList"></div></div><div class="card"><div class="sec-title">Active Dispatch</div><div id="stActiveList"></div></div></div>
+        <div id="sttab-history" class="card" style="display:none;"><div class="sec-title">All Store Orders & A4 Bills</div><div id="stHistoryList"></div></div>
         <div id="sttab-stock" class="grid-2" style="display:none;">
           <div class="card">
             <div class="sec-title" id="stProdFormTitle">Add New Product</div>
             <input type="hidden" id="stEditProdId" />
-            <div class="field"><label>Category</label><select id="stPCat"><option>Whisky</option><option>Beer</option><option>Rum</option><option>Vodka</option><option>Mixers</option></select></div>
+            <div class="field"><label>Category</label><select id="stPCat"><option>Whisky</option><option>Beer</option><option>Rum</option><option>Vodka</option><option>Wine</option><option>Mixers</option></select></div>
             <div class="field"><label>Product Name</label><input id="stPName" placeholder="e.g., Jameson Irish Whiskey" /></div>
-            <div class="grid-2">
-              <div class="field"><label>Size Label</label><input id="stPSize" placeholder="750 ml" /></div>
-              <div class="field"><label>Volume (ml)</label><input id="stPMl" type="number" value="750" /></div>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>Price (₹)</label><input id="stPPrice" type="number" placeholder="950" /></div>
-              <div class="field"><label>MRP (₹)</label><input id="stPMrp" type="number" placeholder="1050" /></div>
-            </div>
-            <div class="field"><label>Stock Units</label><input id="stPStock" type="number" value="15" /></div>
-            <div style="display:flex;gap:8px;">
-              <button class="btn btn-gold" style="flex:1;" onclick="saveStoreProduct()">Save Product</button>
-              <button id="stCancelEditBtn" class="btn" style="display:none;" onclick="resetStoreProdForm()">Cancel</button>
-            </div>
+            <div class="grid-2"><div class="field"><label>Size</label><input id="stPSize" placeholder="750 ml" /></div><div class="field"><label>Volume (ml)</label><input id="stPMl" type="number" value="750" /></div></div>
+            <div class="grid-2"><div class="field"><label>Price (₹)</label><input id="stPPrice" type="number" placeholder="950" /></div><div class="field"><label>MRP (₹)</label><input id="stPMrp" type="number" placeholder="1050" /></div></div>
+            <div class="field"><label>Stock</label><input id="stPStock" type="number" value="15" /></div>
+            <div style="display:flex;gap:8px;"><button class="btn btn-gold" style="flex:1;" onclick="saveStoreProduct()">Save Product</button><button id="stCancelEditBtn" class="btn" style="display:none;" onclick="resetStoreProdForm()">Cancel</button></div>
           </div>
           <div class="card"><div class="sec-title">Store Inventory</div><div id="stStockList" style="max-height:520px;overflow-y:auto;"></div></div>
         </div>
-
         <div id="sttab-offers" class="grid-2" style="display:none;">
           <div class="card">
             <div class="sec-title">Create Store Offer</div>
-            <div class="field"><label>Offer Title</label><input id="ofTitle" placeholder="e.g., Weekend Flat ₹50 Off" /></div>
-            <div class="field"><label>Promo Code</label><input id="ofCode" placeholder="e.g., SAVE50" style="text-transform:uppercase;" /></div>
-            <div class="grid-2">
-              <div class="field"><label>Type</label><select id="ofType"><option value="flat">Flat ₹ Off</option><option value="pct">Percentage % Off</option></select></div>
-              <div class="field"><label>Value</label><input id="ofVal" type="number" placeholder="50" /></div>
-            </div>
+            <div class="field"><label>Title</label><input id="ofTitle" placeholder="Flat ₹50 Off" /></div>
+            <div class="field"><label>Code</label><input id="ofCode" placeholder="SAVE50" style="text-transform:uppercase;" /></div>
+            <div class="grid-2"><div class="field"><label>Type</label><select id="ofType"><option value="flat">Flat ₹</option><option value="pct">% Off</option></select></div><div class="field"><label>Value</label><input id="ofVal" type="number" placeholder="50" /></div></div>
             <div class="field"><label>Min Order (₹)</label><input id="ofMin" type="number" value="500" /></div>
             <button class="btn btn-gold btn-full" onclick="addStoreOffer()">+ Publish Offer</button>
           </div>
@@ -471,47 +472,32 @@
         <button class="btn btn-gold btn-full" onclick="loginPortal('rider')">Go Online</button>
       </div>
     </div>
-
     <div id="riderApp" style="display:none;">
-      <div class="pro-hero">
-        <div class="pro-hero-top">
-          <div>
-            <span class="role-tag">DELIVERY PARTNER</span>
-            <div style="font-size:20px;font-weight:800;" id="riderNameHead">Rider Console</div>
-            <div style="font-size:12px;color:var(--muted);" id="riderBikeSub"></div>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button id="riderDutyBtn" class="btn btn-sm btn-green" onclick="toggleRiderDuty()">ONLINE</button>
-            <button class="btn btn-sm" onclick="logoutPortal('rider')">Lock</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="wrap" style="padding-top:14px;">
+      <div class="pro-hero"><div class="pro-hero-top">
+        <div><span class="role-tag">DELIVERY PARTNER</span><div style="font-size:20px;font-weight:800;" id="riderNameHead">Rider Console</div><div style="font-size:12px;color:var(--muted);" id="riderBikeSub"></div></div>
+        <div style="display:flex;gap:8px;"><button id="riderDutyBtn" class="btn btn-sm btn-green" onclick="toggleRiderDuty()">ONLINE</button><button class="btn btn-sm" onclick="logoutPortal('rider')">Lock</button></div>
+      </div></div>
+      <div class="wrap" style="padding-top:16px;">
         <div class="kpi-grid">
           <div class="kpi"><div class="k-lbl">Completed</div><div class="k-val" id="rdDone">0</div></div>
           <div class="kpi"><div class="k-lbl">Earnings</div><div class="k-val" id="rdEarn" style="color:var(--accent);">₹0</div></div>
-          <div class="kpi"><div class="k-lbl">Rate / Order</div><div class="k-val" id="rdRate">₹40</div></div>
+          <div class="kpi"><div class="k-lbl">Rating</div><div class="k-val" id="rdRating" style="color:var(--accent);">★ 5.0</div></div>
         </div>
-
         <div class="card" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
-          <div style="font-size:12px;font-weight:700;">Current Zone (GPS Ranking):</div>
+          <div style="font-size:12px;font-weight:700;">Current Zone:</div>
           <select id="riderZoneSel" onchange="updateRiderZone(this.value)" style="padding:6px 10px;border:1px solid var(--line);border-radius:10px;font-weight:700;background:var(--bg-2);color:#FFF;">
             <option value="Battala">Battala</option><option value="GB Bazar">GB Bazar</option><option value="Kaman Chowmuhani">Kaman Chowmuhani</option><option value="Math Chowmuhani">Math Chowmuhani</option><option value="Krishnanagar">Krishnanagar</option>
           </select>
         </div>
-
         <div class="sub-tabs">
           <button class="a-tab active" data-rdtab="active" onclick="switchRiderTab('active')">Active & Pickups</button>
-          <button class="a-tab" data-rdtab="history" onclick="switchRiderTab('history')">Delivery History</button>
+          <button class="a-tab" data-rdtab="history" onclick="switchRiderTab('history')">History & Ratings</button>
         </div>
-
         <div id="rdtab-active" style="display:flex;flex-direction:column;gap:14px;">
           <div id="rdActiveWrap" class="card" style="display:none;"><div class="sec-title">Active Delivery</div><div id="rdActiveBox"></div></div>
           <div class="card"><div class="sec-title"><span>Nearby Pickups</span><span class="badge ok">Live GPS</span></div><div id="rdAvailList"></div></div>
         </div>
-
-        <div id="rdtab-history" class="card" style="display:none;"><div class="sec-title">Completed Deliveries</div><div id="rdHistoryList"></div></div>
+        <div id="rdtab-history" class="card" style="display:none;"><div class="sec-title">Completed Deliveries & Customer Ratings</div><div id="rdHistoryList"></div></div>
       </div>
     </div>
   </section>
@@ -527,23 +513,16 @@
         <button class="btn btn-gold btn-full" onclick="loginPortal('admin')">Unlock Master HQ</button>
       </div>
     </div>
-
     <div id="adminApp" style="display:none;">
-      <div class="pro-hero">
-        <div class="pro-hero-top">
-          <div>
-            <span class="role-tag">SUPER ADMIN HQ</span>
-            <div class="tripppp-logo sm" data-logo></div>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
-            <button class="btn btn-sm btn-gold" onclick="forceSyncUpload()">↑ Sync & Upload</button>
-            <button id="adminDryBtn" class="btn btn-sm" onclick="toggleDryDay()">Dry Day: OFF</button>
-            <button class="btn btn-sm" onclick="logoutPortal('admin')">Lock</button>
-          </div>
+      <div class="pro-hero"><div class="pro-hero-top">
+        <div><span class="role-tag">SUPER ADMIN HQ</span><div class="tripppp-logo sm" data-logo></div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+          <button class="btn btn-sm btn-gold" onclick="forceSyncUpload()">↑ Sync & Upload</button>
+          <button id="adminDryBtn" class="btn btn-sm" onclick="toggleDryDay()">Dry Day: OFF</button>
+          <button class="btn btn-sm" onclick="logoutPortal('admin')">Lock</button>
         </div>
-      </div>
-
-      <div class="wrap" style="padding-top:14px;">
+      </div></div>
+      <div class="wrap" style="padding-top:16px;">
         <div class="sub-tabs">
           <button class="a-tab active" data-atab="orders" onclick="switchAdminTab('orders')">Orders</button>
           <button class="a-tab" data-atab="customers" onclick="switchAdminTab('customers')">Customers CRM</button>
@@ -556,168 +535,112 @@
           <button class="a-tab" data-atab="settings" onclick="switchAdminTab('settings')">Frontend & Fees</button>
         </div>
 
-        <div id="atab-orders" class="card">
-          <div class="sec-title"><span>Live Orders & Status Control</span><button class="btn btn-sm btn-red" onclick="clearAllOrders()">Clear Orders</button></div>
-          <div id="admOrdersList"></div>
-        </div>
-
+        <div id="atab-orders" class="card"><div class="sec-title"><span>Live Orders</span><button class="btn btn-sm btn-red" onclick="clearAllOrders()">Clear Orders</button></div><div id="admOrdersList"></div></div>
         <div id="atab-customers" class="card" style="display:none;">
-          <div class="sec-title"><span>Customer Directory & Account Control</span><span id="admCustCount" class="badge ok">0 Users</span></div>
-          <div class="field"><input id="admCustSearch" type="text" placeholder="Search by User ID (TRP-XXXX), Name, Phone, Address, or Status..." oninput="renderAdmin()" /></div>
+          <div class="sec-title"><span>Customer CRM</span><span id="admCustCount" class="badge ok">0 Users</span></div>
+          <div class="field"><input id="admCustSearch" type="text" placeholder="Search User ID, Name, Phone, Address, Status..." oninput="renderAdmin()" /></div>
           <div id="admCustomersList"></div>
         </div>
-
         <div id="atab-coupons" class="grid-2" style="display:none;">
           <div class="card">
-            <div class="sec-title"><span>Generate Global Coupon</span><button class="btn btn-sm" onclick="genRandomCoupon()">Random Code</button></div>
-            <div class="field"><label>Coupon Code</label><input id="cpCode" placeholder="e.g., TRIP50" style="text-transform:uppercase;" /></div>
-            <div class="field"><label>Title</label><input id="cpTitle" placeholder="e.g., Flat ₹50 Off Any Store" /></div>
-            <div class="grid-2">
-              <div class="field"><label>Type</label><select id="cpType"><option value="flat">Flat ₹ Off</option><option value="pct">Percentage % Off</option></select></div>
-              <div class="field"><label>Value</label><input id="cpVal" type="number" placeholder="50" /></div>
-            </div>
+            <div class="sec-title"><span>Generate Coupon</span><button class="btn btn-sm" onclick="genRandomCoupon()">Random</button></div>
+            <div class="field"><label>Code</label><input id="cpCode" placeholder="TRIP50" style="text-transform:uppercase;" /></div>
+            <div class="field"><label>Title</label><input id="cpTitle" placeholder="Flat ₹50 Off" /></div>
+            <div class="grid-2"><div class="field"><label>Type</label><select id="cpType"><option value="flat">Flat ₹</option><option value="pct">% Off</option></select></div><div class="field"><label>Value</label><input id="cpVal" type="number" placeholder="50" /></div></div>
             <div class="field"><label>Min Order (₹)</label><input id="cpMin" type="number" value="400" /></div>
-            <button class="btn btn-gold btn-full" onclick="addGlobalCoupon()">+ Generate & Publish</button>
+            <button class="btn btn-gold btn-full" onclick="addGlobalCoupon()">+ Publish Coupon</button>
           </div>
           <div class="card"><div class="sec-title">Global Coupons</div><div id="admCouponsList"></div></div>
         </div>
-
         <div id="atab-credits" class="grid-2" style="display:none;">
           <div class="card">
             <div class="sec-title">Issue Credit Note</div>
-            <div class="field"><label>Customer Phone or User ID</label><input id="cnPhone" placeholder="10-digit phone or TRP-XXXX" /></div>
-            <div class="field"><label>Order ID (Optional)</label><input id="cnOrder" placeholder="e.g., TRP-4821" /></div>
+            <div class="field"><label>Phone or User ID</label><input id="cnPhone" placeholder="Phone or TRP-XXXX" /></div>
+            <div class="field"><label>Order ID (Optional)</label><input id="cnOrder" placeholder="TRP-4821" /></div>
             <div class="field"><label>Amount (₹)</label><input id="cnAmt" type="number" placeholder="100" /></div>
-            <div class="field"><label>Reason</label><input id="cnReason" placeholder="e.g., Refund for damaged seal" /></div>
+            <div class="field"><label>Reason</label><input id="cnReason" placeholder="Refund / Credit" /></div>
             <button class="btn btn-gold btn-full" onclick="issueCreditNote()">+ Issue Credit Note</button>
           </div>
           <div class="card"><div class="sec-title">Credit Notes Ledger</div><div id="admCreditsList"></div></div>
         </div>
-
         <div id="atab-stock" class="grid-2" style="display:none;">
           <div class="card">
-            <div class="sec-title">Add New Product</div>
+            <div class="sec-title">Add Product</div>
             <div class="field"><label>Store</label><select id="npShop"></select></div>
-            <div class="field"><label>Category</label><select id="npCat"><option>Whisky</option><option>Beer</option><option>Rum</option><option>Vodka</option><option>Mixers</option></select></div>
-            <div class="field"><label>Product Name</label><input id="npName" placeholder="e.g., Jameson Irish Whiskey" /></div>
-            <div class="grid-2">
-              <div class="field"><label>Size</label><input id="npSize" placeholder="750 ml" /></div>
-              <div class="field"><label>Volume (ml)</label><input id="npMl" type="number" value="750" /></div>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>Price (₹)</label><input id="npPrice" type="number" placeholder="950" /></div>
-              <div class="field"><label>MRP (₹)</label><input id="npMrp" type="number" placeholder="1050" /></div>
-            </div>
+            <div class="field"><label>Category</label><select id="npCat"><option>Whisky</option><option>Beer</option><option>Rum</option><option>Vodka</option><option>Wine</option><option>Mixers</option></select></div>
+            <div class="field"><label>Name</label><input id="npName" placeholder="Product Name" /></div>
+            <div class="grid-2"><div class="field"><label>Size</label><input id="npSize" placeholder="750 ml" /></div><div class="field"><label>ml</label><input id="npMl" type="number" value="750" /></div></div>
+            <div class="grid-2"><div class="field"><label>Price</label><input id="npPrice" type="number" placeholder="950" /></div><div class="field"><label>MRP</label><input id="npMrp" type="number" placeholder="1050" /></div></div>
             <div class="field"><label>Stock</label><input id="npStock" type="number" value="15" /></div>
             <button class="btn btn-gold btn-full" onclick="addProduct()">+ Add Product</button>
           </div>
-          <div class="card">
-            <div class="sec-title">Per-Shop & Global Stock</div>
-            <div class="field"><select id="admStockFilter" onchange="renderAdmin()"></select></div>
-            <div id="admProdList" style="max-height:480px;overflow-y:auto;"></div>
-          </div>
+          <div class="card"><div class="sec-title">Stock Control</div><div class="field"><select id="admStockFilter" onchange="renderAdmin()"></select></div><div id="admProdList" style="max-height:480px;overflow-y:auto;"></div></div>
         </div>
-
         <div id="atab-shops" class="grid-2" style="display:none;">
-          <div class="card">
-            <div class="sec-title">Onboard Merchant</div>
-            <div class="field"><label>Shop Name</label><input id="nsName" placeholder="e.g., Math Chowmuhani Spirits" /></div>
-            <div class="field"><label>Area</label><input id="nsArea" placeholder="e.g., Math Chowmuhani, Agartala" /></div>
-            <div class="field"><label>License No.</label><input id="nsLic" placeholder="e.g., TR/EX/WT/088" /></div>
-            <div class="grid-2">
-              <div class="field"><label>Lat</label><input id="nsLat" type="number" step="0.001" value="23.832" /></div>
-              <div class="field"><label>Lng</label><input id="nsLng" type="number" step="0.001" value="91.286" /></div>
-            </div>
-            <button class="btn btn-gold btn-full" onclick="addShop()">+ Onboard Store</button>
-          </div>
-          <div class="card"><div class="sec-title">Onboarded Stores</div><div id="admShopsList"></div></div>
+          <div class="card"><div class="sec-title">Onboard Store</div><div class="field"><label>Name</label><input id="nsName" /></div><div class="field"><label>Area</label><input id="nsArea" /></div><div class="field"><label>License</label><input id="nsLic" /></div><div class="grid-2"><div class="field"><label>Lat</label><input id="nsLat" type="number" step="0.001" value="23.832" /></div><div class="field"><label>Lng</label><input id="nsLng" type="number" step="0.001" value="91.286" /></div></div><button class="btn btn-gold btn-full" onclick="addShop()">+ Onboard Store</button></div>
+          <div class="card"><div class="sec-title">Stores</div><div id="admShopsList"></div></div>
         </div>
-
         <div id="atab-riders" class="grid-2" style="display:none;">
-          <div class="card">
-            <div class="sec-title">Onboard Rider</div>
-            <div class="field"><label>Name</label><input id="nrName" placeholder="e.g., Bikram Deb" /></div>
-            <div class="field"><label>Bike No.</label><input id="nrBike" placeholder="e.g., TR-01-BM-7721" /></div>
-            <div class="field"><label>Zone</label><input id="nrZone" placeholder="e.g., Battala" /></div>
-            <div class="grid-2">
-              <div class="field"><label>Payout (₹)</label><input id="nrPay" type="number" value="40" /></div>
-              <div class="field"><label>Lat</label><input id="nrLat" type="number" step="0.001" value="23.834" /></div>
-            </div>
-            <button class="btn btn-gold btn-full" onclick="addRider()">+ Add Rider</button>
-          </div>
-          <div class="card"><div class="sec-title">Active Rider Fleet</div><div id="admRidersList"></div></div>
+          <div class="card"><div class="sec-title">Onboard Rider</div><div class="field"><label>Name</label><input id="nrName" /></div><div class="field"><label>Bike</label><input id="nrBike" /></div><div class="field"><label>Zone</label><input id="nrZone" /></div><div class="grid-2"><div class="field"><label>Payout</label><input id="nrPay" type="number" value="40" /></div><div class="field"><label>Lat</label><input id="nrLat" type="number" step="0.001" value="23.834" /></div></div><button class="btn btn-gold btn-full" onclick="addRider()">+ Add Rider</button></div>
+          <div class="card"><div class="sec-title">Riders & Ratings</div><div id="admRidersList"></div></div>
         </div>
-
         <div id="atab-policies" class="card" style="display:none;">
-          <div class="sec-title">Platform Legal & Customer Policies</div>
+          <div class="sec-title">Policies</div>
           <div class="field"><label>Return Policy</label><textarea id="polReturn" rows="4"></textarea></div>
-          <div class="field"><label>Refund & Credit Note Policy</label><textarea id="polRefund" rows="4"></textarea></div>
-          <div class="field"><label>Terms & Excise Compliance</label><textarea id="polTerms" rows="4"></textarea></div>
-          <button class="btn btn-gold btn-full" onclick="savePolicies()">Save & Publish Policies</button>
+          <div class="field"><label>Refund Policy</label><textarea id="polRefund" rows="4"></textarea></div>
+          <div class="field"><label>Terms & Excise</label><textarea id="polTerms" rows="4"></textarea></div>
+          <button class="btn btn-gold btn-full" onclick="savePolicies()">Save Policies</button>
         </div>
-
         <div id="atab-settings" class="card" style="display:none;">
           <div class="sec-title">Frontend & Notifications</div>
+          <div class="grid-2"><div class="field"><label>ETA Label</label><input id="setEta" /></div><div class="field"><label>Accent</label><input id="setAccent" type="color" style="height:44px;padding:4px;" /></div></div>
+          <div class="field"><label>Dry Day Notification</label><input id="setDryMsg" /></div>
+          <div class="sec-title" style="margin-top:12px;">Surcharges</div>
+          <div class="toggle-row"><div><strong>Rain Surge</strong></div><div style="display:flex;gap:8px;align-items:center;"><input id="setRainAmt" type="number" style="width:74px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:#FFF;" /><input id="setRainOn" type="checkbox" style="width:20px;height:20px;accent-color:var(--accent);" /></div></div>
+          <div class="toggle-row"><div><strong>Late Night</strong></div><div style="display:flex;gap:8px;align-items:center;"><input id="setNightAmt" type="number" style="width:74px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:#FFF;" /><input id="setNightOn" type="checkbox" style="width:20px;height:20px;accent-color:var(--accent);" /></div></div>
+          <div class="toggle-row"><input id="setCustomLbl" placeholder="Custom Surcharge" style="flex:1;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:#FFF;" /><div style="display:flex;gap:8px;align-items:center;"><input id="setCustomAmt" type="number" style="width:74px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:#FFF;" /><input id="setCustomOn" type="checkbox" style="width:20px;height:20px;accent-color:var(--accent);" /></div></div>
+          <div class="sec-title" style="margin-top:12px;">Fees, Limits & Support</div>
           <div class="grid-2">
-            <div class="field"><label>ETA Label</label><input id="setEta" /></div>
-            <div class="field"><label>Primary Accent</label><input id="setAccent" type="color" style="height:44px;padding:4px;" /></div>
+            <div class="field"><label>Max COD (₹)</label><input id="setMaxCod" type="number" /></div><div class="field"><label>Max Online (₹)</label><input id="setMaxOnline" type="number" /></div>
+            <div class="field"><label>Delivery Fee</label><input id="setDelFee" type="number" /></div><div class="field"><label>Platform Fee</label><input id="setPlatFee" type="number" /></div>
+            <div class="field"><label>Cups Price</label><input id="setCups" type="number" /></div><div class="field"><label>Chakna Price</label><input id="setChakna" type="number" /></div>
+            <div class="field"><label>Support Phone</label><input id="setSupPhone" /></div><div class="field"><label>Support Email</label><input id="setSupEmail" /></div>
           </div>
-          <div class="field"><label>Dry Day Customer Notification</label><input id="setDryMsg" /></div>
-
-          <div class="sec-title" style="margin-top:14px;">Surcharges</div>
-          <div class="toggle-row">
-            <div><strong>Rain Surge Charge</strong></div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <input id="setRainAmt" type="number" style="width:76px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-weight:700;background:var(--card);color:#FFF;" />
-              <input id="setRainOn" type="checkbox" style="width:20px;height:20px;accent-color:var(--accent);" />
-            </div>
-          </div>
-          <div class="toggle-row">
-            <div><strong>Late Night Charge</strong></div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <input id="setNightAmt" type="number" style="width:76px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-weight:700;background:var(--card);color:#FFF;" />
-              <input id="setNightOn" type="checkbox" style="width:20px;height:20px;accent-color:var(--accent);" />
-            </div>
-          </div>
-          <div class="toggle-row">
-            <div style="flex:1;"><input id="setCustomLbl" placeholder="Custom Surcharge" style="width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-weight:700;background:var(--card);color:#FFF;" /></div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <input id="setCustomAmt" type="number" style="width:76px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-weight:700;background:var(--card);color:#FFF;" />
-              <input id="setCustomOn" type="checkbox" style="width:20px;height:20px;accent-color:var(--accent);" />
-            </div>
-          </div>
-
-          <div class="sec-title" style="margin-top:14px;">Fees, Limits & Support</div>
-          <div class="grid-2">
-            <div class="field"><label>Max COD Limit (₹)</label><input id="setMaxCod" type="number" /></div>
-            <div class="field"><label>Max Online Limit (₹)</label><input id="setMaxOnline" type="number" /></div>
-            <div class="field"><label>Delivery Fee (₹)</label><input id="setDelFee" type="number" /></div>
-            <div class="field"><label>Platform Fee (₹)</label><input id="setPlatFee" type="number" /></div>
-            <div class="field"><label>Cups Price (₹)</label><input id="setCups" type="number" /></div>
-            <div class="field"><label>Chakna Price (₹)</label><input id="setChakna" type="number" /></div>
-            <div class="field"><label>Support Phone</label><input id="setSupPhone" /></div>
-            <div class="field"><label>Support Email</label><input id="setSupEmail" /></div>
-          </div>
-          <div class="field"><label>Firebase Realtime DB URL</label><input id="setFbUrl" /></div>
-
-          <div class="sec-title" style="margin-top:14px;">Portal PINs</div>
-          <div class="grid-2">
-            <div class="field"><label>Store PIN</label><input id="setStorePin" /></div>
-            <div class="field"><label>Rider PIN</label><input id="setRiderPin" /></div>
-            <div class="field"><label>Admin PIN</label><input id="setAdminPin" /></div>
-          </div>
-
-          <div style="display:flex;gap:10px;margin-top:14px;">
-            <button class="btn btn-gold" style="flex:2;" onclick="saveSettings()">Save, Sync & Upload</button>
-            <button class="btn btn-red" style="flex:1;" onclick="resetDemoData()">Reset Default</button>
-          </div>
+          <div class="field"><label>Firebase URL</label><input id="setFbUrl" /></div>
+          <div class="grid-2"><div class="field"><label>Store PIN</label><input id="setStorePin" /></div><div class="field"><label>Rider PIN</label><input id="setRiderPin" /></div><div class="field"><label>Admin PIN</label><input id="setAdminPin" /></div></div>
+          <div style="display:flex;gap:10px;margin-top:12px;"><button class="btn btn-gold" style="flex:2;" onclick="saveSettings()">Save & Sync</button><button class="btn btn-red" style="flex:1;" onclick="resetDemoData()">Reset</button></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== CENTERED POPUP MODALS ==================== -->
-  <!-- Store Picker Modal (Triggered by "Agartala v") -->
+  <!-- ==================== MODALS ==================== -->
+  <!-- Product Detail Modal (Matches Mockup) -->
+  <div id="prodDetailModal" class="modal-bg">
+    <div class="sheet" id="prodDetailBody"></div>
+  </div>
+
+  <!-- Rate Delivery Partner Modal -->
+  <div id="rateRiderModal" class="modal-bg">
+    <div class="sheet" style="text-align:center;">
+      <div class="sheet-head"><h3>Rate Delivery Partner</h3><button class="close-x" onclick="closeModal('rateRiderModal')">✕</button></div>
+      <div id="rateRiderSub" style="font-size:13px;color:var(--muted);"></div>
+      <div class="stars" id="starContainer">
+        <button class="star-btn" onclick="pickStar(1)">★</button><button class="star-btn" onclick="pickStar(2)">★</button>
+        <button class="star-btn" onclick="pickStar(3)">★</button><button class="star-btn" onclick="pickStar(4)">★</button>
+        <button class="star-btn" onclick="pickStar(5)">★</button>
+      </div>
+      <div class="field"><input id="rateNoteIn" placeholder="Add a quick compliment or note (optional)" /></div>
+      <button class="btn btn-gold btn-full" onclick="submitRiderRating()">Submit Rating</button>
+    </div>
+  </div>
+
+  <!-- Vertical Track Order Modal -->
+  <div id="trackModal" class="modal-bg">
+    <div class="sheet" id="trackModalBody"></div>
+  </div>
+
+  <!-- Store Picker Modal -->
   <div id="storePickerModal" class="modal-bg">
     <div class="sheet">
       <div class="sheet-head"><h3>Select Agartala Store</h3><button class="close-x" onclick="closeModal('storePickerModal')">✕</button></div>
@@ -725,31 +648,12 @@
     </div>
   </div>
 
-  <!-- More Menu Modal (Account, Wallet, Help & Policies) -->
-  <div id="moreModal" class="modal-bg">
-    <div class="sheet">
-      <div class="sheet-head"><div class="tripppp-logo sm" data-logo></div><button class="close-x" onclick="closeModal('moreModal')">✕</button></div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <button class="btn btn-gold btn-full" onclick="closeModal('moreModal');openAccountModal()">My Account & Wallet</button>
-        <button class="btn btn-full" onclick="closeModal('moreModal');switchCustNav('orders')">My Orders & A4 Invoices</button>
-        <button class="btn btn-full" onclick="closeModal('moreModal');openHelpModal()">Help, Support & Policies</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Help & Policies Modal -->
   <div id="helpModal" class="modal-bg">
     <div class="sheet">
       <div class="sheet-head"><h3>Help & Policies</h3><button class="close-x" onclick="closeModal('helpModal')">✕</button></div>
-      <div class="grid-2" style="margin-bottom:14px;">
-        <a id="helpCallBtn" href="#" class="btn">Call Support</a>
-        <a id="helpWaBtn" href="#" target="_blank" class="btn btn-gold">WhatsApp Us</a>
-      </div>
-      <div style="background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px;font-size:12px;line-height:1.5;">
-        <strong>Tripppp! Agartala Support</strong><br/>
-        Phone: <span id="helpPhoneTxt"></span><br/>
-        Email: <span id="helpEmailTxt"></span>
-      </div>
+      <div class="grid-2" style="margin-bottom:14px;"><a id="helpCallBtn" href="#" class="btn">Call Support</a><a id="helpWaBtn" href="#" target="_blank" class="btn btn-gold">WhatsApp Us</a></div>
+      <div style="background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px;font-size:12px;line-height:1.5;"><strong>Tripppp! Agartala Support</strong><br/>Phone: <span id="helpPhoneTxt"></span><br/>Email: <span id="helpEmailTxt"></span></div>
       <div class="sub-tabs" style="margin-bottom:12px;">
         <button class="a-tab active" data-poltab="return" onclick="switchPolTab('return')">Return Policy</button>
         <button class="a-tab" data-poltab="refund" onclick="switchPolTab('refund')">Refund Policy</button>
@@ -759,73 +663,51 @@
     </div>
   </div>
 
-  <!-- Customer Account (Centered Popup) -->
+  <!-- Edit Profile / Auth Popup Modal -->
   <div id="accountModal" class="modal-bg">
     <div class="sheet">
       <div class="sheet-head"><div class="tripppp-logo sm" data-logo></div><button class="close-x" onclick="closeModal('accountModal')">✕</button></div>
-
       <div id="accLoggedOut" style="display:none;">
-        <div class="sub-tabs" style="margin-bottom:14px;">
-          <button class="a-tab active" data-authtab="signin" onclick="switchAuthTab('signin')">Sign In</button>
-          <button class="a-tab" data-authtab="signup" onclick="switchAuthTab('signup')">Sign Up</button>
-        </div>
-
+        <div class="sub-tabs" style="margin-bottom:14px;"><button class="a-tab active" data-authtab="signin" onclick="switchAuthTab('signin')">Sign In</button><button class="a-tab" data-authtab="signup" onclick="switchAuthTab('signup')">Create Account</button></div>
         <div id="auth-signin">
           <div class="field"><label>Mobile Number or User ID</label><input id="siIdent" placeholder="10-digit phone or TRP-XXXX" /></div>
           <div class="field"><label>Password</label><input id="siPass" type="password" placeholder="Enter your password" /></div>
           <button class="btn btn-gold btn-full" onclick="customerSignIn()">Sign In</button>
         </div>
-
         <div id="auth-signup" style="display:none;">
           <div class="field"><label>Full Name</label><input id="suName" placeholder="e.g., Rahul Debbarma" /></div>
           <div class="field"><label>Mobile Number</label><input id="suPhone" type="tel" placeholder="10-digit number" /></div>
-          <div class="field"><label>Create Password</label><input id="suPass" type="password" placeholder="Min 4 characters" /></div>
+          <div class="field"><label>Set Password</label><input id="suPass" type="password" placeholder="Min 4 characters" /></div>
           <div class="field"><label>Date of Birth (21+ Required)</label><input id="suDob" type="date" /></div>
           <div class="field"><label>Agartala Delivery Address</label><input id="suAddr" placeholder="House No, Road, Locality, Agartala" /></div>
           <div class="field"><label>Doorstep ID Type</label><select id="suIdType"><option>Driving License</option><option>Voter ID</option><option>Masked Govt ID</option></select></div>
-          <button class="btn btn-gold btn-full" onclick="customerSignUp()">Create Account & Sign In</button>
+          <button class="btn btn-gold btn-full" onclick="customerSignUp()">Sign Up</button>
         </div>
       </div>
-
       <div id="accLoggedIn" style="display:none;">
-        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-color:var(--accent);">
-          <div>
-            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Official User ID</div>
-            <div id="uUserIdDisp" style="font-size:16px;font-weight:900;color:var(--accent);">TRP-0000</div>
-          </div>
-          <span id="uStatusBadge" class="badge ok">ACTIVE</span>
-        </div>
-
-        <div class="sub-tabs" style="margin-bottom:14px;">
-          <button class="a-tab active" data-acctab="profile" onclick="switchAccTab('profile')">Profile</button>
-          <button class="a-tab" data-acctab="wallet" onclick="switchAccTab('wallet')">Wallet & Credits</button>
-        </div>
-
-        <div id="acctab-profile">
-          <div class="field"><label>Full Name</label><input id="uName" /></div>
-          <div class="field"><label>Date of Birth (21+)</label><input id="uDob" type="date" /></div>
-          <div class="field"><label>Mobile Number</label><input id="uPhone" type="tel" disabled style="opacity:0.6;" /></div>
-          <div class="field"><label>Agartala Address</label><input id="uAddr" /></div>
-          <div class="field"><label>Doorstep ID Type</label><select id="uIdType"><option>Driving License</option><option>Voter ID</option><option>Masked Govt ID</option></select></div>
-          <div style="display:flex;gap:8px;margin-top:12px;">
-            <button class="btn btn-gold" style="flex:2;" onclick="saveProfileEdits()">Save Changes</button>
-            <button class="btn btn-red" style="flex:1;" onclick="customerSignOut()">Sign Out</button>
-          </div>
-        </div>
-
-        <div id="acctab-wallet" style="display:none;">
-          <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;border-color:var(--accent);">
-            <div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;">Credit Balance</div><div id="custWalletBal" style="font-size:26px;font-weight:900;color:var(--accent);">₹0</div></div>
-            <span class="badge ok">Usable in Cart</span>
-          </div>
-          <div class="sec-title" style="margin-top:12px;">Credit Notes History</div>
-          <div id="custCreditsList"></div>
-        </div>
+        <div class="field"><label>Full Name</label><input id="uName" /></div>
+        <div class="field"><label>Date of Birth (21+)</label><input id="uDob" type="date" /></div>
+        <div class="field"><label>Mobile Number</label><input id="uPhone" type="tel" disabled style="opacity:0.6;" /></div>
+        <div class="field"><label>Agartala Address</label><input id="uAddr" /></div>
+        <div class="field"><label>Doorstep ID Type</label><select id="uIdType"><option>Driving License</option><option>Voter ID</option><option>Masked Govt ID</option></select></div>
+        <button class="btn btn-gold btn-full" onclick="saveProfileEdits()">Save Profile Changes</button>
       </div>
     </div>
   </div>
 
-  <!-- Super Admin Edit Customer Modal -->
+  <!-- Wallet Modal -->
+  <div id="walletModal" class="modal-bg">
+    <div class="sheet">
+      <div class="sheet-head"><h3>Wallet & Credit Notes</h3><button class="close-x" onclick="closeModal('walletModal')">✕</button></div>
+      <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;border-color:var(--accent);margin-bottom:14px;">
+        <div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;">Available Balance</div><div id="custWalletBal" style="font-size:28px;font-weight:900;color:var(--accent);">₹0</div></div>
+        <span class="badge ok">Usable in Cart</span>
+      </div>
+      <div id="custCreditsList"></div>
+    </div>
+  </div>
+
+  <!-- Admin Edit Customer Modal -->
   <div id="editCustModal" class="modal-bg">
     <div class="sheet">
       <div class="sheet-head"><h3>Edit Customer</h3><button class="close-x" onclick="closeModal('editCustModal')">✕</button></div>
@@ -836,127 +718,96 @@
       <div class="field"><label>DOB</label><input id="ecDob" type="date" /></div>
       <div class="field"><label>Address</label><input id="ecAddr" /></div>
       <div class="field"><label>ID Type</label><select id="ecIdType"><option>Driving License</option><option>Voter ID</option><option>Masked Govt ID</option></select></div>
-      <div class="field"><label>Account Status</label>
-        <select id="ecStatus">
-          <option value="active">Active</option><option value="restricted">Restricted (No Orders)</option>
-          <option value="suspended">Suspended</option><option value="disabled">Disabled</option><option value="blocked">Blocked</option>
-        </select>
-      </div>
-      <button class="btn btn-gold btn-full" onclick="saveAdminCustEdit()">Save & Sync Customer</button>
+      <div class="field"><label>Status</label><select id="ecStatus"><option value="active">Active</option><option value="restricted">Restricted</option><option value="suspended">Suspended</option><option value="disabled">Disabled</option><option value="blocked">Blocked</option></select></div>
+      <button class="btn btn-gold btn-full" onclick="saveAdminCustEdit()">Save & Sync</button>
     </div>
   </div>
 
   <!-- A4 Bill Modal -->
   <div id="invoiceModal" class="modal-bg">
     <div class="sheet wide">
-      <div class="sheet-head"><h3>Order Details & A4 Tax Invoice</h3><button class="close-x" onclick="closeModal('invoiceModal')">✕</button></div>
+      <div class="sheet-head"><h3>A4 Tax Invoice</h3><button class="close-x" onclick="closeModal('invoiceModal')">✕</button></div>
       <div id="invoicePrintArea" class="a4-doc"></div>
-      <div style="display:flex;gap:10px;margin-top:14px;">
-        <button class="btn btn-gold" style="flex:1;" onclick="window.print()">Print / Save A4 PDF</button>
-        <button class="btn" onclick="closeModal('invoiceModal')">Close</button>
-      </div>
+      <div style="display:flex;gap:10px;margin-top:14px;"><button class="btn btn-gold" style="flex:1;" onclick="window.print()">Print / Save A4 PDF</button><button class="btn" onclick="closeModal('invoiceModal')">Close</button></div>
     </div>
   </div>
 
   <!-- Add More Items Modal -->
   <div id="addMoreModal" class="modal-bg">
-    <div class="sheet">
-      <div class="sheet-head"><h3>Add More Items</h3><button class="close-x" onclick="closeModal('addMoreModal')">✕</button></div>
-      <div id="addMoreList"></div>
-    </div>
+    <div class="sheet"><div class="sheet-head"><h3>Add More Items</h3><button class="close-x" onclick="closeModal('addMoreModal')">✕</button></div><div id="addMoreList"></div></div>
   </div>
 
   <!-- Cart & Checkout Modal -->
   <div id="cartModal" class="modal-bg">
     <div class="sheet">
-      <div class="sheet-head"><h3>Your Cart & Checkout</h3><button class="close-x" onclick="closeModal('cartModal')">✕</button></div>
+      <div class="sheet-head"><h3>My Cart & Checkout</h3><button class="close-x" onclick="closeModal('cartModal')">✕</button></div>
       <div id="cartItemsList" style="margin-bottom:12px;"></div>
-
       <div style="border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;">
         <div><div style="font-size:13px;font-weight:700;">Disposable Cups (Pack of 10)</div><div id="cmCupsSub" style="font-size:11px;color:var(--muted);"></div></div>
         <div class="stepper"><button onclick="changeCups(-1)">-</button><span id="cmCupsQty">0</span><button onclick="changeCups(1)">+</button></div>
       </div>
-
       <div style="border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;">
         <div><div style="font-size:13px;font-weight:700;">Peanut Masala Chakna <span id="cmChaknaBadge" class="badge ok">FREE 1st</span></div><div id="cmChaknaSub" style="font-size:11px;color:var(--muted);"></div></div>
         <input type="checkbox" id="chaknaToggle" checked onchange="renderCartModal()" style="width:19px;height:19px;accent-color:var(--accent);" />
       </div>
-
       <div id="walletUseRow" style="display:none;border-top:1px solid var(--line);padding:10px 0;justify-content:space-between;align-items:center;">
-        <div><div style="font-size:13px;font-weight:700;color:var(--accent);">Use Wallet Credit (<span id="cmWalletAvail">₹0</span>)</div><div style="font-size:11px;color:var(--muted);">Deduct from Credit Notes</div></div>
+        <div><div style="font-size:13px;font-weight:700;color:var(--accent);">Use Wallet Credit (<span id="cmWalletAvail">₹0</span>)</div></div>
         <input type="checkbox" id="useWalletToggle" onchange="renderCartModal()" style="width:19px;height:19px;accent-color:var(--accent);" />
       </div>
-
       <div style="border-top:1px solid var(--line);padding:10px 0;display:flex;gap:8px;">
-        <input id="promoInput" placeholder="Enter Store or Tripppp! Coupon" style="flex:1;padding:9px 11px;border:1px solid var(--line);border-radius:10px;text-transform:uppercase;background:var(--bg-2);color:#FFF;" />
+        <input id="promoInput" placeholder="Enter Coupon Code (e.g. TRIP50)" style="flex:1;padding:9px 11px;border:1px solid var(--line);border-radius:10px;text-transform:uppercase;background:var(--bg-2);color:#FFF;" />
         <button class="btn btn-gold btn-sm" onclick="applyPromoCode()">Apply</button>
       </div>
-
       <div style="border-top:1px solid var(--line);padding-top:10px;margin-top:4px;">
         <div class="bill-row"><span>Items Subtotal</span><span id="bSub">₹0</span></div>
         <div class="bill-row"><span>Cups & Chakna</span><span id="bAdd">₹0</span></div>
         <div id="bDiscRow" class="bill-row" style="display:none;color:var(--accent);font-weight:700;"><span>Coupon Discount</span><span id="bDisc">-₹0</span></div>
-        <div id="bWalRow" class="bill-row" style="display:none;color:var(--accent);font-weight:700;"><span>Wallet Credit Used</span><span id="bWal">-₹0</span></div>
+        <div id="bWalRow" class="bill-row" style="display:none;color:var(--accent);font-weight:700;"><span>Wallet Credit</span><span id="bWal">-₹0</span></div>
         <div class="bill-row"><span>Delivery Fee</span><span id="bDel">₹49</span></div>
         <div class="bill-row"><span>Platform Fee</span><span id="bPlat">₹15</span></div>
         <div id="bSurgeRows"></div>
         <div class="bill-tot"><span>Total Payable</span><span id="bTotal">₹0</span></div>
       </div>
-
       <div style="margin-top:12px;">
-        <div class="pay-box selected">
-          <div><strong>Cash on Delivery (COD)</strong><div id="codCapNote" style="font-size:11px;color:var(--muted);">Available up to ₹1,000</div></div>
-          <span class="badge ok">ACTIVE</span>
-        </div>
-        <div class="pay-box disabled">
-          <div><strong>UPI / Online Payment</strong><div id="onlineCapNote" style="font-size:11px;color:var(--muted);">Up to ₹5,000</div></div>
-          <span class="badge">COMING SOON</span>
-        </div>
+        <div class="pay-box selected"><div><strong>Cash on Delivery (COD)</strong><div id="codCapNote" style="font-size:11px;color:var(--muted);"></div></div><span class="badge ok">ACTIVE</span></div>
+        <div class="pay-box disabled"><div><strong>UPI / Online Payment</strong><div id="onlineCapNote" style="font-size:11px;color:var(--muted);"></div></div><span class="badge">COMING SOON</span></div>
         <div id="codWarn" style="display:none;margin-top:8px;padding:9px 11px;background:var(--red-bg);border:1px solid rgba(255,77,79,0.4);border-radius:9px;color:var(--red);font-size:12px;font-weight:700;"></div>
       </div>
-
-      <button id="placeOrderBtn" class="btn btn-gold btn-full" style="margin-top:14px;padding:14px;font-size:14px;" onclick="placeOrder()">Place COD Order</button>
+      <button id="placeOrderBtn" class="btn btn-gold btn-full" style="margin-top:14px;padding:14px;font-size:14px;" onclick="placeOrder()">Place Order</button>
     </div>
   </div>
 
   <script>
-    const TRIPPPP_LOGO_SVG = `<svg viewBox="0 0 280 68" xmlns="http://www.w3.org/2000/svg" aria-label="Tripppp!">
-      <g transform="skewX(-12) translate(10, 0)">
-        <text x="4" y="52" font-family="'Arial Black','SF Pro Display',Impact,sans-serif" font-weight="900" font-size="50" letter-spacing="-2.5" stroke="#000000" stroke-width="8" stroke-linejoin="round" paint-order="stroke fill">
-          <tspan fill="#FFFFFF">Tri</tspan><tspan fill="#FFD000">pppp!</tspan>
-        </text>
-      </g>
-    </svg>`;
+    /* Sharp, Clean Tripppp! Logo (Auto-uses logo.png if uploaded to GitHub, else crisp SVG) */
+    const TRIPPPP_LOGO_HTML = `<img src="logo.png" alt="Tripppp!" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><svg style="display:none;" viewBox="0 0 260 56" xmlns="http://www.w3.org/2000/svg"><text x="6" y="45" font-family="'Arial Black','SF Pro Display',sans-serif" font-weight="900" font-style="italic" font-size="46" letter-spacing="-2.5"><tspan fill="#FFFFFF">Tri</tspan><tspan fill="#FFD000">pppp!</tspan></text></svg>`;
 
+    const FALLBACK_IMG = "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=300&q=80";
     const CAT_PHOTOS = {
       Whisky: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=240&q=80",
       Beer: "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=240&q=80",
       Rum: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=240&q=80",
-      Vodka: "https://images.unsplash.com/photo-1613063042376-2d2b5781960d?auto=format&fit=crop&w=240&q=80",
-      Mixers: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=240&q=80"
+      Vodka: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=240&q=80",
+      Wine: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=240&q=80",
+      Mixers: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=240&q=80",
+      Snacks: "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=240&q=80",
+      All: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=240&q=80"
     };
 
     const DEFAULT_FB_URL = "https://agartala-express-test-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const STORAGE_KEY = "tripppp_suite_v9";
-    const FB_KEY = "tripppp_fb_url_v9";
-    const USER_KEY = "tripppp_logged_phone_v9";
+    const STORAGE_KEY = "tripppp_suite_v10";
+    const FB_KEY = "tripppp_fb_url_v10";
+    const USER_KEY = "tripppp_logged_phone_v10";
     const LIMIT_ML = 4435;
-    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("tripppp_v9") : null;
-
-    const ZONE_COORDS = {
-      "Battala": [23.829, 91.278], "GB Bazar": [23.858, 91.292],
-      "Kaman Chowmuhani": [23.834, 91.284], "Math Chowmuhani": [23.831, 91.289], "Krishnanagar": [23.839, 91.277]
-    };
+    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("tripppp_v10") : null;
+    const ZONE_COORDS = { "Battala": [23.829, 91.278], "GB Bazar": [23.858, 91.292], "Kaman Chowmuhani": [23.834, 91.284], "Math Chowmuhani": [23.831, 91.289], "Krishnanagar": [23.839, 91.277] };
 
     const DEFAULT_STATE = {
       settings: {
         brand: "Tripppp!", eta: "18 MINS", accentColor: "#FFD000",
         dryDayMsg: "Heads up! In observance of a notified Dry Day in Tripura, deliveries are paused for today. We'll be right back as soon as stores reopen!",
         supportPhone: "+91 98620 00000", supportEmail: "hello@tripppp.in",
-        deliveryFee: 49, platformFee: 15, cupsPrice: 30, chaknaPrice: 40,
-        maxCodLimit: 1000, maxOnlineLimit: 5000,
-        rainOn: false, rainAmt: 25, nightOn: false, nightAmt: 30,
-        customOn: false, customLbl: "Peak Hour Surge", customAmt: 20,
+        deliveryFee: 49, platformFee: 15, cupsPrice: 30, chaknaPrice: 40, maxCodLimit: 1000, maxOnlineLimit: 5000,
+        rainOn: false, rainAmt: 25, nightOn: false, nightAmt: 30, customOn: false, customLbl: "Peak Hour Surge", customAmt: 20,
         dryDay: false, storePin: "1234", riderPin: "1111", adminPin: "9999"
       },
       policies: {
@@ -1009,93 +860,177 @@
     }
 
     let state = loadState(), lastStateStr = JSON.stringify(state), lastRiderActiveKey = "";
-    let selectedShopId = state.shops[0]?.id || "", selectedCat = "All", cart = {}, cupsQty = 0, appliedOfferCode = "", activeModifyOrderId = "";
+    let selectedShopId = state.shops[0]?.id || "", selectedCat = "All", orderFilter = "all", cart = {}, cupsQty = 0, appliedOfferCode = "", activeModifyOrderId = "", ratingOrderId = "", selectedStars = 5;
     let activeStoreSession = sessionStorage.getItem("ag_store_id") || "", activeRiderSession = sessionStorage.getItem("ag_rider_id") || "", activeAdminSession = sessionStorage.getItem("ag_admin_ok") === "1";
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) { localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_STATE)); return structuredClone(DEFAULT_STATE); }
-        return normalizeState(JSON.parse(raw));
-      } catch { return structuredClone(DEFAULT_STATE); }
-    }
+    function loadState() { try { const raw = localStorage.getItem(STORAGE_KEY); if (!raw) { localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_STATE)); return structuredClone(DEFAULT_STATE); } return normalizeState(JSON.parse(raw)); } catch { return structuredClone(DEFAULT_STATE); } }
     async function saveState() {
-      lastStateStr = JSON.stringify(state);
-      localStorage.setItem(STORAGE_KEY, lastStateStr);
-      if (channel) channel.postMessage("sync");
-      renderEverything();
-      const fb = getFbUrl();
-      if (fb) { try { await fetch(`${fb}/state.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: lastStateStr }); } catch {} }
+      lastStateStr = JSON.stringify(state); localStorage.setItem(STORAGE_KEY, lastStateStr);
+      if (channel) channel.postMessage("sync"); renderEverything();
+      const fb = getFbUrl(); if (fb) { try { await fetch(`${fb}/state.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: lastStateStr }); } catch {} }
     }
-    async function forceSyncUpload() { await saveState(); toast("Synced & uploaded to Cloud!"); }
+    async function forceSyncUpload() { await saveState(); toast("Synced & uploaded!"); }
     async function pullCloud() {
       const fb = getFbUrl(); if (!fb) return;
-      try {
-        const res = await fetch(`${fb}/state.json`); const d = await res.json();
-        if (d && d.shops) {
-          const norm = normalizeState(d), nextStr = JSON.stringify(norm);
-          if (nextStr !== lastStateStr) { state = norm; lastStateStr = nextStr; localStorage.setItem(STORAGE_KEY, nextStr); renderEverything(); }
-        }
-      } catch {}
+      try { const res = await fetch(`${fb}/state.json`); const d = await res.json(); if (d && d.shops) { const norm = normalizeState(d), nextStr = JSON.stringify(norm); if (nextStr !== lastStateStr) { state = norm; lastStateStr = nextStr; localStorage.setItem(STORAGE_KEY, nextStr); renderEverything(); } } } catch {}
     }
 
-    function distKm(lat1, lng1, lat2, lng2) {
-      const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180;
-      const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2;
-      return +(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1);
-    }
+    function distKm(lat1, lng1, lat2, lng2) { const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180; const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2; return +(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1); }
     function toast(msg) {
       let el = document.getElementById("toast");
-      if (!el) {
-        el = document.createElement("div"); el.id = "toast";
-        el.style.cssText = "position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#FFD000;color:#000;padding:11px 18px;border-radius:99px;font-size:13px;font-weight:800;z-index:999;box-shadow:0 10px 28px rgba(0,0,0,0.6);transition:opacity 0.2s;max-width:90vw;text-align:center;";
-        document.body.appendChild(el);
-      }
-      el.textContent = msg; el.style.opacity = "1";
-      clearTimeout(el._t); el._t = setTimeout(() => el.style.opacity = "0", 2400);
+      if (!el) { el = document.createElement("div"); el.id = "toast"; el.style.cssText = "position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#FFD000;color:#000;padding:11px 18px;border-radius:99px;font-size:13px;font-weight:800;z-index:999;box-shadow:0 10px 28px rgba(0,0,0,0.6);transition:opacity 0.2s;max-width:90vw;text-align:center;"; document.body.appendChild(el); }
+      el.textContent = msg; el.style.opacity = "1"; clearTimeout(el._t); el._t = setTimeout(() => el.style.opacity = "0", 2400);
     }
-    function activeSurges() {
-      const s = state.settings, list = [];
-      if (s.rainOn && Number(s.rainAmt) > 0) list.push({ label: "Rain Surge", amt: Number(s.rainAmt) });
-      if (s.nightOn && Number(s.nightAmt) > 0) list.push({ label: "Late Night", amt: Number(s.nightAmt) });
-      if (s.customOn && Number(s.customAmt) > 0) list.push({ label: s.customLbl || "Surcharge", amt: Number(s.customAmt) });
-      return list;
-    }
+    function activeSurges() { const s = state.settings, list = []; if (s.rainOn && Number(s.rainAmt) > 0) list.push({ label: "Rain Surge", amt: Number(s.rainAmt) }); if (s.nightOn && Number(s.nightAmt) > 0) list.push({ label: "Late Night", amt: Number(s.nightAmt) }); if (s.customOn && Number(s.customAmt) > 0) list.push({ label: s.customLbl || "Surcharge", amt: Number(s.customAmt) }); return list; }
     function getCustomerWallet(phone) { return phone ? state.creditNotes.filter(c => c.phone === phone).reduce((sum, c) => sum + Number(c.amt || 0), 0) : 0; }
+    function getRiderAvgRating(riderName) {
+      const rated = state.orders.filter(o => o.riderName === riderName && o.riderRating);
+      if (!rated.length) return "5.0";
+      return (rated.reduce((a, o) => a + Number(o.riderRating), 0) / rated.length).toFixed(1);
+    }
 
-    /* ---------- AUTO-SCROLL HERO CAROUSEL ---------- */
+    /* ---------- SPLASH & CAROUSEL ---------- */
+    setTimeout(() => { splashScreen.classList.add("hide"); }, 850);
     let heroIdx = 0;
     setInterval(() => {
-      const el = document.getElementById("heroCarousel");
-      if (!el || !el.offsetParent) return;
-      heroIdx = (heroIdx + 1) % 3;
-      el.scrollTo({ left: heroIdx * el.clientWidth, behavior: "smooth" });
+      const el = document.getElementById("heroCarousel"); if (!el || !el.offsetParent) return;
+      heroIdx = (heroIdx + 1) % 3; el.scrollTo({ left: heroIdx * el.clientWidth, behavior: "smooth" });
       document.querySelectorAll(".c-dot").forEach((d, i) => d.classList.toggle("active", i === heroIdx));
     }, 3600);
 
-    function claimWelcomeOffer() { appliedOfferCode = "TRIP50"; closeModal("welcomeOfferModal"); toast("TRIP50 claimed! Ready in Cart."); }
-    function applyFeaturedPromo() { const c = state.coupons.find(x => x.active); appliedOfferCode = c ? c.code : "TRIP50"; toast(`Code ${appliedOfferCode} copied & ready in Cart!`); }
+    function claimWelcomeOffer() { appliedOfferCode = "TRIP50"; closeModal("welcomeOfferModal"); toast("TRIP50 claimed!"); }
+    function applyFeaturedPromo() { const c = state.coupons.find(x => x.active); appliedOfferCode = c ? c.code : "TRIP50"; toast(`Code ${appliedOfferCode} ready in Cart!`); }
 
-    /* ---------- ROUTING & NAVIGATION ---------- */
+    /* ---------- ROUTING & NAV ---------- */
     function routeView() {
       const hash = location.hash.replace("#", "").toLowerCase();
       const view = ["store", "rider", "admin"].includes(hash) ? hash : "customer";
       document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
       document.getElementById("view-" + view).classList.add("active");
-      document.querySelectorAll("[data-logo]").forEach(el => el.innerHTML = TRIPPPP_LOGO_SVG);
+      document.querySelectorAll("[data-logo]").forEach(el => el.innerHTML = TRIPPPP_LOGO_HTML);
       renderEverything();
       if (view === "customer" && !sessionStorage.getItem("tripppp_offer_seen")) {
         sessionStorage.setItem("tripppp_offer_seen", "1");
-        setTimeout(() => { welcomeOfferModal.style.display = "flex"; }, 900);
+        setTimeout(() => { welcomeOfferModal.style.display = "flex"; }, 1400);
       }
     }
 
     function switchCustNav(tab) {
       document.getElementById("cust-sec-home").style.display = tab === "home" ? "flex" : "none";
-      document.getElementById("custSearchWrap").style.display = tab === "home" ? "block" : "none";
+      document.getElementById("custHeaderSub").style.display = tab === "home" ? "block" : "none";
       document.getElementById("cust-sec-orders").style.display = tab === "orders" ? "flex" : "none";
+      document.getElementById("cust-sec-account").style.display = tab === "account" ? "flex" : "none";
       document.querySelectorAll(".nav-btn[data-cnav]").forEach(b => b.classList.toggle("active", b.dataset.cnav === tab));
       if (tab === "orders") renderCustomerOrdersTab();
+      if (tab === "account") renderAccountPage();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function setOrderFilter(f) {
+      orderFilter = f;
+      document.querySelectorAll(".a-tab[data-ofilt]").forEach(b => b.classList.toggle("active", b.dataset.ofilt === f));
+      renderCustomerOrdersTab();
+    }
+
+    /* ---------- PRODUCT DETAIL & TRACKING & RATING ---------- */
+    function openProdDetail(id) {
+      const p = state.catalog.find(x => x.id === id); if (!p) return;
+      const imgUrl = p.img || CAT_PHOTOS[p.cat] || FALLBACK_IMG;
+      const pctOff = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+      const oos = p.globalDisabled || p.stock <= 0;
+      prodDetailBody.innerHTML = `
+        <div class="sheet-head"><h3>Product Details</h3><button class="close-x" onclick="closeModal('prodDetailModal')">✕</button></div>
+        <img src="${imgUrl}" onerror="this.src='${FALLBACK_IMG}'" style="width:100%;height:200px;object-fit:cover;border-radius:16px;margin-bottom:14px;" />
+        <div style="font-size:20px;font-weight:800;">${p.name}</div>
+        <div style="font-size:12px;color:var(--accent);margin-top:4px;">★ 4.8 <span style="color:var(--muted);">• ${p.cat} • ${p.size}</span></div>
+        <div style="display:flex;align-items:center;gap:10px;margin:12px 0;">
+          <span style="font-size:22px;font-weight:900;">₹${p.price}</span>
+          ${p.mrp > p.price ? `<span style="font-size:14px;color:var(--muted);text-decoration:line-through;">₹${p.mrp}</span><span class="badge ok">${pctOff}% OFF</span>` : ""}
+        </div>
+        <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:16px;">Authentic, sealed retail bottle sourced directly from licensed Agartala partners. Delivered chilled to your doorstep.</p>
+        <button class="btn btn-gold btn-full" ${oos ? "disabled" : ""} onclick="updateQty('${p.id}',1);closeModal('prodDetailModal');toast('Added to Cart')">${oos ? "Out of Stock" : "Add to Cart — ₹" + p.price}</button>`;
+      prodDetailModal.style.display = "flex";
+    }
+
+    function openTrackModal(orderId) {
+      const o = state.orders.find(x => x.id === orderId); if (!o) return;
+      const idx = { pending: 0, searching_rider: 1, rider_assigned: 2, picked_up: 3, delivered: 4 }[o.status] ?? 0;
+      trackModalBody.innerHTML = `
+        <div class="sheet-head"><h3>Track Order ${o.id}</h3><button class="close-x" onclick="closeModal('trackModal')">✕</button></div>
+        <div class="v-timeline">
+          <div class="v-step ${idx >= 0 ? "done" : ""}"><strong>Order Placed</strong><small>${o.createdAt} • ${o.shopName}</small></div>
+          <div class="v-step ${idx >= 1 ? "done" : ""}"><strong>Store Accepted & Packing</strong><small>${o.invoiceNo || "Waiting for store confirmation"}</small></div>
+          <div class="v-step ${idx >= 2 ? "done" : ""}"><strong>Rider Assigned</strong><small>${o.riderName ? `${o.riderName} (${o.riderBike}) • ★ ${getRiderAvgRating(o.riderName)}` : "Finding closest partner..."}</small></div>
+          <div class="v-step ${idx >= 3 ? "done" : ""}"><strong>Out for Delivery</strong><small>${o.idCheckedAtDoor ? "21+ ID Verified at Doorstep" : "Keep original " + o.idType + " ready"}</small></div>
+          <div class="v-step ${idx >= 4 ? "done" : ""}"><strong>Delivered</strong><small>${o.status === "delivered" ? "Handover complete" : "Expected in ~18 mins"}</small></div>
+        </div>
+        ${o.status !== "delivered" && !["cancelled","rejected"].includes(o.status) ? `<div class="otp-strip"><span>Handover OTP</span><strong style="font-size:18px;letter-spacing:3px;color:var(--accent);">${o.otp}</strong></div>` : ""}`;
+      trackModal.style.display = "flex";
+    }
+
+    function openRateRiderModal(orderId) {
+      const o = state.orders.find(x => x.id === orderId); if (!o) return;
+      ratingOrderId = orderId; selectedStars = 5;
+      rateRiderSub.textContent = `How was your delivery with ${o.riderName || "your Tripppp! Rider"}?`;
+      rateNoteIn.value = "";
+      pickStar(5);
+      rateRiderModal.style.display = "flex";
+    }
+    function pickStar(n) {
+      selectedStars = n;
+      document.querySelectorAll("#starContainer .star-btn").forEach((b, i) => b.classList.toggle("on", i < n));
+    }
+    async function submitRiderRating() {
+      const o = state.orders.find(x => x.id === ratingOrderId); if (!o) return;
+      o.riderRating = selectedStars;
+      o.riderReview = rateNoteIn.value.trim();
+      closeModal("rateRiderModal");
+      await saveState();
+      toast(`Thanks! Rated ${selectedStars}★`);
+    }
+
+    /* ---------- ACCOUNT PAGE ---------- */
+    function renderAccountPage() {
+      const u = getUser();
+      if (!u) {
+        accPageBody.innerHTML = `
+          <div class="card" style="text-align:center;padding:28px 20px;">
+            <div class="tripppp-logo sm" style="margin-bottom:12px;">${TRIPPPP_LOGO_HTML}</div>
+            <h3 style="font-size:20px;font-weight:800;">Sign In to Tripppp!</h3>
+            <p style="font-size:13px;color:var(--muted);margin:6px 0 18px;">Access your User ID, Wallet Credits, Orders & fast checkout.</p>
+            <button class="btn btn-gold btn-full" onclick="openAccountModal()">Sign In / Create Account</button>
+          </div>
+          <div class="menu-list" style="margin-top:14px;">
+            <div class="menu-row" onclick="openHelpModal()"><span>Help, Support & Policies</span><span>›</span></div>
+          </div>`;
+        return;
+      }
+      const wBal = getCustomerWallet(u.phone);
+      accPageBody.innerHTML = `
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="user-circle ok" style="width:48px;height:48px;font-size:18px;">${u.name[0].toUpperCase()}</div>
+            <div>
+              <div style="font-size:16px;font-weight:800;">${u.name}</div>
+              <div style="font-size:12px;color:var(--muted);">${u.phone} • <span style="color:var(--accent);font-weight:700;">${u.userId}</span></div>
+            </div>
+          </div>
+          <button class="btn btn-sm" onclick="openAccountModal()">Edit</button>
+        </div>
+        <div class="menu-list" style="margin-top:14px;">
+          <div class="menu-row" onclick="switchCustNav('orders')"><span>My Orders & A4 Invoices</span><span>›</span></div>
+          <div class="menu-row" onclick="openWalletModal()"><span>Wallet & Credit Notes (₹${wBal})</span><span>›</span></div>
+          <div class="menu-row" onclick="openHelpModal()"><span>Help, Support & Policies</span><span>›</span></div>
+          <div class="menu-row" style="color:var(--red);" onclick="customerSignOut()"><span>Sign Out</span><span>›</span></div>
+        </div>`;
+    }
+
+    function openWalletModal() {
+      const u = getUser(); if (!u) return;
+      custWalletBal.textContent = `₹${getCustomerWallet(u.phone)}`;
+      const list = state.creditNotes.filter(c => c.phone === u.phone);
+      custCreditsList.innerHTML = list.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No credit notes yet.</div>` : list.map(c => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${c.id}</strong><div style="font-size:11px;color:var(--muted);">${c.reason} • ${c.date}</div></div><span class="badge ${c.amt >= 0 ? "ok" : "err"}">${c.amt >= 0 ? "+₹" + c.amt : "-₹" + Math.abs(c.amt)}</span></div>`).join("");
+      walletModal.style.display = "flex";
     }
 
     function openStorePickerModal() {
@@ -1106,7 +1041,6 @@
         </div>`).join("");
       storePickerModal.style.display = "flex";
     }
-    function openMoreModal() { moreModal.style.display = "flex"; }
 
     function loginPortal(type) {
       const s = state.settings;
@@ -1130,77 +1064,61 @@
     function getUser() {
       const phone = localStorage.getItem(USER_KEY); if (!phone) return null;
       const u = state.customers.find(c => c.phone === phone) || null;
-      if (u && ["blocked", "suspended", "disabled"].includes(u.status)) { localStorage.removeItem(USER_KEY); toast(`Account ${u.status}. Contact Support.`); return null; }
+      if (u && ["blocked", "suspended", "disabled"].includes(u.status)) { localStorage.removeItem(USER_KEY); toast(`Account ${u.status}.`); return null; }
       return u;
     }
     function openAccountModal() {
       const u = getUser();
-      if (u) {
-        accLoggedOut.style.display = "none"; accLoggedIn.style.display = "block";
-        uUserIdDisp.textContent = u.userId; uStatusBadge.textContent = u.status.toUpperCase(); uStatusBadge.className = u.status === "active" ? "badge ok" : "badge err";
-        uName.value = u.name; uDob.value = u.dob; uPhone.value = u.phone; uAddr.value = u.addr; uIdType.value = u.idType; switchAccTab("profile");
-      } else { accLoggedOut.style.display = "block"; accLoggedIn.style.display = "none"; switchAuthTab("signin"); }
+      if (u) { accLoggedOut.style.display = "none"; accLoggedIn.style.display = "block"; uName.value = u.name; uDob.value = u.dob; uPhone.value = u.phone; uAddr.value = u.addr; uIdType.value = u.idType; }
+      else { accLoggedOut.style.display = "block"; accLoggedIn.style.display = "none"; switchAuthTab("signin"); }
       accountModal.style.display = "flex";
     }
     function switchAuthTab(t) { document.getElementById("auth-signin").style.display = t === "signin" ? "block" : "none"; document.getElementById("auth-signup").style.display = t === "signup" ? "block" : "none"; document.querySelectorAll(".a-tab[data-authtab]").forEach(b => b.classList.toggle("active", b.dataset.authtab === t)); }
-    function switchAccTab(t) { ["profile", "wallet"].forEach(id => document.getElementById("acctab-" + id).style.display = id === t ? "block" : "none"); document.querySelectorAll(".a-tab[data-acctab]").forEach(b => b.classList.toggle("active", b.dataset.acctab === t)); if (t === "wallet") renderCustomerWallet(); }
-
     async function customerSignUp() {
       const name = suName.value.trim(), phone = suPhone.value.trim(), pass = suPass.value.trim(), dob = suDob.value, addr = suAddr.value.trim(), idType = suIdType.value;
       if (!name || !phone || !pass || !dob || !addr) return toast("Fill all fields.");
       if (pass.length < 4) return toast("Password min 4 chars.");
-      if ((Date.now() - new Date(dob).getTime()) / (1000 * 60 * 60 * 24 * 365.25) < 21) return toast("Must be 21+ to join Tripppp!.");
-      if (state.customers.some(c => c.phone === phone)) return toast("Account exists. Please Sign In.");
+      if ((Date.now() - new Date(dob).getTime()) / (1000 * 60 * 60 * 24 * 365.25) < 21) return toast("Must be 21+.");
+      if (state.customers.some(c => c.phone === phone)) return toast("Account exists. Sign In.");
       const userId = "TRP-" + Math.floor(1000 + Math.random() * 9000);
       state.customers.unshift({ userId, name, phone, pass, dob, addr, idType, status: "active", createdAt: new Date().toLocaleDateString() });
-      localStorage.setItem(USER_KEY, phone); await saveState(); closeModal("accountModal"); toast(`Welcome! Your User ID: ${userId}`);
+      localStorage.setItem(USER_KEY, phone); await saveState(); closeModal("accountModal"); toast(`Welcome! User ID: ${userId}`);
     }
     function customerSignIn() {
       const ident = siIdent.value.trim().toUpperCase(), pass = siPass.value.trim();
       const user = state.customers.find(c => (c.phone === siIdent.value.trim() || (c.userId || "").toUpperCase() === ident) && c.pass === pass);
-      if (!user) return toast("Invalid Phone/User ID or password.");
+      if (!user) return toast("Invalid credentials.");
       if (["blocked", "suspended", "disabled"].includes(user.status)) return toast(`Account ${user.status}.`);
-      localStorage.setItem(USER_KEY, user.phone); siIdent.value = ""; siPass.value = ""; closeModal("accountModal"); renderCustomer(); toast(`Welcome back, ${user.name.split(" ")[0]}!`);
+      localStorage.setItem(USER_KEY, user.phone); siIdent.value = ""; siPass.value = ""; closeModal("accountModal"); renderEverything(); toast(`Welcome back, ${user.name.split(" ")[0]}!`);
     }
-    async function saveProfileEdits() {
-      const u = getUser(); if (!u) return;
-      u.name = uName.value.trim(); u.dob = uDob.value; u.addr = uAddr.value.trim(); u.idType = uIdType.value;
-      await saveState(); closeModal("accountModal"); toast("Profile saved.");
-    }
-    function customerSignOut() { localStorage.removeItem(USER_KEY); closeModal("accountModal"); renderCustomer(); toast("Signed out."); }
+    async function saveProfileEdits() { const u = getUser(); if (!u) return; u.name = uName.value.trim(); u.dob = uDob.value; u.addr = uAddr.value.trim(); u.idType = uIdType.value; await saveState(); closeModal("accountModal"); toast("Profile saved."); }
+    function customerSignOut() { localStorage.removeItem(USER_KEY); renderEverything(); toast("Signed out."); }
 
     function renderCustomerOrdersTab() {
       const u = getUser();
-      if (!u) { custOrdersTabBody.innerHTML = `<div style="text-align:center;padding:24px 0;"><p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Sign in to view your orders.</p><button class="btn btn-gold" onclick="openAccountModal()">Sign In / Sign Up</button></div>`; return; }
-      const myOrders = state.orders.filter(o => o.customerPhone === u.phone);
-      custOrdersTabBody.innerHTML = myOrders.length === 0 ? `<div style="font-size:13px;color:var(--muted);text-align:center;padding:24px 0;">No orders yet.</div>` : myOrders.map(o => `
+      if (!u) { custOrdersTabBody.innerHTML = `<div class="card" style="text-align:center;padding:24px;"><p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Sign in to view your orders.</p><button class="btn btn-gold" onclick="openAccountModal()">Sign In / Sign Up</button></div>`; return; }
+      let myOrders = state.orders.filter(o => o.customerPhone === u.phone);
+      if (orderFilter === "ongoing") myOrders = myOrders.filter(o => ["pending","searching_rider","rider_assigned","picked_up"].includes(o.status));
+      else if (orderFilter === "delivered") myOrders = myOrders.filter(o => o.status === "delivered");
+      else if (orderFilter === "cancelled") myOrders = myOrders.filter(o => ["cancelled","rejected"].includes(o.status));
+
+      custOrdersTabBody.innerHTML = myOrders.length === 0 ? `<div class="card" style="font-size:13px;color:var(--muted);text-align:center;padding:24px;">No orders in this section.</div>` : myOrders.map(o => `
         <div class="order-item">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${o.id} • ₹${o.total}</strong><span class="badge ${["cancelled","rejected"].includes(o.status) ? "err" : "ok"}">${o.status.replace("_", " ")}</span></div>
-          <div style="font-size:11px;color:var(--muted);margin-top:3px;">${o.shopName} • ${o.createdAt}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${o.id} • ₹${o.total}</strong><span class="badge ${["cancelled","rejected"].includes(o.status) ? "err" : (o.status === "delivered" ? "grn" : "ok")}">${o.status.replace("_", " ")}</span></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">${o.shopName} • ${o.createdAt}</div>
           <div style="font-size:12px;margin-top:6px;">${o.items.map(i => `${i.qty}× ${i.name}`).join(", ")}</div>
-          <button class="btn btn-sm" style="margin-top:8px;" onclick="openInvoiceModal('${o.id}')">View A4 Tax Invoice</button>
-        </div>`).join("");
-    }
-    function renderCustomerWallet() {
-      const u = getUser(); if (!u) return;
-      custWalletBal.textContent = `₹${getCustomerWallet(u.phone)}`;
-      const list = state.creditNotes.filter(c => c.phone === u.phone);
-      custCreditsList.innerHTML = list.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No credit notes yet.</div>` : list.map(c => `
-        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;">
-          <div><strong>${c.id}</strong><div style="font-size:11px;color:var(--muted);">${c.reason} • ${c.date}</div></div>
-          <span class="badge ${c.amt >= 0 ? "ok" : "err"}">${c.amt >= 0 ? "+₹" + c.amt : "-₹" + Math.abs(c.amt)}</span>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="openTrackModal('${o.id}')">Track</button>
+            <button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button>
+            ${o.status === "delivered" && !o.riderRating ? `<button class="btn btn-sm btn-gold" onclick="openRateRiderModal('${o.id}')">★ Rate Rider</button>` : ""}
+            ${o.riderRating ? `<span class="badge ok">Rated ${o.riderRating}★</span>` : ""}
+          </div>
         </div>`).join("");
     }
 
-    function openHelpModal() {
-      const s = state.settings, cleanPhone = (s.supportPhone || "").replace(/[^0-9+]/g, "");
-      helpPhoneTxt.textContent = s.supportPhone; helpEmailTxt.textContent = s.supportEmail;
-      helpCallBtn.href = `tel:${cleanPhone}`; helpWaBtn.href = `https://wa.me/${cleanPhone.replace("+", "")}`;
-      switchPolTab("return"); helpModal.style.display = "flex";
-    }
+    function openHelpModal() { const s = state.settings, cleanPhone = (s.supportPhone || "").replace(/[^0-9+]/g, ""); helpPhoneTxt.textContent = s.supportPhone; helpEmailTxt.textContent = s.supportEmail; helpCallBtn.href = `tel:${cleanPhone}`; helpWaBtn.href = `https://wa.me/${cleanPhone.replace("+", "")}`; switchPolTab("return"); helpModal.style.display = "flex"; }
     function switchPolTab(t) { document.querySelectorAll(".a-tab[data-poltab]").forEach(b => b.classList.toggle("active", b.dataset.poltab === t)); const p = state.policies; polDisplayBox.textContent = t === "return" ? p.returnPolicy : (t === "refund" ? p.refundPolicy : p.termsPolicy); }
 
-    /* ---------- A4 INVOICE ---------- */
     function openInvoiceModal(orderId) {
       const o = state.orders.find(x => x.id === orderId); if (!o) return;
       const sh = state.shops.find(x => x.id === o.shopId) || { name: o.shopName, area: "Agartala, Tripura", license: "TR/EX/WT" };
@@ -1208,66 +1126,37 @@
       const otherFees = Math.max(0, o.total - Math.max(0, itemSub - disc - wal));
       invoicePrintArea.innerHTML = `
         <div class="a4-top">
-          <div><div style="margin-bottom:4px;">${TRIPPPP_LOGO_SVG.replace('viewBox="0 0 280 68"', 'viewBox="0 0 280 68" style="height:24px;width:auto;"')}</div><div style="font-size:15px;font-weight:800;">${sh.name}</div><div>${sh.area} • ${sh.license}</div></div>
+          <div><div style="font-size:18px;font-weight:900;font-style:italic;">Tripppp!</div><div style="font-size:14px;font-weight:800;">${sh.name}</div><div>${sh.area} • ${sh.license}</div></div>
           <div style="text-align:right;"><div style="font-size:14px;font-weight:800;">TAX INVOICE</div><div><strong>Invoice:</strong> ${o.invoiceNo || "PENDING"}</div><div><strong>Order:</strong> ${o.id}</div><div><strong>Time:</strong> ${o.createdAt}</div></div>
         </div>
-        <div class="a4-grid">
-          <div><strong>${o.customerName}</strong><div>${o.customerPhone}</div><div>${o.customerAddr}</div></div>
-          <div><div><strong>Payment:</strong> ${o.paymentMode || "COD"}</div><div><strong>Volume:</strong> ${o.totalMl} ml</div><div><strong>Rider:</strong> ${o.riderName || "Pending"}</div></div>
-        </div>
-        <table style="margin-bottom:14px;"><thead><tr><th>Item</th><th>Size</th><th>Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Amount</th></tr></thead><tbody>
-          ${o.items.map(i => `<tr><td><strong>${i.name}</strong></td><td>${i.size}</td><td>${i.qty}</td><td style="text-align:right;">₹${i.price}</td><td style="text-align:right;">₹${i.price * i.qty}</td></tr>`).join("")}
-        </tbody></table>
-        <div style="display:flex;justify-content:flex-end;"><div style="width:240px;">
-          <div class="bill-row"><span>Subtotal</span><span>₹${itemSub}</span></div>
-          ${disc > 0 ? `<div class="bill-row" style="color:#0C831F;font-weight:700;"><span>Coupon</span><span>-₹${disc}</span></div>` : ""}
-          ${wal > 0 ? `<div class="bill-row" style="color:#0C831F;font-weight:700;"><span>Wallet</span><span>-₹${wal}</span></div>` : ""}
-          <div class="bill-row"><span>Fees & Add-ons</span><span>₹${otherFees}</span></div>
-          <div class="bill-tot"><span>Grand Total</span><span>₹${o.total}</span></div>
-        </div></div>
-        <div style="margin-top:16px;padding-top:12px;border-top:1px dashed #CBD5E1;">
-          ${o.idCheckedAtDoor ? `<div class="a4-stamp">✓ 21+ ORIGINAL ${o.idType.toUpperCase()} VERIFIED</div>` : `<div style="font-size:11px;color:#D97706;">Doorstep 21+ ID Check: Pending</div>`}
-        </div>`;
+        <div class="a4-grid"><div><strong>${o.customerName}</strong><div>${o.customerPhone}</div><div>${o.customerAddr}</div></div><div><div><strong>Payment:</strong> ${o.paymentMode || "COD"}</div><div><strong>Volume:</strong> ${o.totalMl} ml</div><div><strong>Rider:</strong> ${o.riderName || "Pending"}</div></div></div>
+        <table style="margin-bottom:14px;"><thead><tr><th>Item</th><th>Size</th><th>Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Amount</th></tr></thead><tbody>${o.items.map(i => `<tr><td><strong>${i.name}</strong></td><td>${i.size}</td><td>${i.qty}</td><td style="text-align:right;">₹${i.price}</td><td style="text-align:right;">₹${i.price * i.qty}</td></tr>`).join("")}</tbody></table>
+        <div style="display:flex;justify-content:flex-end;"><div style="width:240px;"><div class="bill-row"><span>Subtotal</span><span>₹${itemSub}</span></div>${disc > 0 ? `<div class="bill-row" style="color:#0C831F;"><span>Coupon</span><span>-₹${disc}</span></div>` : ""}${wal > 0 ? `<div class="bill-row" style="color:#0C831F;"><span>Wallet</span><span>-₹${wal}</span></div>` : ""}<div class="bill-row"><span>Fees & Add-ons</span><span>₹${otherFees}</span></div><div class="bill-tot"><span>Grand Total</span><span>₹${o.total}</span></div></div></div>
+        <div style="margin-top:16px;padding-top:12px;border-top:1px dashed #CBD5E1;">${o.idCheckedAtDoor ? `<div class="a4-stamp">✓ 21+ ORIGINAL ${o.idType.toUpperCase()} VERIFIED</div>` : `<div style="font-size:11px;color:#D97706;">Doorstep 21+ ID Check: Pending</div>`}</div>`;
       invoiceModal.style.display = "flex";
     }
 
     /* ---------- CUSTOMER CART & RENDER ---------- */
     function isFirstOrder() { const u = getUser(); if (!u) return true; return !state.orders.some(o => o.customerPhone === u.phone && !["rejected", "cancelled"].includes(o.status)); }
     function totalMl() { return Object.entries(cart).reduce((s, [id, q]) => { const p = state.catalog.find(x => x.id === id); return s + (p ? p.ml * q : 0); }, 0); }
-    function updateQty(id, d) {
+    function updateQty(id, d, ev) {
+      if (ev) ev.stopPropagation();
       const p = state.catalog.find(x => x.id === id); if (!p) return;
       if (d > 0) { if (p.globalDisabled || p.stock <= 0) return toast("Out of stock."); if ((cart[id] || 0) + d > p.stock) return toast(`Only ${p.stock} left.`); if (totalMl() + p.ml > LIMIT_ML) return toast("Exceeds 4.435L limit."); }
       const n = (cart[id] || 0) + d; if (n <= 0) delete cart[id]; else cart[id] = n;
       renderCustomer(); if (cartModal.style.display === "flex") renderCartModal();
     }
     function changeCups(d) { cupsQty = Math.max(0, cupsQty + d); renderCartModal(); }
-    function selectShop(id) { if (id !== selectedShopId && Object.keys(cart).length) { cart = {}; appliedOfferCode = ""; toast("Cart cleared for new store."); } selectedShopId = id; renderCustomer(); }
+    function selectShop(id) { if (id !== selectedShopId && Object.keys(cart).length) { cart = {}; appliedOfferCode = ""; toast("Cart cleared."); } selectedShopId = id; renderCustomer(); }
     function openCartModal() { promoInput.value = appliedOfferCode; renderCartModal(); cartModal.style.display = "flex"; }
     function findValidCoupon(code) { const c = code.toUpperCase(); return state.offers.find(x => x.shopId === selectedShopId && x.active && x.code.toUpperCase() === c) || state.coupons.find(x => x.active && x.code.toUpperCase() === c) || null; }
     function applyPromoCode() { const code = promoInput.value.trim().toUpperCase(); if (!code) { appliedOfferCode = ""; renderCartModal(); return; } const cp = findValidCoupon(code); if (!cp) return toast("Invalid coupon."); appliedOfferCode = cp.code.toUpperCase(); renderCartModal(); toast(`Coupon ${appliedOfferCode} applied!`); }
     function calcDiscount(sub) { if (!appliedOfferCode) return 0; const cp = findValidCoupon(appliedOfferCode); if (!cp || sub < Number(cp.minOrder || 0)) return 0; return cp.type === "pct" ? Math.round(sub * (Number(cp.val) / 100)) : Math.min(sub, Number(cp.val)); }
     function canModifyOrder(o) { return o && !["delivered", "rejected", "cancelled"].includes(o.status) && (["pending", "searching_rider"].includes(o.status) || (o.placedAtMs && Date.now() - o.placedAtMs < 60000)); }
-    async function cancelCustomerOrder(id) {
-      const o = state.orders.find(x => x.id === id); if (!o || !canModifyOrder(o)) return toast("Cannot cancel now.");
-      o.status = "cancelled"; o.items.forEach(i => { const p = state.catalog.find(x => x.id === i.id); if (p) p.stock += i.qty; });
-      if (o.walletUsed > 0) state.creditNotes.unshift({ id: "CN-REF-" + Math.floor(1000 + Math.random() * 9000), phone: o.customerPhone, orderId: o.id, amt: o.walletUsed, reason: "Cancelled order refund", date: new Date().toLocaleDateString() });
-      await saveState(); toast(`Order ${o.id} cancelled.`);
-    }
+    async function cancelCustomerOrder(id) { const o = state.orders.find(x => x.id === id); if (!o || !canModifyOrder(o)) return toast("Cannot cancel."); o.status = "cancelled"; o.items.forEach(i => { const p = state.catalog.find(x => x.id === i.id); if (p) p.stock += i.qty; }); if (o.walletUsed > 0) state.creditNotes.unshift({ id: "CN-REF-" + Math.floor(1000 + Math.random() * 9000), phone: o.customerPhone, orderId: o.id, amt: o.walletUsed, reason: "Cancelled order refund", date: new Date().toLocaleDateString() }); await saveState(); toast("Order cancelled."); }
     function openAddMoreModal(id) { activeModifyOrderId = id; renderAddMoreModal(); addMoreModal.style.display = "flex"; }
-    function renderAddMoreModal() {
-      const o = state.orders.find(x => x.id === activeModifyOrderId); if (!o || !canModifyOrder(o)) { closeModal("addMoreModal"); return; }
-      addMoreList.innerHTML = state.catalog.filter(p => p.shopId === o.shopId && !p.globalDisabled && p.stock > 0).map(p => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);">
-          <div><div style="font-size:13px;font-weight:700;">${p.name}</div><div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price}</div></div>
-          <button class="btn-plus" onclick="addItemToActiveOrder('${o.id}','${p.id}')">+</button>
-        </div>`).join("");
-    }
-    async function addItemToActiveOrder(orderId, prodId) {
-      const o = state.orders.find(x => x.id === orderId), p = state.catalog.find(x => x.id === prodId);
-      if (!o || !p || !canModifyOrder(o) || p.stock <= 0 || o.totalMl + p.ml > LIMIT_ML || o.total + p.price > Number(state.settings.maxCodLimit)) return toast("Limit reached.");
-      const ex = o.items.find(i => i.id === p.id); if (ex) ex.qty += 1; else o.items.push({ id: p.id, name: p.name, size: p.size, ml: p.ml, price: p.price, qty: 1 });
-      p.stock -= 1; o.total += p.price; o.totalMl += p.ml; await saveState(); renderAddMoreModal(); toast(`Added ${p.name}`);
-    }
+    function renderAddMoreModal() { const o = state.orders.find(x => x.id === activeModifyOrderId); if (!o || !canModifyOrder(o)) { closeModal("addMoreModal"); return; } addMoreList.innerHTML = state.catalog.filter(p => p.shopId === o.shopId && !p.globalDisabled && p.stock > 0).map(p => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);"><div><div style="font-size:13px;font-weight:700;">${p.name}</div><div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price}</div></div><button class="btn-plus" onclick="addItemToActiveOrder('${o.id}','${p.id}')">+</button></div>`).join(""); }
+    async function addItemToActiveOrder(orderId, prodId) { const o = state.orders.find(x => x.id === orderId), p = state.catalog.find(x => x.id === prodId); if (!o || !p || !canModifyOrder(o) || p.stock <= 0 || o.totalMl + p.ml > LIMIT_ML || o.total + p.price > Number(state.settings.maxCodLimit)) return toast("Limit reached."); const ex = o.items.find(i => i.id === p.id); if (ex) ex.qty += 1; else o.items.push({ id: p.id, name: p.name, size: p.size, ml: p.ml, price: p.price, qty: 1 }); p.stock -= 1; o.total += p.price; o.totalMl += p.ml; await saveState(); renderAddMoreModal(); toast(`Added ${p.name}`); }
 
     function renderCustomer() {
       const s = state.settings;
@@ -1282,18 +1171,18 @@
       else { surgeStrip.style.display = "none"; }
 
       const u = getUser();
-      profileBtnTxt.textContent = u ? `${u.name.split(" ")[0]}` : "Sign In";
-      profileBtn.className = u ? "signin-pill ok" : "signin-pill";
+      profileBtn.textContent = u ? u.name[0].toUpperCase() : "👤";
+      profileBtn.className = u ? "user-circle ok" : "user-circle";
 
       if (!state.shops.some(x => x.id === selectedShopId) && state.shops.length) selectedShopId = state.shops[0].id;
       const activeShop = state.shops.find(x => x.id === selectedShopId);
       activeStoreLbl.textContent = activeShop ? `Agartala • ${activeShop.name}` : "Agartala";
 
-      const cats = ["Whisky", "Beer", "Rum", "Vodka", "Mixers"];
+      const cats = ["Whisky", "Beer", "Rum", "Vodka", "Wine", "Mixers", "Snacks", "All"];
       catGrid.innerHTML = cats.map(c => `
-        <div class="cat-tile ${selectedCat === c ? "active" : ""}" onclick="selectedCat=(selectedCat==='${c}'?'All':'${c}');renderCustomer()">
-          <img src="${CAT_PHOTOS[c]}" alt="${c}" />
-          <span>${c}</span>
+        <div class="cat-tile ${selectedCat === c ? "active" : ""}" onclick="selectedCat='${c}';renderCustomer()">
+          <img src="${CAT_PHOTOS[c]}" onerror="this.src='${FALLBACK_IMG}'" alt="${c}" />
+          <span>${c === "All" ? "More" : c}</span>
         </div>`).join("");
 
       const cp = state.coupons.find(x => x.active);
@@ -1305,21 +1194,21 @@
       const q = searchInput.value.trim().toLowerCase();
       const items = state.catalog.filter(p => p.shopId === selectedShopId && (selectedCat === "All" || p.cat === selectedCat) && (!q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
 
-      prodGrid.innerHTML = items.length === 0 ? `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;">No drinks found in this store.</div>` : items.map(p => {
+      prodGrid.innerHTML = items.length === 0 ? `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;">No drinks found in this category.</div>` : items.map(p => {
         const qty = cart[p.id] || 0, oos = p.globalDisabled || p.stock <= 0;
-        const imgUrl = p.img || CAT_PHOTOS[p.cat] || CAT_PHOTOS.Whisky;
+        const imgUrl = p.img || CAT_PHOTOS[p.cat] || FALLBACK_IMG;
         return `
-          <div class="p-card ${oos ? "oos" : ""}">
-            <div class="p-img-wrap"><img src="${imgUrl}" alt="${p.name}" /></div>
-            <div class="p-info">
-              <div class="p-name">${p.name}</div>
+          <div class="p-card ${oos ? "oos" : ""}" onclick="openProdDetail('${p.id}')">
+            <div class="p-img-wrap">
+              <img src="${imgUrl}" onerror="this.src='${FALLBACK_IMG}'" alt="${p.name}" />
               <span class="p-size-pill">${p.size}</span>
-              <div class="p-foot">
-                <span class="p-price">₹${p.price}</span>
-                ${oos ? `<span class="badge">OOS</span>` : (qty === 0
-                  ? `<button class="btn-plus" onclick="updateQty('${p.id}',1)">+</button>`
-                  : `<div class="stepper"><button onclick="updateQty('${p.id}',-1)">-</button><span>${qty}</span><button onclick="updateQty('${p.id}',1)">+</button></div>`)}
-              </div>
+            </div>
+            <div class="p-name">${p.name}</div>
+            <div class="p-foot">
+              <div><span class="p-price">₹${p.price}</span>${p.mrp > p.price ? `<span class="p-mrp">₹${p.mrp}</span>` : ""}</div>
+              ${oos ? `<span class="badge">OOS</span>` : (qty === 0
+                ? `<button class="btn-plus" onclick="updateQty('${p.id}',1,event)">+</button>`
+                : `<div class="stepper" onclick="event.stopPropagation()"><button onclick="updateQty('${p.id}',-1,event)">-</button><span>${qty}</span><button onclick="updateQty('${p.id}',1,event)">+</button></div>`)}
             </div>
           </div>`;
       }).join("");
@@ -1329,59 +1218,50 @@
 
       const ord = u ? state.orders.find(o => o.customerPhone === u.phone) : null;
       if (!ord) { activeOrderCard.style.display = "none"; return; }
-      const idx = { pending: 0, searching_rider: 1, rider_assigned: 2, picked_up: 3, delivered: 4 }[ord.status] ?? -1;
       const modifiable = canModifyOrder(ord), isClosed = ["rejected", "cancelled"].includes(ord.status);
 
       activeOrderCard.style.display = "block";
       activeOrderCard.innerHTML = `
-        <div class="sec-title" style="margin-bottom:4px;"><span>Live Order ${ord.id}</span><span class="badge ${isClosed ? "err" : "ok"}">${ord.status.replace("_", " ")}</span></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${ord.shopName} • ₹${ord.total}</strong><button class="btn btn-sm" onclick="openInvoiceModal('${ord.id}')">A4 Bill</button></div>
-        ${!isClosed ? `
-          <div class="steps"><div class="step ${idx >= 0 ? "done" : ""}">Placed</div><div class="step ${idx >= 1 ? "done" : ""}">Finding</div><div class="step ${idx >= 2 ? "done" : ""}">Assigned</div><div class="step ${idx >= 3 ? "done" : ""}">On Way</div><div class="step ${idx >= 4 ? "done" : ""}">Done</div></div>
-          ${modifiable ? `<div style="display:flex;gap:8px;margin-top:10px;"><button class="btn btn-sm btn-gold" style="flex:1;" onclick="openAddMoreModal('${ord.id}')">+ Add Items</button><button class="btn btn-sm btn-red" style="flex:1;" onclick="cancelCustomerOrder('${ord.id}')">Cancel</button></div>` : ""}
-          ${ord.status !== "delivered" ? `<div class="otp-strip"><span>Show <strong>${ord.idType}</strong> & share OTP</span><strong style="font-size:16px;letter-spacing:2px;color:var(--accent);">${ord.otp}</strong></div>` : ""}
-        ` : `<div style="font-size:12px;color:var(--red);margin-top:6px;">Order was ${ord.status}.</div>`}`;
+        <div class="sec-title" style="margin-bottom:6px;"><span>Latest Order ${ord.id}</span><span class="badge ${isClosed ? "err" : (ord.status === "delivered" ? "grn" : "ok")}">${ord.status.replace("_", " ")}</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div><strong>${ord.shopName} • ₹${ord.total}</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">${ord.riderName ? `Rider: ${ord.riderName} (★ ${getRiderAvgRating(ord.riderName)})` : "Processing order..."}</div></div>
+          <button class="btn btn-sm btn-gold" onclick="openTrackModal('${ord.id}')">Track</button>
+        </div>
+        ${modifiable ? `<div style="display:flex;gap:8px;margin-top:10px;"><button class="btn btn-sm" style="flex:1;" onclick="openAddMoreModal('${ord.id}')">+ Add Items</button><button class="btn btn-sm btn-red" style="flex:1;" onclick="cancelCustomerOrder('${ord.id}')">Cancel</button></div>` : ""}
+        ${ord.status === "delivered" && !ord.riderRating ? `<button class="btn btn-gold btn-full btn-sm" style="margin-top:10px;" onclick="openRateRiderModal('${ord.id}')">★ Rate Your Delivery Partner</button>` : ""}`;
+
       if (document.getElementById("cust-sec-orders").style.display === "flex") renderCustomerOrdersTab();
+      if (document.getElementById("cust-sec-account").style.display === "flex") renderAccountPage();
     }
 
     function renderCartModal() {
       const s = state.settings, first = isFirstOrder(), u = getUser();
       cmCupsSub.textContent = `Market rate — ₹${s.cupsPrice}`; cmCupsQty.textContent = cupsQty;
       cmChaknaBadge.textContent = first ? "FREE 1st" : `₹${s.chaknaPrice}`; cmChaknaSub.textContent = first ? "Complimentary on 1st order" : "Snack add-on";
-
       const entries = Object.entries(cart);
-      cartItemsList.innerHTML = entries.length === 0 ? `<div style="text-align:center;color:var(--muted);padding:16px 0;font-size:13px;">Your cart is empty.</div>` : entries.map(([id, qt]) => {
-        const p = state.catalog.find(x => x.id === id);
-        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px;"><div><strong>${p.name}</strong></div><div style="display:flex;align-items:center;gap:10px;"><strong>₹${p.price * qt}</strong><div class="stepper"><button onclick="updateQty('${p.id}',-1)">-</button><span>${qt}</span><button onclick="updateQty('${p.id}',1)">+</button></div></div></div>`;
-      }).join("");
-
+      cartItemsList.innerHTML = entries.length === 0 ? `<div style="text-align:center;color:var(--muted);padding:16px 0;font-size:13px;">Your cart is empty.</div>` : entries.map(([id, qt]) => { const p = state.catalog.find(x => x.id === id); return `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:13px;"><div><strong>${p.name}</strong></div><div style="display:flex;align-items:center;gap:10px;"><strong>₹${p.price * qt}</strong><div class="stepper"><button onclick="updateQty('${p.id}',-1)">-</button><span>${qt}</span><button onclick="updateQty('${p.id}',1)">+</button></div></div></div>`; }).join("");
       const sub = entries.reduce((sum, [id, qt]) => { const p = state.catalog.find(x => x.id === id); return sum + (p ? p.price * qt : 0); }, 0);
       const add = (cupsQty * Number(s.cupsPrice)) + (chaknaToggle.checked ? (first ? 0 : Number(s.chaknaPrice)) : 0);
       const disc = calcDiscount(sub); bDiscRow.style.display = disc > 0 ? "flex" : "none"; bDisc.textContent = `-₹${disc}`;
       const surges = activeSurges(), surgeTotal = surges.reduce((a, x) => a + x.amt, 0);
-      bSurgeRows.innerHTML = surges.map(x => `<div class="bill-row" style="color:var(--amber);"><span>${x.label}</span><span>+₹${x.amt}</span></div>`).join("");
-
+      bSurgeRows.innerHTML = surges.map(x => `<div class="bill-row" style="color:#FBBF24;"><span>${x.label}</span><span>+₹${x.amt}</span></div>`).join("");
       const preWallet = sub > 0 ? Math.max(0, sub - disc) + add + Number(s.deliveryFee) + Number(s.platformFee) + surgeTotal : 0;
       const wBal = u ? getCustomerWallet(u.phone) : 0;
       walletUseRow.style.display = wBal > 0 ? "flex" : "none"; cmWalletAvail.textContent = `₹${wBal}`;
       const walUsed = (wBal > 0 && useWalletToggle.checked) ? Math.min(wBal, preWallet) : 0;
       bWalRow.style.display = walUsed > 0 ? "flex" : "none"; bWal.textContent = `-₹${walUsed}`;
-
       const tot = Math.max(0, preWallet - walUsed);
       bSub.textContent = `₹${sub}`; bAdd.textContent = `₹${add}`; bDel.textContent = `₹${s.deliveryFee}`; bPlat.textContent = `₹${s.platformFee}`; bTotal.textContent = `₹${tot}`;
       codCapNote.textContent = `Up to ₹${s.maxCodLimit}`; onlineCapNote.textContent = `Up to ₹${s.maxOnlineLimit}`;
-      const overCod = tot > Number(s.maxCodLimit);
-      codWarn.style.display = overCod ? "block" : "none"; codWarn.textContent = `COD limit is ₹${s.maxCodLimit}.`;
-      placeOrderBtn.disabled = sub === 0 || overCod || s.dryDay;
-      placeOrderBtn.textContent = u ? (s.dryDay ? "Paused (Dry Day)" : "Place COD Order") : "Sign In / Sign Up to Order";
+      const overCod = tot > Number(s.maxCodLimit); codWarn.style.display = overCod ? "block" : "none"; codWarn.textContent = `COD limit is ₹${s.maxCodLimit}.`;
+      placeOrderBtn.disabled = sub === 0 || overCod || s.dryDay; placeOrderBtn.textContent = u ? (s.dryDay ? "Paused (Dry Day)" : "Place Order") : "Sign In / Sign Up to Order";
     }
 
     async function placeOrder() {
       const u = getUser(); if (!u) { closeModal("cartModal"); toast("Sign In to place orders."); return openAccountModal(); }
-      if (u.status === "restricted") return toast("Account restricted from ordering.");
+      if (u.status === "restricted") return toast("Account restricted.");
       const s = state.settings, shop = state.shops.find(x => x.id === selectedShopId);
       if (s.dryDay || !shop || !shop.open) return toast("Ordering unavailable.");
-
       const items = Object.entries(cart).map(([id, qty]) => { const p = state.catalog.find(x => x.id === id); return { id, name: p.name, size: p.size, ml: p.ml, price: p.price, qty }; });
       if (!items.length) return;
       const first = isFirstOrder(), sub = items.reduce((a, i) => a + i.price * i.qty, 0);
@@ -1391,15 +1271,13 @@
       const wBal = getCustomerWallet(u.phone), walUsed = (wBal > 0 && useWalletToggle.checked) ? Math.min(wBal, preWallet) : 0;
       const total = Math.max(0, preWallet - walUsed);
       if (total > Number(s.maxCodLimit)) return toast(`COD limit is ₹${s.maxCodLimit}.`);
-
       items.forEach(i => { const p = state.catalog.find(x => x.id === i.id); if (p) p.stock = Math.max(0, p.stock - i.qty); });
       const newId = "TRP-" + Math.floor(1000 + Math.random() * 9000);
       if (walUsed > 0) state.creditNotes.unshift({ id: "CN-USE-" + Math.floor(1000 + Math.random() * 9000), phone: u.phone, orderId: newId, amt: -walUsed, reason: "Redeemed on " + newId, date: new Date().toLocaleDateString() });
-
       state.orders.unshift({ id: newId, otp: String(Math.floor(1000 + Math.random() * 9000)), shopId: shop.id, shopName: shop.name, customerName: u.name, customerPhone: u.phone, customerAddr: u.addr, idType: u.idType, items, cupsQty, chaknaFree: chaknaToggle.checked && first, chaknaPaid: chaknaToggle.checked && !first, discount: disc, promoCode: disc > 0 ? appliedOfferCode : "", walletUsed: walUsed, totalMl: totalMl(), total, paymentMode: "COD", status: "pending", invoiceNo: null, riderName: null, riderBike: null, idCheckedAtDoor: false, placedAtMs: Date.now(), createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
       cart = {}; cupsQty = 0; appliedOfferCode = ""; useWalletToggle.checked = false; closeModal("cartModal");
-      animSub.textContent = `${newId} sent to ${shop.name} • ₹${total} COD`; orderAnimOverlay.style.display = "flex";
-      await saveState(); setTimeout(() => { orderAnimOverlay.style.display = "none"; }, 1700);
+      animSub.textContent = `Order ID: ${newId} • ₹${total} COD`; orderAnimOverlay.style.display = "flex";
+      await saveState();
     }
 
     /* ---------- STORE, RIDER & ADMIN RENDERERS ---------- */
@@ -1409,51 +1287,20 @@
       const unlocked = activeStoreSession && state.shops.some(s => s.id === activeStoreSession);
       storeAuth.style.display = unlocked ? "none" : "flex"; storeApp.style.display = unlocked ? "block" : "none";
       if (!unlocked) return;
-
       const shop = state.shops.find(s => s.id === activeStoreSession);
       storeNameHead.textContent = shop.name; storeLicSub.textContent = `${shop.area} • ${shop.license}`;
       storeOpenBtn.textContent = shop.open ? "OPEN" : "CLOSED"; storeOpenBtn.className = shop.open ? "btn btn-sm btn-green" : "btn btn-sm btn-red";
       const list = state.orders.filter(o => o.shopId === shop.id), pend = list.filter(o => o.status === "pending"), act = list.filter(o => ["searching_rider", "rider_assigned", "picked_up"].includes(o.status));
       stKpiPend.textContent = pend.length; stKpiAct.textContent = act.length; stKpiRev.textContent = `₹${list.filter(o => o.status === "delivered").reduce((a, o) => a + o.total, 0)}`;
-
-      stPendingList.innerHTML = pend.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No incoming orders.</div>` : pend.map(o => `
-        <div class="order-item">
-          <div style="display:flex;justify-content:space-between;"><strong>${o.id} • ₹${o.total}</strong><span class="badge">${o.totalMl} ml</span></div>
-          <div style="font-size:12px;color:var(--muted);margin:4px 0;">${o.customerName} (${o.customerPhone}) • ${o.customerAddr}</div>
-          <div style="font-size:12px;">${o.items.map(i => `${i.qty}× ${i.name}`).join("<br>")}</div>
-          <div style="display:flex;gap:8px;margin-top:10px;"><button class="btn btn-gold btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','searching_rider')">Accept & Find Rider</button><button class="btn btn-red btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','rejected')">Decline</button></div>
-        </div>`).join("");
-
-      stActiveList.innerHTML = act.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No active deliveries.</div>` : act.map(o => `
-        <div class="order-item">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${o.id} (${o.invoiceNo})</strong>
-            <select onchange="setOrderStatus('${o.id}', this.value)" style="padding:4px 7px;border-radius:7px;border:1px solid var(--line);font-size:11px;font-weight:700;background:var(--card);color:#FFF;">
-              ${["searching_rider","rider_assigned","picked_up","delivered"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st.replace("_"," ").toUpperCase()}</option>`).join("")}
-            </select>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;"><span style="font-size:12px;color:var(--muted);">${o.riderName || "Finding rider..."} • ₹${o.total}</span><button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button></div>
-        </div>`).join("");
-
-      stHistoryList.innerHTML = list.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No orders yet.</div>` : list.map(o => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${o.id}</strong> • ${o.customerName}<div style="font-size:11px;color:var(--muted);">${o.createdAt} • ₹${o.total}</div></div><button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button></div>`).join("");
-
-      stStockList.innerHTML = state.catalog.filter(p => p.shopId === shop.id).map(p => `
-        <div class="order-item">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${p.name}</strong> <span class="badge">${p.cat}</span><div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price}</div></div><div style="display:flex;gap:5px;"><button class="btn btn-sm" onclick="editStoreProduct('${p.id}')">Edit</button><button class="btn btn-sm btn-red" onclick="deleteProduct('${p.id}')">Del</button></div></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;"><div style="display:flex;align-items:center;gap:6px;font-size:12px;"><span>Stock:</span><button class="btn btn-sm" onclick="adjustStock('${p.id}',-1)">-</button><strong>${p.stock}</strong><button class="btn btn-sm" onclick="adjustStock('${p.id}',1)">+</button></div><button class="btn btn-sm ${p.stock === 0 ? "btn-red" : ""}" onclick="toggleStoreOOS('${p.id}')">${p.stock === 0 ? "Mark In Stock" : "Out of Stock"}</button></div>
-        </div>`).join("");
-
+      stPendingList.innerHTML = pend.map(o => `<div class="order-item"><div style="display:flex;justify-content:space-between;"><strong>${o.id} • ₹${o.total}</strong><span class="badge">${o.totalMl} ml</span></div><div style="font-size:12px;color:var(--muted);margin:4px 0;">${o.customerName} (${o.customerPhone}) • ${o.customerAddr}</div><div style="font-size:12px;">${o.items.map(i => `${i.qty}× ${i.name}`).join("<br>")}</div><div style="display:flex;gap:8px;margin-top:10px;"><button class="btn btn-gold btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','searching_rider')">Accept & Find Rider</button><button class="btn btn-red btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','rejected')">Decline</button></div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No incoming orders.</div>`;
+      stActiveList.innerHTML = act.map(o => `<div class="order-item"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>${o.id}</strong><select onchange="setOrderStatus('${o.id}', this.value)" style="padding:4px 7px;border-radius:7px;border:1px solid var(--line);font-size:11px;font-weight:700;background:var(--card);color:#FFF;">${["searching_rider","rider_assigned","picked_up","delivered"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st.replace("_"," ").toUpperCase()}</option>`).join("")}</select></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;"><span style="font-size:12px;color:var(--muted);">${o.riderName || "Finding rider..."} • ₹${o.total}</span><button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button></div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No active deliveries.</div>`;
+      stHistoryList.innerHTML = list.map(o => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${o.id}</strong> • ${o.customerName}<div style="font-size:11px;color:var(--muted);">${o.createdAt} • ₹${o.total}</div></div><button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No orders yet.</div>`;
+      stStockList.innerHTML = state.catalog.filter(p => p.shopId === shop.id).map(p => `<div class="order-item"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${p.name}</strong> <span class="badge">${p.cat}</span><div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price}</div></div><div style="display:flex;gap:5px;"><button class="btn btn-sm" onclick="editStoreProduct('${p.id}')">Edit</button><button class="btn btn-sm btn-red" onclick="deleteProduct('${p.id}')">Del</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;"><div style="display:flex;align-items:center;gap:6px;font-size:12px;"><span>Stock:</span><button class="btn btn-sm" onclick="adjustStock('${p.id}',-1)">-</button><strong>${p.stock}</strong><button class="btn btn-sm" onclick="adjustStock('${p.id}',1)">+</button></div><button class="btn btn-sm ${p.stock === 0 ? "btn-red" : ""}" onclick="toggleStoreOOS('${p.id}')">${p.stock === 0 ? "Mark In Stock" : "Out of Stock"}</button></div></div>`).join("");
       stOffersList.innerHTML = state.offers.filter(o => o.shopId === shop.id).map(o => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${o.title}</strong> <span class="badge ok">${o.code}</span></div><div style="display:flex;gap:6px;"><button class="btn btn-sm ${o.active ? "btn-gold" : ""}" onclick="toggleOfferActive('${o.id}')">${o.active ? "ON" : "OFF"}</button><button class="btn btn-sm btn-red" onclick="deleteOffer('${o.id}')">Del</button></div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No offers yet.</div>`;
     }
-
     function editStoreProduct(id) { const p = state.catalog.find(x => x.id === id); if (!p) return; stEditProdId.value = p.id; stPCat.value = p.cat; stPName.value = p.name; stPSize.value = p.size; stPMl.value = p.ml; stPPrice.value = p.price; stPMrp.value = p.mrp; stPStock.value = p.stock; stProdFormTitle.textContent = "Edit Product"; stCancelEditBtn.style.display = "inline-flex"; }
     function resetStoreProdForm() { stEditProdId.value = ""; stPName.value = ""; stPPrice.value = ""; stPMrp.value = ""; stPStock.value = 15; stProdFormTitle.textContent = "Add New Product"; stCancelEditBtn.style.display = "none"; }
-    async function saveStoreProduct() {
-      if (!stPName.value.trim() || !stPPrice.value) return toast("Enter name & price.");
-      const id = stEditProdId.value;
-      if (id) { const p = state.catalog.find(x => x.id === id); if (p) { p.cat = stPCat.value; p.name = stPName.value.trim(); p.size = stPSize.value.trim() || "750 ml"; p.ml = Number(stPMl.value) || 0; p.price = Number(stPPrice.value); p.mrp = Number(stPMrp.value) || p.price; p.stock = Number(stPStock.value) || 0; } }
-      else { state.catalog.push({ id: "p_" + Date.now(), shopId: activeStoreSession, cat: stPCat.value, name: stPName.value.trim(), size: stPSize.value.trim() || "750 ml", ml: Number(stPMl.value) || 0, price: Number(stPPrice.value), mrp: Number(stPMrp.value) || Number(stPPrice.value), stock: Number(stPStock.value) || 10, globalDisabled: false }); }
-      resetStoreProdForm(); await saveState(); toast("Saved.");
-    }
+    async function saveStoreProduct() { if (!stPName.value.trim() || !stPPrice.value) return toast("Enter name & price."); const id = stEditProdId.value; if (id) { const p = state.catalog.find(x => x.id === id); if (p) { p.cat = stPCat.value; p.name = stPName.value.trim(); p.size = stPSize.value.trim() || "750 ml"; p.ml = Number(stPMl.value) || 0; p.price = Number(stPPrice.value); p.mrp = Number(stPMrp.value) || p.price; p.stock = Number(stPStock.value) || 0; } } else { state.catalog.push({ id: "p_" + Date.now(), shopId: activeStoreSession, cat: stPCat.value, name: stPName.value.trim(), size: stPSize.value.trim() || "750 ml", ml: Number(stPMl.value) || 0, price: Number(stPPrice.value), mrp: Number(stPMrp.value) || Number(stPPrice.value), stock: Number(stPStock.value) || 10, globalDisabled: false }); } resetStoreProdForm(); await saveState(); toast("Saved."); }
     async function toggleStoreOOS(id) { const p = state.catalog.find(x => x.id === id); if (!p) return; p.stock = p.stock === 0 ? 10 : 0; await saveState(); }
     async function addStoreOffer() { if (!ofTitle.value.trim() || !ofCode.value.trim() || !ofVal.value) return toast("Fill details."); state.offers.push({ id: "of_" + Date.now(), shopId: activeStoreSession, title: ofTitle.value.trim(), code: ofCode.value.trim().toUpperCase(), type: ofType.value, val: Number(ofVal.value), minOrder: Number(ofMin.value) || 0, active: true }); ofTitle.value = ""; ofCode.value = ""; ofVal.value = ""; await saveState(); toast("Published."); }
     async function toggleOfferActive(id) { const o = state.offers.find(x => x.id === id); if (!o) return; o.active = !o.active; await saveState(); }
@@ -1467,14 +1314,13 @@
       const unlocked = activeRiderSession && state.riders.some(r => r.id === activeRiderSession);
       riderAuth.style.display = unlocked ? "none" : "flex"; riderApp.style.display = unlocked ? "block" : "none";
       if (!unlocked) return;
-
       const r = state.riders.find(x => x.id === activeRiderSession);
       riderNameHead.textContent = r.name; riderBikeSub.textContent = `${r.bike} • ${r.zone}`;
       const isOnline = r.online !== false; riderDutyBtn.textContent = isOnline ? "ONLINE" : "OFFLINE"; riderDutyBtn.className = isOnline ? "btn btn-sm btn-green" : "btn btn-sm btn-red";
       if (ZONE_COORDS[r.zone]) riderZoneSel.value = r.zone;
       const done = state.orders.filter(o => o.status === "delivered" && o.riderName === r.name);
-      rdDone.textContent = done.length; rdEarn.textContent = `₹${done.length * r.payout}`; rdRate.textContent = `₹${r.payout}`;
-      rdHistoryList.innerHTML = done.map(o => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${o.id}</strong> • ${o.shopName}</div><span class="badge ok">+₹${r.payout}</span></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No deliveries yet.</div>`;
+      rdDone.textContent = done.length; rdEarn.textContent = `₹${done.length * r.payout}`; rdRating.textContent = `★ ${getRiderAvgRating(r.name)}`;
+      rdHistoryList.innerHTML = done.map(o => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${o.id}</strong> • ${o.shopName}${o.riderReview ? `<div style="font-size:11px;color:var(--muted);">"${o.riderReview}"</div>` : ""}</div><div style="display:flex;gap:6px;">${o.riderRating ? `<span class="badge ok">${o.riderRating}★</span>` : ""}<span class="badge grn">+₹${r.payout}</span></div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No deliveries yet.</div>`;
 
       const act = state.orders.find(o => o.riderName === r.name && ["rider_assigned", "picked_up"].includes(o.status));
       const activeKey = act ? `${act.id}|${act.status}|${act.idCheckedAtDoor}|${act.total}` : "NONE";
@@ -1493,19 +1339,9 @@
                 : `<div style="margin-top:12px;padding:10px;background:var(--green-bg);border:1px solid var(--green);border-radius:10px;font-size:12px;color:var(--green);font-weight:700;">✓ 21+ ID Verified — Step 2: Enter OTP</div><input id="rdOtpIn" type="tel" inputmode="numeric" maxlength="4" placeholder="Enter 4-Digit OTP" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin-top:8px;font-weight:800;letter-spacing:3px;background:var(--bg-2);color:#FFF;" /><button class="btn btn-gold btn-full" style="margin-top:10px;" onclick="completeDelivery('${act.id}')">Verify OTP & Deliver</button>`)}`;
         } else { rdActiveWrap.style.display = "none"; rdActiveBox.innerHTML = ""; }
       }
-
       if (!isOnline) { rdAvailList.innerHTML = `<div style="font-size:12px;color:var(--red);">You are Offline.</div>`; return; }
-      const avail = state.orders.filter(o => o.status === "searching_rider").map(o => {
-        const sh = state.shops.find(x => x.id === o.shopId) || { lat: 23.83, lng: 91.28 };
-        const d = distKm(r.lat, r.lng, sh.lat, sh.lng);
-        return { o, d, isClosest: d === Math.min(...state.riders.map(x => distKm(x.lat, x.lng, sh.lat, sh.lng))) };
-      }).sort((a, b) => a.d - b.d);
-      rdAvailList.innerHTML = avail.map(({ o, d, isClosest }) => `
-        <div class="order-item" style="${isClosest ? "border-color:var(--accent);" : ""}">
-          <div style="display:flex;justify-content:space-between;"><strong>${o.shopName}</strong><span class="badge ${isClosest ? "ok" : ""}">${d} km ${isClosest ? "• CLOSEST" : ""}</span></div>
-          <div style="font-size:12px;color:var(--muted);margin:4px 0;">${o.id} • Earn ₹${r.payout} • ${o.customerAddr}</div>
-          <button class="btn btn-gold btn-sm btn-full" style="margin-top:8px;" ${act ? "disabled" : ""} onclick="claimOrder('${o.id}')">Accept Delivery</button>
-        </div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No pickups right now.</div>`;
+      const avail = state.orders.filter(o => o.status === "searching_rider").map(o => { const sh = state.shops.find(x => x.id === o.shopId) || { lat: 23.83, lng: 91.28 }; const d = distKm(r.lat, r.lng, sh.lat, sh.lng); return { o, d, isClosest: d === Math.min(...state.riders.map(x => distKm(x.lat, x.lng, sh.lat, sh.lng))) }; }).sort((a, b) => a.d - b.d);
+      rdAvailList.innerHTML = avail.map(({ o, d, isClosest }) => `<div class="order-item" style="${isClosest ? "border-color:var(--accent);" : ""}"><div style="display:flex;justify-content:space-between;"><strong>${o.shopName}</strong><span class="badge ${isClosest ? "ok" : ""}">${d} km ${isClosest ? "• CLOSEST" : ""}</span></div><div style="font-size:12px;color:var(--muted);margin:4px 0;">${o.id} • Earn ₹${r.payout} • ${o.customerAddr}</div><button class="btn btn-gold btn-sm btn-full" style="margin-top:8px;" ${act ? "disabled" : ""} onclick="claimOrder('${o.id}')">Accept Delivery</button></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No pickups right now.</div>`;
     }
     async function toggleRiderDuty() { const r = state.riders.find(x => x.id === activeRiderSession); if (!r) return; r.online = r.online === false ? true : false; await saveState(); }
     async function updateRiderZone(z) { const r = state.riders.find(x => x.id === activeRiderSession); if (!r) return; r.zone = z; if (ZONE_COORDS[z]) { r.lat = ZONE_COORDS[z][0]; r.lng = ZONE_COORDS[z][1]; } await saveState(); toast(`Zone: ${z}`); }
@@ -1513,61 +1349,27 @@
     async function markIdVerified(id) { const o = state.orders.find(x => x.id === id); if (!o) return; o.idCheckedAtDoor = true; await saveState(); }
     async function completeDelivery(id) { const o = state.orders.find(x => x.id === id); if (!o || !o.idCheckedAtDoor) return toast("Verify ID first."); if (document.getElementById("rdOtpIn").value.trim() !== o.otp) return toast("Invalid OTP."); o.status = "delivered"; await saveState(); toast("Delivered!"); }
 
-    /* ---------- SUPER ADMIN ---------- */
-    function populateAdminSettings(force) {
-      if (!force && document.activeElement && document.activeElement.closest("#atab-settings")) return;
-      const s = state.settings;
-      setEta.value = s.eta; setAccent.value = s.accentColor || "#FFD000"; setDryMsg.value = s.dryDayMsg || DEFAULT_STATE.settings.dryDayMsg;
-      setRainOn.checked = s.rainOn; setRainAmt.value = s.rainAmt; setNightOn.checked = s.nightOn; setNightAmt.value = s.nightAmt;
-      setCustomOn.checked = s.customOn; setCustomLbl.value = s.customLbl; setCustomAmt.value = s.customAmt;
-      setMaxCod.value = s.maxCodLimit; setMaxOnline.value = s.maxOnlineLimit; setDelFee.value = s.deliveryFee; setPlatFee.value = s.platformFee;
-      setCups.value = s.cupsPrice; setChakna.value = s.chaknaPrice; setSupPhone.value = s.supportPhone; setSupEmail.value = s.supportEmail;
-      setStorePin.value = s.storePin; setRiderPin.value = s.riderPin; setAdminPin.value = s.adminPin; setFbUrl.value = getFbUrl();
-    }
+    function populateAdminSettings(force) { if (!force && document.activeElement && document.activeElement.closest("#atab-settings")) return; const s = state.settings; setEta.value = s.eta; setAccent.value = s.accentColor || "#FFD000"; setDryMsg.value = s.dryDayMsg || DEFAULT_STATE.settings.dryDayMsg; setRainOn.checked = s.rainOn; setRainAmt.value = s.rainAmt; setNightOn.checked = s.nightOn; setNightAmt.value = s.nightAmt; setCustomOn.checked = s.customOn; setCustomLbl.value = s.customLbl; setCustomAmt.value = s.customAmt; setMaxCod.value = s.maxCodLimit; setMaxOnline.value = s.maxOnlineLimit; setDelFee.value = s.deliveryFee; setPlatFee.value = s.platformFee; setCups.value = s.cupsPrice; setChakna.value = s.chaknaPrice; setSupPhone.value = s.supportPhone; setSupEmail.value = s.supportEmail; setStorePin.value = s.storePin; setRiderPin.value = s.riderPin; setAdminPin.value = s.adminPin; setFbUrl.value = getFbUrl(); }
     function populateAdminPolicies(force) { if (!force && document.activeElement && document.activeElement.closest("#atab-policies")) return; polReturn.value = state.policies.returnPolicy; polRefund.value = state.policies.refundPolicy; polTerms.value = state.policies.termsPolicy; }
     function openEditCustModal(phone) { const c = state.customers.find(x => x.phone === phone); if (!c) return; ecOrigPhone.value = c.phone; ecUserId.value = c.userId; ecName.value = c.name; ecPhone.value = c.phone; ecDob.value = c.dob; ecAddr.value = c.addr; ecIdType.value = c.idType; ecStatus.value = c.status || "active"; editCustModal.style.display = "flex"; }
-    async function saveAdminCustEdit() { const c = state.customers.find(x => x.phone === ecOrigPhone.value); if (!c) return; c.name = ecName.value.trim(); c.phone = ecPhone.value.trim(); c.dob = ecDob.value; c.addr = ecAddr.value.trim(); c.idType = ecIdType.value; c.status = ecStatus.value; closeModal("editCustModal"); await saveState(); toast("Customer updated!"); }
+    async function saveAdminCustEdit() { const c = state.customers.find(x => x.phone === ecOrigPhone.value); if (!c) return; c.name = ecName.value.trim(); c.phone = ecPhone.value.trim(); c.dob = ecDob.value; c.addr = ecAddr.value.trim(); c.idType = ecIdType.value; c.status = ecStatus.value; closeModal("editCustModal"); await saveState(); toast("Updated!"); }
     async function setCustomerStatus(phone, status) { const c = state.customers.find(x => x.phone === phone); if (!c) return; c.status = status; await saveState(); toast(`${c.userId} → ${status.toUpperCase()}`); }
 
     function renderAdmin() {
       adminAuth.style.display = activeAdminSession ? "none" : "flex"; adminApp.style.display = activeAdminSession ? "block" : "none";
       if (!activeAdminSession) return;
       const s = state.settings; adminDryBtn.textContent = s.dryDay ? "Dry Day: ON" : "Dry Day: OFF"; adminDryBtn.className = s.dryDay ? "btn btn-sm btn-red" : "btn btn-sm";
-
-      admOrdersList.innerHTML = state.orders.map(o => `
-        <div class="order-item">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><strong>${o.id} • ${o.shopName} • ₹${o.total}</strong>
-            <div style="display:flex;gap:6px;"><button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button>
-              <select onchange="setOrderStatus('${o.id}', this.value)" style="padding:5px 8px;border-radius:7px;border:1px solid var(--line);font-size:11px;font-weight:700;background:var(--card);color:#FFF;">
-                ${["pending","searching_rider","rider_assigned","picked_up","delivered","rejected","cancelled"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st.replace("_"," ").toUpperCase()}</option>`).join("")}
-              </select>
-            </div>
-          </div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px;">${o.customerName} (${o.customerPhone}) • OTP: <strong style="color:#FFF;">${o.otp}</strong></div>
-        </div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No orders yet.</div>`;
-
+      admOrdersList.innerHTML = state.orders.map(o => `<div class="order-item"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><strong>${o.id} • ${o.shopName} • ₹${o.total}</strong><div style="display:flex;gap:6px;"><button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button><select onchange="setOrderStatus('${o.id}', this.value)" style="padding:5px 8px;border-radius:7px;border:1px solid var(--line);font-size:11px;font-weight:700;background:var(--card);color:#FFF;">${["pending","searching_rider","rider_assigned","picked_up","delivered","rejected","cancelled"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st.replace("_"," ").toUpperCase()}</option>`).join("")}</select></div></div><div style="font-size:12px;color:var(--muted);margin-top:4px;">${o.customerName} (${o.customerPhone}) • OTP: <strong style="color:#FFF;">${o.otp}</strong> ${o.riderRating ? `• Rider Rated ${o.riderRating}★` : ""}</div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No orders yet.</div>`;
       const cq = (document.getElementById("admCustSearch")?.value || "").trim().toLowerCase();
       const filteredCusts = state.customers.filter(c => !cq || `${c.userId} ${c.name} ${c.phone} ${c.addr} ${c.status}`.toLowerCase().includes(cq));
       admCustCount.textContent = `${filteredCusts.length} Users`;
-      admCustomersList.innerHTML = filteredCusts.map(c => `
-        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div><strong>${c.name}</strong> <span class="badge ok">${c.userId}</span> <span class="badge ${c.status === "active" ? "grn" : "err"}">${(c.status || "active").toUpperCase()}</span><div style="font-size:11px;color:var(--muted);margin-top:2px;">${c.phone} • Wallet: ₹${getCustomerWallet(c.phone)} • ${c.addr}</div></div>
-          <div style="display:flex;gap:6px;"><button class="btn btn-sm" onclick="openEditCustModal('${c.phone}')">Edit</button>
-            <select onchange="setCustomerStatus('${c.phone}', this.value)" style="padding:5px 7px;border-radius:7px;border:1px solid var(--line);font-size:11px;font-weight:700;background:var(--card);color:#FFF;">
-              ${["active","restricted","suspended","disabled","blocked"].map(st => `<option value="${st}" ${(c.status || "active") === st ? "selected" : ""}>${st.toUpperCase()}</option>`).join("")}
-            </select>
-          </div>
-        </div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No customers found.</div>`;
-
-      admCouponsList.innerHTML = state.coupons.map(c => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${c.code}</strong> <span class="badge ok">${c.type === "pct" ? c.val + "% OFF" : "₹" + c.val + " OFF"}</span><div style="font-size:11px;color:var(--muted);">${c.title} • Min ₹${c.minOrder}</div></div><div style="display:flex;gap:6px;"><button class="btn btn-sm ${c.active ? "btn-gold" : ""}" onclick="toggleGlobalCoupon('${c.id}')">${c.active ? "ON" : "OFF"}</button><button class="btn btn-sm btn-red" onclick="deleteGlobalCoupon('${c.id}')">Del</button></div></div>`).join("");
-      admCreditsList.innerHTML = state.creditNotes.map(c => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${c.id}</strong> • ${c.phone}<div style="font-size:11px;color:var(--muted);">${c.reason} • ${c.date}</div></div><span class="badge ${c.amt >= 0 ? "ok" : "err"}">${c.amt >= 0 ? "+₹" + c.amt : "-₹" + Math.abs(c.amt)}</span></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No credit notes.</div>`;
-
-      const curF = admStockFilter.value || "all";
-      admStockFilter.innerHTML = `<option value="all">All Stores</option>` + state.shops.map(sh => `<option value="${sh.id}">${sh.name}</option>`).join("");
-      admStockFilter.value = curF; npShop.innerHTML = state.shops.map(sh => `<option value="${sh.id}">${sh.name}</option>`).join("");
+      admCustomersList.innerHTML = filteredCusts.map(c => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div><strong>${c.name}</strong> <span class="badge ok">${c.userId}</span> <span class="badge ${c.status === "active" ? "grn" : "err"}">${(c.status || "active").toUpperCase()}</span><div style="font-size:11px;color:var(--muted);margin-top:2px;">${c.phone} • Wallet: ₹${getCustomerWallet(c.phone)} • ${c.addr}</div></div><div style="display:flex;gap:6px;"><button class="btn btn-sm" onclick="openEditCustModal('${c.phone}')">Edit</button><select onchange="setCustomerStatus('${c.phone}', this.value)" style="padding:5px 7px;border-radius:7px;border:1px solid var(--line);font-size:11px;font-weight:700;background:var(--card);color:#FFF;">${["active","restricted","suspended","disabled","blocked"].map(st => `<option value="${st}" ${(c.status || "active") === st ? "selected" : ""}>${st.toUpperCase()}</option>`).join("")}</select></div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No customers found.</div>`;
+      admCouponsList.innerHTML = state.coupons.map(c => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${c.code}</strong> <span class="badge ok">${c.type === "pct" ? c.val + "% OFF" : "₹" + c.val + " OFF"}</span></div><div style="display:flex;gap:6px;"><button class="btn btn-sm ${c.active ? "btn-gold" : ""}" onclick="toggleGlobalCoupon('${c.id}')">${c.active ? "ON" : "OFF"}</button><button class="btn btn-sm btn-red" onclick="deleteGlobalCoupon('${c.id}')">Del</button></div></div>`).join("");
+      admCreditsList.innerHTML = state.creditNotes.map(c => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${c.id}</strong> • ${c.phone}<div style="font-size:11px;color:var(--muted);">${c.reason}</div></div><span class="badge ${c.amt >= 0 ? "ok" : "err"}">${c.amt >= 0 ? "+₹" + c.amt : "-₹" + Math.abs(c.amt)}</span></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No credit notes.</div>`;
+      const curF = admStockFilter.value || "all"; admStockFilter.innerHTML = `<option value="all">All Stores</option>` + state.shops.map(sh => `<option value="${sh.id}">${sh.name}</option>`).join(""); admStockFilter.value = curF; npShop.innerHTML = state.shops.map(sh => `<option value="${sh.id}">${sh.name}</option>`).join("");
       admProdList.innerHTML = (curF === "all" ? state.catalog : state.catalog.filter(p => p.shopId === curF)).map(p => `<div class="order-item"><div style="display:flex;justify-content:space-between;"><div><strong>${p.name}</strong> <span class="badge">${p.cat}</span></div><button class="btn btn-sm btn-red" onclick="deleteProduct('${p.id}')">Del</button></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;"><div style="display:flex;align-items:center;gap:6px;font-size:12px;"><span>Stock:</span><button class="btn btn-sm" onclick="adjustStock('${p.id}',-1)">-</button><strong>${p.stock}</strong><button class="btn btn-sm" onclick="adjustStock('${p.id}',1)">+</button></div><button class="btn btn-sm ${p.globalDisabled ? "btn-red" : "btn-green"}" onclick="toggleGlobalStock('${p.name.replace(/'/g,"\\'")}')">${p.globalDisabled ? "OFF" : "ON"}</button></div></div>`).join("");
       admShopsList.innerHTML = state.shops.map(sh => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${sh.name}</strong><div style="font-size:11px;color:var(--muted);">${sh.area}</div></div><button class="btn btn-sm btn-red" onclick="deleteShop('${sh.id}')">Remove</button></div>`).join("");
-      admRidersList.innerHTML = state.riders.map(r => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${r.name}</strong> <span class="badge ${r.online !== false ? "grn" : "err"}">${r.online !== false ? "ON" : "OFF"}</span></div><button class="btn btn-sm btn-red" onclick="deleteRider('${r.id}')">Remove</button></div>`).join("");
+      admRidersList.innerHTML = state.riders.map(r => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${r.name}</strong> <span class="badge ok">★ ${getRiderAvgRating(r.name)}</span> <span class="badge ${r.online !== false ? "grn" : "err"}">${r.online !== false ? "ON" : "OFF"}</span></div><button class="btn btn-sm btn-red" onclick="deleteRider('${r.id}')">Remove</button></div>`).join("");
       populateAdminSettings(false); populateAdminPolicies(false);
     }
 
