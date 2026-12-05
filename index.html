@@ -18,7 +18,6 @@
       --amber: #D97706;
       --amber-bg: #FFFBEB;
       --red: #DC2626;
-      --gold: #F59E0B;
       --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif; }
@@ -32,9 +31,9 @@
     .eta-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(245,158,11,0.16); color: #FBBF24; border: 1px solid rgba(245,158,11,0.3); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; letter-spacing: 0.3px; text-transform: uppercase; }
     .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; margin-top: 4px; }
     .brand-sub { font-size: 12px; color: #94A3B8; margin-top: 2px; }
-    .hdr-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+    .hdr-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
     .id-pill { padding: 7px 11px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #FFF; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .id-pill.ok { background: rgba(12,131,31,0.25); border-color: #22C55E; color: #86EFAC; }
+    .id-pill.ok { background: rgba(12,131,31,0.28); border-color: #22C55E; color: #86EFAC; }
 
     .search-wrap { margin-top: 14px; position: relative; }
     .search-wrap input { width: 100%; padding: 11px 14px 11px 38px; border-radius: 12px; border: none; background: #FFF; color: var(--text); font-weight: 500; box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
@@ -52,8 +51,12 @@
     .auth-card p { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
 
     /* Banners & Strips */
+    .promo-banner { background: var(--ink); color: #FDE047; padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 700; display: none; text-align: center; }
     .dry-banner { background: #FEF2F2; border: 1px solid #FECACA; color: var(--red); padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; }
     .surge-strip { background: var(--amber-bg); border: 1px solid #FDE68A; color: #92400E; padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 700; display: none; }
+    .offer-strip { display: flex; gap: 8px; overflow-x: auto; }
+    .offer-strip::-webkit-scrollbar { display: none; }
+    .offer-pill { flex: 0 0 auto; background: var(--emerald-bg); border: 1px dashed var(--emerald); color: var(--emerald); padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; }
     .h-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; max-width: 100%; }
     .h-scroll::-webkit-scrollbar { display: none; }
 
@@ -110,12 +113,13 @@
     .kpi .k-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
     .kpi .k-val { font-size: 20px; font-weight: 800; margin-top: 3px; }
 
-    .btn { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: #FFF; color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: #FFF; color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-dark { background: var(--ink); color: #FFF; border-color: var(--ink); }
     .btn-green { background: var(--emerald); color: #FFF; border-color: var(--emerald); }
     .btn-red { background: #FEF2F2; color: var(--red); border-color: #FECACA; }
+    .btn-amber { background: var(--amber-bg); color: #92400E; border-color: #FDE68A; }
     .btn-sm { padding: 7px 10px; font-size: 11px; border-radius: 8px; }
     .btn-full { width: 100%; }
 
@@ -207,7 +211,7 @@
         </div>
         <div class="hdr-actions">
           <button class="id-pill" onclick="openHelpModal()">Help</button>
-          <button id="profileBtn" class="id-pill" onclick="openAccountOrVerify()">Verify 21+ ID</button>
+          <button id="profileBtn" class="id-pill" onclick="openAccountModal()">My Account</button>
         </div>
       </div>
       <div class="search-wrap">
@@ -217,6 +221,7 @@
     </div>
 
     <div class="wrap">
+      <div id="promoBanner" class="promo-banner"></div>
       <div id="dryDayBanner" class="dry-banner">Dry Day Lock Active — Ordering is suspended per Tripura Excise rules.</div>
       <div id="surgeStrip" class="surge-strip"></div>
       <div id="activeOrderCard" class="card" style="display:none;"></div>
@@ -225,6 +230,8 @@
         <div class="sec-title"><span>Select Licensed Store</span><span id="shopCountLbl"></span></div>
         <div id="shopChips" class="h-scroll"></div>
       </div>
+
+      <div id="shopOffersStrip" class="offer-strip" style="display:none;"></div>
 
       <div class="meter-card">
         <div class="meter-head">
@@ -267,7 +274,7 @@
             <div class="brand-title" id="storeNameHead">Store Console</div>
             <div class="brand-sub" id="storeLicSub"></div>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;">
+          <div class="hdr-actions">
             <button id="storeOpenBtn" class="btn btn-sm" onclick="toggleCurrentStoreOpen()">OPEN</button>
             <button class="btn btn-sm" onclick="logoutPortal('store')">Lock</button>
           </div>
@@ -284,7 +291,8 @@
         <div class="sub-tabs">
           <button class="a-tab active" data-sttab="live" onclick="switchStoreTab('live')">Live Orders</button>
           <button class="a-tab" data-sttab="history" onclick="switchStoreTab('history')">Order History & Bills</button>
-          <button class="a-tab" data-sttab="stock" onclick="switchStoreTab('stock')">My Store Stock</button>
+          <button class="a-tab" data-sttab="stock" onclick="switchStoreTab('stock')">Inventory</button>
+          <button class="a-tab" data-sttab="offers" onclick="switchStoreTab('offers')">Store Offers</button>
         </div>
 
         <!-- Store Tab 1: Live Orders -->
@@ -301,14 +309,58 @@
 
         <!-- Store Tab 2: Order History & A4 Bills -->
         <div id="sttab-history" class="card" style="display:none;">
-          <div class="sec-title"><span>All Store Orders (Tap to View Details / A4 Bill)</span></div>
+          <div class="sec-title"><span>All Store Orders (Tap for Details & A4 Bill)</span></div>
           <div id="stHistoryList"></div>
         </div>
 
-        <!-- Store Tab 3: Store Stock Manager -->
-        <div id="sttab-stock" class="card" style="display:none;">
-          <div class="sec-title">Manage Your Store Inventory</div>
-          <div id="stStockList"></div>
+        <!-- Store Tab 3: Full Inventory Manager (Add / Edit / Remove / OOS) -->
+        <div id="sttab-stock" class="grid-2" style="display:none;">
+          <div class="card">
+            <div class="sec-title" id="stProdFormTitle">Add New Product</div>
+            <input type="hidden" id="stEditProdId" />
+            <div class="field"><label>Category</label>
+              <select id="stPCat"><option>Whisky</option><option>Beer</option><option>Rum</option><option>Vodka</option><option>Mixers</option></select>
+            </div>
+            <div class="field"><label>Product Name</label><input id="stPName" placeholder="e.g., Jameson Irish Whiskey" /></div>
+            <div class="grid-2">
+              <div class="field"><label>Size Label</label><input id="stPSize" placeholder="750 ml" /></div>
+              <div class="field"><label>Volume (ml)</label><input id="stPMl" type="number" value="750" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Selling Price (₹)</label><input id="stPPrice" type="number" placeholder="950" /></div>
+              <div class="field"><label>MRP (₹)</label><input id="stPMrp" type="number" placeholder="1050" /></div>
+            </div>
+            <div class="field"><label>Stock Units</label><input id="stPStock" type="number" value="15" /></div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-dark" style="flex:1;" onclick="saveStoreProduct()">Save Product</button>
+              <button id="stCancelEditBtn" class="btn" style="display:none;" onclick="resetStoreProdForm()">Cancel</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="sec-title">Your Store Inventory</div>
+            <div id="stStockList" style="max-height:520px;overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <!-- Store Tab 4: Store Offers Manager -->
+        <div id="sttab-offers" class="grid-2" style="display:none;">
+          <div class="card">
+            <div class="sec-title">Create Store Offer / Promo</div>
+            <div class="field"><label>Offer Title</label><input id="ofTitle" placeholder="e.g., Weekend Flat ₹50 Off" /></div>
+            <div class="field"><label>Promo Code</label><input id="ofCode" placeholder="e.g., SAVE50" style="text-transform:uppercase;" /></div>
+            <div class="grid-2">
+              <div class="field"><label>Discount Type</label>
+                <select id="ofType"><option value="flat">Flat ₹ Off</option><option value="pct">Percentage % Off</option></select>
+              </div>
+              <div class="field"><label>Discount Value</label><input id="ofVal" type="number" placeholder="50" /></div>
+            </div>
+            <div class="field"><label>Minimum Order Value (₹)</label><input id="ofMin" type="number" value="500" /></div>
+            <button class="btn btn-green btn-full" onclick="addStoreOffer()">+ Publish Offer</button>
+          </div>
+          <div class="card">
+            <div class="sec-title">Active & Past Store Offers</div>
+            <div id="stOffersList"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -334,7 +386,10 @@
             <div class="brand-title" id="riderNameHead">Rider Console</div>
             <div class="brand-sub" id="riderBikeSub"></div>
           </div>
-          <button class="btn btn-sm" onclick="logoutPortal('rider')">Lock</button>
+          <div class="hdr-actions">
+            <button id="riderDutyBtn" class="btn btn-sm btn-green" onclick="toggleRiderDuty()">ONLINE</button>
+            <button class="btn btn-sm" onclick="logoutPortal('rider')">Lock</button>
+          </div>
         </div>
       </div>
 
@@ -345,14 +400,37 @@
           <div class="kpi"><div class="k-lbl">Rate / Order</div><div class="k-val" id="rdRate">₹40</div></div>
         </div>
 
-        <div id="rdActiveWrap" class="card" style="display:none;">
-          <div class="sec-title">Active Delivery</div>
-          <div id="rdActiveBox"></div>
+        <div class="card" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div style="font-size:12px;font-weight:700;">Current Agartala Zone (GPS Ranking):</div>
+          <select id="riderZoneSel" onchange="updateRiderZone(this.value)" style="padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;font-weight:700;">
+            <option value="Battala">Battala</option>
+            <option value="GB Bazar">GB Bazar</option>
+            <option value="Kaman Chowmuhani">Kaman Chowmuhani</option>
+            <option value="Math Chowmuhani">Math Chowmuhani</option>
+            <option value="Krishnanagar">Krishnanagar</option>
+          </select>
         </div>
 
-        <div class="card">
-          <div class="sec-title"><span>Nearby Pickups (Ranked by Distance)</span><span class="badge ok">Live GPS</span></div>
-          <div id="rdAvailList"></div>
+        <div class="sub-tabs">
+          <button class="a-tab active" data-rdtab="active" onclick="switchRiderTab('active')">Active & Pickups</button>
+          <button class="a-tab" data-rdtab="history" onclick="switchRiderTab('history')">Delivery History</button>
+        </div>
+
+        <div id="rdtab-active" style="display:flex;flex-direction:column;gap:14px;">
+          <div id="rdActiveWrap" class="card" style="display:none;">
+            <div class="sec-title">Active Delivery</div>
+            <div id="rdActiveBox"></div>
+          </div>
+
+          <div class="card">
+            <div class="sec-title"><span>Nearby Pickups (Ranked by Distance)</span><span class="badge ok">Live GPS</span></div>
+            <div id="rdAvailList"></div>
+          </div>
+        </div>
+
+        <div id="rdtab-history" class="card" style="display:none;">
+          <div class="sec-title">Completed Deliveries & Payouts</div>
+          <div id="rdHistoryList"></div>
         </div>
       </div>
     </div>
@@ -375,9 +453,10 @@
           <div>
             <div class="eta-badge" style="color:#FDE047;border-color:rgba(253,224,71,0.4);">MASTER CONTROL</div>
             <div class="brand-title">Super Admin Panel</div>
-            <div class="brand-sub">Manage stores, stock, riders, surcharges, limits & live orders</div>
+            <div class="brand-sub">Full Frontend, Backend & Cloud Sync Control</div>
           </div>
-          <div style="display:flex;gap:8px;">
+          <div class="hdr-actions">
+            <button class="btn btn-sm btn-green" onclick="forceSyncUpload()">↑ Sync & Upload</button>
             <button id="adminDryBtn" class="btn btn-sm" onclick="toggleDryDay()">Dry Day: OFF</button>
             <button class="btn btn-sm" onclick="logoutPortal('admin')">Lock</button>
           </div>
@@ -390,7 +469,8 @@
           <button class="a-tab" data-atab="stock" onclick="switchAdminTab('stock')">Products & Stock</button>
           <button class="a-tab" data-atab="shops" onclick="switchAdminTab('shops')">Merchants</button>
           <button class="a-tab" data-atab="riders" onclick="switchAdminTab('riders')">Riders</button>
-          <button class="a-tab" data-atab="settings" onclick="switchAdminTab('settings')">Fees, Surges & Sync</button>
+          <button class="a-tab" data-atab="customers" onclick="switchAdminTab('customers')">Customers</button>
+          <button class="a-tab" data-atab="settings" onclick="switchAdminTab('settings')">Frontend, Fees & Sync</button>
         </div>
 
         <div id="atab-orders" class="card">
@@ -460,8 +540,22 @@
           </div>
         </div>
 
+        <div id="atab-customers" class="card" style="display:none;">
+          <div class="sec-title">Registered Customer Accounts</div>
+          <div id="admCustomersList"></div>
+        </div>
+
         <div id="atab-settings" class="card" style="display:none;">
-          <div class="sec-title">Surcharges (Applied Immediately to Next Order)</div>
+          <div class="sec-title">Frontend Appearance & Announcement Banner</div>
+          <div class="grid-2">
+            <div class="field"><label>Brand Name</label><input id="setBrand" /></div>
+            <div class="field"><label>ETA Badge Text</label><input id="setEta" /></div>
+            <div class="field"><label>Tagline</label><input id="setTag" /></div>
+            <div class="field"><label>Primary Accent Color</label><input id="setAccent" type="color" style="height:44px;padding:4px;" /></div>
+          </div>
+          <div class="field"><label>Top Announcement Banner (Leave blank to hide)</label><input id="setBanner" placeholder="e.g., Free Chakna on your 1st order! Delivery open till 10:30 PM." /></div>
+
+          <div class="sec-title" style="margin-top:16px;">Surcharges (Applied Immediately to Next Order)</div>
           <div class="toggle-row">
             <div><strong>Rain Surge Charge</strong><div style="font-size:11px;color:var(--muted);">Applied during heavy rain</div></div>
             <div style="display:flex;align-items:center;gap:8px;">
@@ -484,7 +578,7 @@
             </div>
           </div>
 
-          <div class="sec-title" style="margin-top:16px;">Order Limits, Fees, Support & Branding</div>
+          <div class="sec-title" style="margin-top:16px;">Order Limits, Fees, Support & Database</div>
           <div class="grid-2">
             <div class="field"><label>Max COD Order Limit (₹)</label><input id="setMaxCod" type="number" /></div>
             <div class="field"><label>Max Online Order Limit (₹)</label><input id="setMaxOnline" type="number" /></div>
@@ -492,13 +586,10 @@
             <div class="field"><label>Platform Fee (₹)</label><input id="setPlatFee" type="number" /></div>
             <div class="field"><label>Disposable Cups Price (₹)</label><input id="setCups" type="number" /></div>
             <div class="field"><label>Chakna Price after 1st Order (₹)</label><input id="setChakna" type="number" /></div>
-            <div class="field"><label>Support Phone / WhatsApp</label><input id="setSupPhone" placeholder="+91 98620 00000" /></div>
-            <div class="field"><label>Support Email</label><input id="setSupEmail" placeholder="support@agartalaexpress.in" /></div>
-            <div class="field"><label>Brand Name</label><input id="setBrand" /></div>
-            <div class="field"><label>ETA Badge Text</label><input id="setEta" /></div>
-            <div class="field"><label>Tagline</label><input id="setTag" /></div>
-            <div class="field"><label>Firebase Realtime DB URL</label><input id="setFbUrl" /></div>
+            <div class="field"><label>Support Phone / WhatsApp</label><input id="setSupPhone" /></div>
+            <div class="field"><label>Support Email</label><input id="setSupEmail" /></div>
           </div>
+          <div class="field"><label>Firebase Realtime DB URL</label><input id="setFbUrl" /></div>
 
           <div class="sec-title" style="margin-top:14px;">Portal Security PINs</div>
           <div class="grid-2">
@@ -507,8 +598,8 @@
             <div class="field"><label>Super Admin Master PIN</label><input id="setAdminPin" /></div>
           </div>
 
-          <div style="display:flex;gap:10px;margin-top:12px;">
-            <button class="btn btn-green" style="flex:2;" onclick="saveSettings()">Save & Sync Instantly</button>
+          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+            <button class="btn btn-green" style="flex:2;" onclick="saveSettings()">Save, Sync & Upload to Cloud</button>
             <button class="btn btn-red" style="flex:1;" onclick="resetDemoData()">Reset Default</button>
           </div>
         </div>
@@ -522,8 +613,8 @@
     <div class="sheet">
       <div class="sheet-head"><h3>Help & Customer Support</h3><button class="close-x" onclick="closeModal('helpModal')">✕</button></div>
       <div class="grid-2" style="margin-bottom:14px;">
-        <a id="helpCallBtn" href="#" class="btn btn-dark" style="text-align:center;text-decoration:none;">Call Support</a>
-        <a id="helpWaBtn" href="#" target="_blank" class="btn btn-green" style="text-align:center;text-decoration:none;">WhatsApp Us</a>
+        <a id="helpCallBtn" href="#" class="btn btn-dark">Call Support</a>
+        <a id="helpWaBtn" href="#" target="_blank" class="btn btn-green">WhatsApp Us</a>
       </div>
       <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px;font-size:12px;line-height:1.5;">
         <strong>Agartala Support Desk</strong><br/>
@@ -533,41 +624,74 @@
       </div>
       <div class="sec-title">Quick FAQs</div>
       <div style="font-size:12px;color:var(--muted);line-height:1.55;display:flex;flex-direction:column;gap:8px;">
-        <div><strong style="color:var(--text);">Why is 21+ ID required at doorstep?</strong><br/>Under Tripura Excise Rules, our rider must verify your original government photo ID before handing over the sealed order.</div>
+        <div><strong style="color:var(--text);">Why do I need an account to order?</strong><br/>Account sign-up verifies your 21+ age and saves your Agartala address and order bills securely.</div>
         <div><strong style="color:var(--text);">What is the maximum order limit?</strong><br/>Tripura retail possession limit is 4.435 L per order. Cash on Delivery cap is set by the platform.</div>
         <div><strong style="color:var(--text);">Can I cancel or add items?</strong><br/>Yes, within 1 minute of placing your order or before a delivery partner is assigned.</div>
       </div>
     </div>
   </div>
 
-  <!-- Account & Orders Modal -->
+  <!-- Customer My Account (Sign In / Sign Up / Profile / Orders / Sign Out) -->
   <div id="accountModal" class="modal-bg">
     <div class="sheet">
       <div class="sheet-head"><h3 id="accModalTitle">My Account</h3><button class="close-x" onclick="closeModal('accountModal')">✕</button></div>
-      <div id="accTabs" class="sub-tabs" style="margin-bottom:14px;">
-        <button class="a-tab active" data-acctab="profile" onclick="switchAccTab('profile')">Edit Profile</button>
-        <button class="a-tab" data-acctab="orders" onclick="switchAccTab('orders')">My Orders</button>
-      </div>
 
-      <div id="acctab-profile">
-        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.45;">21+ verification required under Tripura Excise Rules. Original photo ID will be verified by the rider at your doorstep.</p>
-        <div class="field"><label>Full Name</label><input id="uName" placeholder="e.g., Rahul Debbarma" /></div>
-        <div class="field"><label>Date of Birth (Must be 21+)</label><input id="uDob" type="date" /></div>
-        <div class="field"><label>Mobile Number</label><input id="uPhone" type="tel" placeholder="10-digit number" /></div>
-        <div class="field"><label>Agartala Address</label><input id="uAddr" placeholder="House No, Road, Locality, Agartala" /></div>
-        <div class="field"><label>Doorstep ID Type</label>
-          <select id="uIdType"><option>Driving License</option><option>Voter ID</option><option>Masked Govt ID</option></select>
+      <!-- Logged Out View: Sign In / Sign Up -->
+      <div id="accLoggedOut" style="display:none;">
+        <div class="sub-tabs" style="margin-bottom:14px;">
+          <button class="a-tab active" data-authtab="signin" onclick="switchAuthTab('signin')">Sign In</button>
+          <button class="a-tab" data-authtab="signup" onclick="switchAuthTab('signup')">Sign Up (Create Account)</button>
         </div>
-        <button class="btn btn-dark btn-full" onclick="saveProfile()">Save Account Details</button>
+
+        <div id="auth-signin">
+          <div class="field"><label>Mobile Number</label><input id="siPhone" type="tel" placeholder="10-digit mobile number" /></div>
+          <div class="field"><label>Password</label><input id="siPass" type="password" placeholder="Enter your password" /></div>
+          <button class="btn btn-dark btn-full" onclick="customerSignIn()">Sign In</button>
+        </div>
+
+        <div id="auth-signup" style="display:none;">
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Create your account to place orders. Must be 21+ per Tripura Excise rules.</p>
+          <div class="field"><label>Full Name</label><input id="suName" placeholder="e.g., Rahul Debbarma" /></div>
+          <div class="field"><label>Mobile Number</label><input id="suPhone" type="tel" placeholder="10-digit number" /></div>
+          <div class="field"><label>Create Password</label><input id="suPass" type="password" placeholder="Min 4 characters" /></div>
+          <div class="field"><label>Date of Birth (21+ Required)</label><input id="suDob" type="date" /></div>
+          <div class="field"><label>Agartala Delivery Address</label><input id="suAddr" placeholder="House No, Road, Locality, Agartala" /></div>
+          <div class="field"><label>Doorstep ID Type</label>
+            <select id="suIdType"><option>Driving License</option><option>Voter ID</option><option>Masked Govt ID</option></select>
+          </div>
+          <button class="btn btn-green btn-full" onclick="customerSignUp()">Create Account & Sign In</button>
+        </div>
       </div>
 
-      <div id="acctab-orders" style="display:none;">
-        <div id="custOrderHistory"></div>
+      <!-- Logged In View: Profile / Orders / Sign Out -->
+      <div id="accLoggedIn" style="display:none;">
+        <div class="sub-tabs" style="margin-bottom:14px;">
+          <button class="a-tab active" data-acctab="profile" onclick="switchAccTab('profile')">Edit Profile</button>
+          <button class="a-tab" data-acctab="orders" onclick="switchAccTab('orders')">Previous Orders</button>
+        </div>
+
+        <div id="acctab-profile">
+          <div class="field"><label>Full Name</label><input id="uName" /></div>
+          <div class="field"><label>Date of Birth (21+)</label><input id="uDob" type="date" /></div>
+          <div class="field"><label>Mobile Number</label><input id="uPhone" type="tel" disabled style="background:#F8FAFC;color:var(--muted);" /></div>
+          <div class="field"><label>Agartala Address</label><input id="uAddr" /></div>
+          <div class="field"><label>Doorstep ID Type</label>
+            <select id="uIdType"><option>Driving License</option><option>Voter ID</option><option>Masked Govt ID</option></select>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <button class="btn btn-dark" style="flex:2;" onclick="saveProfileEdits()">Save Changes</button>
+            <button class="btn btn-red" style="flex:1;" onclick="customerSignOut()">Sign Out</button>
+          </div>
+        </div>
+
+        <div id="acctab-orders" style="display:none;">
+          <div id="custOrderHistory"></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- A4 Bill & Order Detail Modal (Used by Merchant, Admin & Customer) -->
+  <!-- A4 Bill & Order Detail Modal -->
   <div id="invoiceModal" class="modal-bg">
     <div class="sheet wide">
       <div class="sheet-head"><h3>Order Details & A4 Tax Invoice</h3><button class="close-x" onclick="closeModal('invoiceModal')">✕</button></div>
@@ -612,9 +736,16 @@
         <input type="checkbox" id="chaknaToggle" checked onchange="renderCartModal()" style="width:19px;height:19px;accent-color:var(--emerald);" />
       </div>
 
+      <!-- Promo Code Box -->
+      <div style="border-top:1px solid var(--line);padding:10px 0;display:flex;gap:8px;">
+        <input id="promoInput" placeholder="Enter Store Promo Code" style="flex:1;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;text-transform:uppercase;" />
+        <button class="btn btn-dark btn-sm" onclick="applyPromoCode()">Apply</button>
+      </div>
+
       <div style="border-top:1px solid var(--line);padding-top:10px;margin-top:4px;">
         <div class="bill-row"><span>Items Subtotal</span><span id="bSub">₹0</span></div>
         <div class="bill-row"><span>Cups & Chakna</span><span id="bAdd">₹0</span></div>
+        <div id="bDiscRow" class="bill-row" style="display:none;color:var(--emerald);font-weight:700;"><span>Offer Discount</span><span id="bDisc">-₹0</span></div>
         <div class="bill-row"><span>Delivery Fee</span><span id="bDel">₹49</span></div>
         <div class="bill-row"><span>Platform Fee</span><span id="bPlat">₹15</span></div>
         <div id="bSurgeRows"></div>
@@ -640,10 +771,19 @@
 
   <script>
     const DEFAULT_FB_URL = "https://agartala-express-test-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const STORAGE_KEY = "agartala_suite_v5";
-    const FB_KEY = "agartala_fb_url_v5";
+    const STORAGE_KEY = "agartala_suite_v6";
+    const FB_KEY = "agartala_fb_url_v6";
+    const USER_KEY = "agartala_logged_phone_v6";
     const LIMIT_ML = 4435;
-    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("agartala_v5") : null;
+    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("agartala_v6") : null;
+
+    const ZONE_COORDS = {
+      "Battala": [23.829, 91.278],
+      "GB Bazar": [23.858, 91.292],
+      "Kaman Chowmuhani": [23.834, 91.284],
+      "Math Chowmuhani": [23.831, 91.289],
+      "Krishnanagar": [23.839, 91.277]
+    };
 
     const CAT_COLORS = {
       Whisky: ["#FEF3C7", "#B45309"], Beer: ["#FEF9C3", "#A16207"],
@@ -655,6 +795,8 @@
         brand: "Agartala Express",
         eta: "DELIVERY IN 18 MINS",
         tagline: "Licensed Agartala Liquor & Party Delivery",
+        accentColor: "#0C831F",
+        announcement: "",
         supportPhone: "+91 98620 00000",
         supportEmail: "support@agartalaexpress.in",
         deliveryFee: 49, platformFee: 15, cupsPrice: 30, chaknaPrice: 40,
@@ -671,9 +813,9 @@
         { id: "shop_3", name: "Kaman Chowmuhani Liquors", area: "Central Agartala", license: "TR/EX/WT/042", open: true, lat: 23.834, lng: 91.284 }
       ],
       riders: [
-        { id: "r1", name: "Rohan Das", bike: "TR-01-AQ-4821", zone: "Battala", payout: 40, lat: 23.830, lng: 91.279 },
-        { id: "r2", name: "Subham Roy", bike: "TR-01-BL-1904", zone: "GB Bazar", payout: 40, lat: 23.856, lng: 91.291 },
-        { id: "r3", name: "Bikram Deb", bike: "TR-01-CD-6612", zone: "Kaman Chowmuhani", payout: 40, lat: 23.835, lng: 91.285 }
+        { id: "r1", name: "Rohan Das", bike: "TR-01-AQ-4821", zone: "Battala", payout: 40, online: true, lat: 23.830, lng: 91.279 },
+        { id: "r2", name: "Subham Roy", bike: "TR-01-BL-1904", zone: "GB Bazar", payout: 40, online: true, lat: 23.856, lng: 91.291 },
+        { id: "r3", name: "Bikram Deb", bike: "TR-01-CD-6612", zone: "Kaman Chowmuhani", payout: 40, online: true, lat: 23.835, lng: 91.285 }
       ],
       catalog: [
         { id: "p1", shopId: "shop_1", cat: "Whisky", name: "Blenders Pride Reserve", size: "750 ml", ml: 750, price: 980, mrp: 1050, stock: 12, globalDisabled: false },
@@ -687,6 +829,10 @@
         { id: "p9", shopId: "shop_3", cat: "Whisky", name: "McDowell's No.1", size: "375 ml", ml: 375, price: 320, mrp: 350, stock: 25, globalDisabled: false },
         { id: "p10", shopId: "shop_3", cat: "Beer", name: "Tuborg Strong", size: "650 ml", ml: 650, price: 165, mrp: 185, stock: 22, globalDisabled: false }
       ],
+      offers: [
+        { id: "of1", shopId: "shop_1", title: "Flat ₹40 Off on ₹500+", code: "BATTALA40", type: "flat", val: 40, minOrder: 500, active: true }
+      ],
+      customers: [],
       orders: []
     };
 
@@ -696,6 +842,8 @@
       d.shops = Array.isArray(d.shops) ? d.shops : structuredClone(DEFAULT_STATE.shops);
       d.riders = Array.isArray(d.riders) ? d.riders : structuredClone(DEFAULT_STATE.riders);
       d.catalog = Array.isArray(d.catalog) ? d.catalog : structuredClone(DEFAULT_STATE.catalog);
+      d.offers = Array.isArray(d.offers) ? d.offers : [];
+      d.customers = Array.isArray(d.customers) ? d.customers : [];
       d.orders = Array.isArray(d.orders) ? d.orders : [];
       return d;
     }
@@ -707,6 +855,7 @@
     let selectedCat = "All";
     let cart = {};
     let cupsQty = 0;
+    let appliedOfferCode = "";
     let activeModifyOrderId = "";
     let activeStoreSession = sessionStorage.getItem("ag_store_id") || "";
     let activeRiderSession = sessionStorage.getItem("ag_rider_id") || "";
@@ -729,6 +878,11 @@
       if (fb) {
         try { await fetch(`${fb}/state.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: lastStateStr }); } catch {}
       }
+    }
+
+    async function forceSyncUpload() {
+      await saveState();
+      toast("All changes synced & uploaded to Cloud.");
     }
 
     async function pullCloud() {
@@ -807,17 +961,23 @@
     }
 
     function switchStoreTab(t) {
-      ["live", "history", "stock"].forEach(id => {
+      ["live", "history", "stock", "offers"].forEach(id => {
         const el = document.getElementById("sttab-" + id);
-        if (el) el.style.display = (id === t) ? (id === "live" ? "grid" : "block") : "none";
+        if (el) el.style.display = (id === t) ? (id === "history" ? "block" : "grid") : "none";
       });
       document.querySelectorAll(".a-tab[data-sttab]").forEach(b => b.classList.toggle("active", b.dataset.sttab === t));
     }
 
+    function switchRiderTab(t) {
+      document.getElementById("rdtab-active").style.display = t === "active" ? "flex" : "none";
+      document.getElementById("rdtab-history").style.display = t === "history" ? "block" : "none";
+      document.querySelectorAll(".a-tab[data-rdtab]").forEach(b => b.classList.toggle("active", b.dataset.rdtab === t));
+    }
+
     function switchAdminTab(t) {
-      ["orders", "stock", "shops", "riders", "settings"].forEach(id => {
+      ["orders", "stock", "shops", "riders", "customers", "settings"].forEach(id => {
         const el = document.getElementById("atab-" + id);
-        if (el) el.style.display = (id === t) ? (id === "orders" || id === "settings" ? "block" : "grid") : "none";
+        if (el) el.style.display = (id === t) ? (["orders", "customers", "settings"].includes(id) ? "block" : "grid") : "none";
       });
       document.querySelectorAll(".a-tab[data-atab]").forEach(b => b.classList.toggle("active", b.dataset.atab === t));
       if (t === "settings") populateAdminSettings(true);
@@ -825,13 +985,111 @@
 
     function closeModal(id) { document.getElementById(id).style.display = "none"; }
 
+    /* ---------- CUSTOMER AUTH (SIGN IN / SIGN UP / SIGN OUT) ---------- */
+    function getUser() {
+      const phone = localStorage.getItem(USER_KEY);
+      if (!phone) return null;
+      return state.customers.find(c => c.phone === phone) || null;
+    }
+
+    function openAccountModal() {
+      const u = getUser();
+      if (u) {
+        accModalTitle.textContent = "My Account";
+        accLoggedOut.style.display = "none";
+        accLoggedIn.style.display = "block";
+        uName.value = u.name; uDob.value = u.dob; uPhone.value = u.phone; uAddr.value = u.addr; uIdType.value = u.idType;
+        switchAccTab("profile");
+      } else {
+        accModalTitle.textContent = "Sign In / Sign Up";
+        accLoggedOut.style.display = "block";
+        accLoggedIn.style.display = "none";
+        switchAuthTab("signin");
+      }
+      accountModal.style.display = "flex";
+    }
+
+    function switchAuthTab(t) {
+      document.getElementById("auth-signin").style.display = t === "signin" ? "block" : "none";
+      document.getElementById("auth-signup").style.display = t === "signup" ? "block" : "none";
+      document.querySelectorAll(".a-tab[data-authtab]").forEach(b => b.classList.toggle("active", b.dataset.authtab === t));
+    }
+
+    function switchAccTab(t) {
+      document.getElementById("acctab-profile").style.display = t === "profile" ? "block" : "none";
+      document.getElementById("acctab-orders").style.display = t === "orders" ? "block" : "none";
+      document.querySelectorAll(".a-tab[data-acctab]").forEach(b => b.classList.toggle("active", b.dataset.acctab === t));
+      if (t === "orders") renderCustomerOrderHistory();
+    }
+
+    async function customerSignUp() {
+      const name = suName.value.trim(), phone = suPhone.value.trim(), pass = suPass.value.trim(), dob = suDob.value, addr = suAddr.value.trim(), idType = suIdType.value;
+      if (!name || !phone || !pass || !dob || !addr) return toast("Please fill all fields.");
+      if (pass.length < 4) return toast("Password must be at least 4 characters.");
+      const age = (Date.now() - new Date(dob).getTime()) / (1000 * 60 * 60 * 24 * 365.25);
+      if (age < 21) return toast("You must be 21+ to create an account.");
+      if (state.customers.some(c => c.phone === phone)) return toast("Account already exists. Please Sign In.");
+
+      state.customers.push({ name, phone, pass, dob, addr, idType, createdAt: new Date().toLocaleDateString() });
+      localStorage.setItem(USER_KEY, phone);
+      await saveState();
+      closeModal("accountModal");
+      toast("Account created & signed in!");
+    }
+
+    function customerSignIn() {
+      const phone = siPhone.value.trim(), pass = siPass.value.trim();
+      const user = state.customers.find(c => c.phone === phone && c.pass === pass);
+      if (!user) return toast("Invalid mobile number or password.");
+      localStorage.setItem(USER_KEY, user.phone);
+      siPhone.value = ""; siPass.value = "";
+      closeModal("accountModal");
+      renderCustomer();
+      toast(`Welcome back, ${user.name.split(" ")[0]}!`);
+    }
+
+    async function saveProfileEdits() {
+      const u = getUser(); if (!u) return;
+      if (!uName.value.trim() || !uDob.value || !uAddr.value.trim()) return toast("Fill all fields.");
+      const age = (Date.now() - new Date(uDob.value).getTime()) / (1000 * 60 * 60 * 24 * 365.25);
+      if (age < 21) return toast("Must be 21+.");
+      u.name = uName.value.trim(); u.dob = uDob.value; u.addr = uAddr.value.trim(); u.idType = uIdType.value;
+      await saveState();
+      closeModal("accountModal");
+      toast("Profile updated & synced.");
+    }
+
+    function customerSignOut() {
+      localStorage.removeItem(USER_KEY);
+      closeModal("accountModal");
+      renderCustomer();
+      toast("Signed out.");
+    }
+
+    function renderCustomerOrderHistory() {
+      const u = getUser();
+      const myOrders = u ? state.orders.filter(o => o.customerPhone === u.phone) : [];
+      custOrderHistory.innerHTML = myOrders.length === 0
+        ? `<div style="font-size:13px;color:var(--muted);text-align:center;padding:20px 0;">You haven't placed any orders yet.</div>`
+        : myOrders.map(o => `
+          <div class="order-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${o.id} • ₹${o.total}</strong>
+              <span class="badge ${o.status === "cancelled" || o.status === "rejected" ? "err" : "ok"}">${o.status.replace("_", " ")}</span>
+            </div>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px;">${o.shopName} • ${o.createdAt}</div>
+            <div style="font-size:12px;margin-top:6px;line-height:1.4;">${o.items.map(i => `${i.qty}× ${i.name} (${i.size})`).join("<br>")}</div>
+            <button class="btn btn-sm" style="margin-top:8px;" onclick="openInvoiceModal('${o.id}')">View Full Bill / A4 Invoice</button>
+          </div>`).join("");
+    }
+
     /* ---------- A4 INVOICE GENERATOR ---------- */
     function openInvoiceModal(orderId) {
-      const o = state.orders.find(x => x.id === orderId);
-      if (!o) return;
+      const o = state.orders.find(x => x.id === orderId); if (!o) return;
       const sh = state.shops.find(x => x.id === o.shopId) || { name: o.shopName, area: "Agartala, Tripura", license: "TR/EX/WT" };
       const itemSub = o.items.reduce((a, i) => a + i.price * i.qty, 0);
-      const otherFees = Math.max(0, o.total - itemSub);
+      const disc = o.discount || 0;
+      const otherFees = Math.max(0, o.total - (itemSub - disc));
 
       invoicePrintArea.innerHTML = `
         <div class="a4-top">
@@ -863,9 +1121,7 @@
           </div>
         </div>
         <table style="margin-bottom:14px;">
-          <thead>
-            <tr><th>Item Description</th><th>Size</th><th>Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Amount</th></tr>
-          </thead>
+          <thead><tr><th>Item Description</th><th>Size</th><th>Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Amount</th></tr></thead>
           <tbody>
             ${o.items.map(i => `<tr><td><strong>${i.name}</strong></td><td>${i.size}</td><td>${i.qty}</td><td style="text-align:right;">₹${i.price}</td><td style="text-align:right;">₹${i.price * i.qty}</td></tr>`).join("")}
             ${o.cupsQty ? `<tr><td>Disposable Cups (Pack of 10)</td><td>Pack</td><td>${o.cupsQty}</td><td style="text-align:right;">-</td><td style="text-align:right;">Included</td></tr>` : ""}
@@ -875,6 +1131,7 @@
         <div style="display:flex;justify-content:flex-end;">
           <div style="width:240px;">
             <div class="bill-row"><span>Items Subtotal</span><span>₹${itemSub}</span></div>
+            ${disc > 0 ? `<div class="bill-row" style="color:#0C831F;font-weight:700;"><span>Promo Discount (${o.promoCode || ""})</span><span>-₹${disc}</span></div>` : ""}
             <div class="bill-row"><span>Delivery, Platform & Add-ons</span><span>₹${otherFees}</span></div>
             <div class="bill-tot"><span>Grand Total</span><span>₹${o.total}</span></div>
           </div>
@@ -893,67 +1150,16 @@
       invoiceModal.style.display = "flex";
     }
 
-    /* ---------- HELP MODAL ---------- */
     function openHelpModal() {
       const s = state.settings;
       const cleanPhone = (s.supportPhone || "").replace(/[^0-9+]/g, "");
-      helpPhoneTxt.textContent = s.supportPhone;
-      helpEmailTxt.textContent = s.supportEmail;
+      helpPhoneTxt.textContent = s.supportPhone; helpEmailTxt.textContent = s.supportEmail;
       helpCallBtn.href = `tel:${cleanPhone}`;
-      helpWaBtn.href = `https://wa.me/${cleanPhone.replace("+", "")}?text=${encodeURIComponent("Hi Agartala Express Support, I need help with my order.")}`;
+      helpWaBtn.href = `https://wa.me/${cleanPhone.replace("+", "")}?text=${encodeURIComponent("Hi Agartala Express Support, I need help.")}`;
       helpModal.style.display = "flex";
     }
 
-    /* ---------- CUSTOMER ACCOUNT & ORDERS ---------- */
-    function getUser() { try { return JSON.parse(localStorage.getItem("agartala_user_v5") || "null"); } catch { return null; } }
-
-    function openAccountOrVerify() {
-      const u = getUser();
-      if (u) {
-        uName.value = u.name; uDob.value = u.dob; uPhone.value = u.phone; uAddr.value = u.addr; uIdType.value = u.idType;
-        accModalTitle.textContent = "My Account & Orders";
-        accTabs.style.display = "flex";
-        switchAccTab("profile");
-      } else {
-        accModalTitle.textContent = "21+ Customer Verification";
-        accTabs.style.display = "none";
-        switchAccTab("profile");
-      }
-      accountModal.style.display = "flex";
-    }
-
-    function switchAccTab(t) {
-      document.getElementById("acctab-profile").style.display = t === "profile" ? "block" : "none";
-      document.getElementById("acctab-orders").style.display = t === "orders" ? "block" : "none";
-      document.querySelectorAll(".a-tab[data-acctab]").forEach(b => b.classList.toggle("active", b.dataset.acctab === t));
-      if (t === "orders") renderCustomerOrderHistory();
-    }
-
-    function renderCustomerOrderHistory() {
-      const u = getUser();
-      const myOrders = u ? state.orders.filter(o => o.customerPhone === u.phone) : [];
-      custOrderHistory.innerHTML = myOrders.length === 0
-        ? `<div style="font-size:13px;color:var(--muted);text-align:center;padding:20px 0;">You haven't placed any orders yet.</div>`
-        : myOrders.map(o => `
-          <div class="order-item">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong>${o.id} • ₹${o.total}</strong>
-              <span class="badge ${o.status === "cancelled" || o.status === "rejected" ? "err" : "ok"}">${o.status.replace("_", " ")}</span>
-            </div>
-            <div style="font-size:11px;color:var(--muted);margin-top:3px;">${o.shopName} • ${o.createdAt}</div>
-            <div style="font-size:12px;margin-top:6px;line-height:1.4;">${o.items.map(i => `${i.qty}× ${i.name} (${i.size})`).join("<br>")}</div>
-            <button class="btn btn-sm" style="margin-top:8px;" onclick="openInvoiceModal('${o.id}')">View Full Bill / Invoice</button>
-          </div>`).join("");
-    }
-
-    function saveProfile() {
-      if (!uName.value.trim() || !uDob.value || !uPhone.value.trim() || !uAddr.value.trim()) return toast("Fill all fields.");
-      const age = (Date.now() - new Date(uDob.value).getTime()) / (1000 * 60 * 60 * 24 * 365.25);
-      if (age < 21) return toast("Must be 21+ to order.");
-      localStorage.setItem("agartala_user_v5", JSON.stringify({ name: uName.value.trim(), dob: uDob.value, phone: uPhone.value.trim(), addr: uAddr.value.trim(), idType: uIdType.value, verified: true }));
-      closeModal("accountModal"); toast("Account details saved."); renderCustomer();
-    }
-
+    /* ---------- CUSTOMER CART, OFFERS & ORDERS ---------- */
     function isFirstOrder() {
       const u = getUser(); if (!u) return true;
       return !state.orders.some(o => o.customerPhone === u.phone && !["rejected", "cancelled"].includes(o.status));
@@ -977,10 +1183,26 @@
     }
 
     function changeCups(d) { cupsQty = Math.max(0, cupsQty + d); renderCartModal(); }
-    function selectShop(id) { if (id !== selectedShopId && Object.keys(cart).length) { cart = {}; toast("Cart cleared for new store."); } selectedShopId = id; renderCustomer(); }
-    function openCartModal() { renderCartModal(); cartModal.style.display = "flex"; }
+    function selectShop(id) { if (id !== selectedShopId && Object.keys(cart).length) { cart = {}; appliedOfferCode = ""; toast("Cart cleared for new store."); } selectedShopId = id; renderCustomer(); }
+    function openCartModal() { promoInput.value = appliedOfferCode; renderCartModal(); cartModal.style.display = "flex"; }
 
-    /* ---------- CANCEL & ADD MORE ITEMS ---------- */
+    function applyPromoCode() {
+      const code = promoInput.value.trim().toUpperCase();
+      if (!code) { appliedOfferCode = ""; renderCartModal(); return; }
+      const of = state.offers.find(x => x.shopId === selectedShopId && x.active && x.code.toUpperCase() === code);
+      if (!of) return toast("Invalid or expired promo code for this store.");
+      appliedOfferCode = of.code.toUpperCase();
+      renderCartModal();
+      toast(`Promo ${appliedOfferCode} applied!`);
+    }
+
+    function calcDiscount(sub) {
+      if (!appliedOfferCode) return 0;
+      const of = state.offers.find(x => x.shopId === selectedShopId && x.active && x.code.toUpperCase() === appliedOfferCode);
+      if (!of || sub < Number(of.minOrder || 0)) return 0;
+      return of.type === "pct" ? Math.round(sub * (Number(of.val) / 100)) : Math.min(sub, Number(of.val));
+    }
+
     function canModifyOrder(o) {
       if (!o || ["delivered", "rejected", "cancelled"].includes(o.status)) return false;
       const beforeRider = ["pending", "searching_rider"].includes(o.status);
@@ -1004,10 +1226,7 @@
       const prods = state.catalog.filter(p => p.shopId === o.shopId && !p.globalDisabled && p.stock > 0);
       addMoreList.innerHTML = prods.map(p => `
         <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);">
-          <div>
-            <div style="font-size:13px;font-weight:700;">${p.name}</div>
-            <div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price} • ${p.stock} left</div>
-          </div>
+          <div><div style="font-size:13px;font-weight:700;">${p.name}</div><div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price} • ${p.stock} left</div></div>
           <button class="btn-add" onclick="addItemToActiveOrder('${o.id}','${p.id}')">+ ADD</button>
         </div>`).join("");
     }
@@ -1041,7 +1260,10 @@
 
     function renderCustomer() {
       const s = state.settings;
+      document.documentElement.style.setProperty("--emerald", s.accentColor || "#0C831F");
       uiBrand.textContent = s.brand; uiEta.textContent = s.eta; uiTagline.textContent = s.tagline;
+      promoBanner.style.display = s.announcement ? "block" : "none";
+      promoBanner.textContent = s.announcement || "";
       dryDayBanner.style.display = s.dryDay ? "block" : "none";
 
       const surges = activeSurges();
@@ -1051,7 +1273,7 @@
       } else { surgeStrip.style.display = "none"; }
 
       const u = getUser();
-      profileBtn.textContent = u ? `${u.name.split(" ")[0]} • Account` : "Verify 21+ ID";
+      profileBtn.textContent = u ? `${u.name.split(" ")[0]} • Account` : "My Account";
       profileBtn.className = u ? "id-pill ok" : "id-pill";
 
       if (!state.shops.some(x => x.id === selectedShopId) && state.shops.length) selectedShopId = state.shops[0].id;
@@ -1061,6 +1283,12 @@
           <div class="s-name">${sh.name}</div>
           <div class="s-meta">${sh.open ? sh.area : "Currently Closed"}</div>
         </button>`).join("");
+
+      const shopOffers = state.offers.filter(o => o.shopId === selectedShopId && o.active);
+      if (shopOffers.length) {
+        shopOffersStrip.style.display = "flex";
+        shopOffersStrip.innerHTML = shopOffers.map(o => `<div class="offer-pill" onclick="appliedOfferCode='${o.code}';toast('Code ${o.code} ready in cart!')">${o.title} • Code: <strong>${o.code}</strong></div>`).join("");
+      } else { shopOffersStrip.style.display = "none"; }
 
       const ml = totalMl();
       mlText.textContent = `${ml} / ${LIMIT_ML} ml`;
@@ -1104,7 +1332,7 @@
       cartFloat.style.display = (count > 0 && !s.dryDay) ? "flex" : "none";
       cfItems.textContent = `${count} Item${count > 1 ? "s" : ""} • ₹${sub}`;
 
-      const ord = u ? state.orders.find(o => o.customerPhone === u.phone) : state.orders[0];
+      const ord = u ? state.orders.find(o => o.customerPhone === u.phone) : null;
       if (!ord) { activeOrderCard.style.display = "none"; return; }
       const idx = { pending: 0, searching_rider: 1, rider_assigned: 2, picked_up: 3, delivered: 4 }[ord.status] ?? -1;
       const modifiable = canModifyOrder(ord);
@@ -1118,7 +1346,7 @@
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <div style="font-size:13px;font-weight:700;">${ord.shopName} • ₹${ord.total} (COD)</div>
-          <button class="btn btn-sm" onclick="openInvoiceModal('${ord.id}')">Bill</button>
+          <button class="btn btn-sm" onclick="openInvoiceModal('${ord.id}')">A4 Bill</button>
         </div>
         ${ord.status === "searching_rider" ? `<div style="font-size:12px;color:var(--amber);font-weight:700;margin-top:4px;">Searching for closest delivery partner near ${ord.shopName}...</div>` : ""}
         ${ord.riderName ? `<div style="font-size:12px;color:var(--muted);margin-top:3px;">Rider: <strong>${ord.riderName}</strong> (${ord.riderBike}) ${ord.idCheckedAtDoor ? "• <span style='color:var(--emerald);font-weight:700;'>21+ ID Verified</span>" : ""}</div>` : ""}
@@ -1160,11 +1388,15 @@
 
       const sub = entries.reduce((sum, [id, qt]) => { const p = state.catalog.find(x => x.id === id); return sum + (p ? p.price * qt : 0); }, 0);
       const add = (cupsQty * Number(s.cupsPrice)) + (chaknaToggle.checked ? (first ? 0 : Number(s.chaknaPrice)) : 0);
+      const disc = calcDiscount(sub);
+      bDiscRow.style.display = disc > 0 ? "flex" : "none";
+      bDisc.textContent = `-₹${disc}`;
+
       const surges = activeSurges();
       const surgeTotal = surges.reduce((a, x) => a + x.amt, 0);
       bSurgeRows.innerHTML = surges.map(x => `<div class="bill-row" style="color:var(--amber);font-weight:600;"><span>${x.label}</span><span>+₹${x.amt}</span></div>`).join("");
 
-      const tot = sub > 0 ? sub + add + Number(s.deliveryFee) + Number(s.platformFee) + surgeTotal : 0;
+      const tot = sub > 0 ? Math.max(0, sub - disc) + add + Number(s.deliveryFee) + Number(s.platformFee) + surgeTotal : 0;
       bSub.textContent = `₹${sub}`; bAdd.textContent = `₹${add}`; bDel.textContent = `₹${s.deliveryFee}`; bPlat.textContent = `₹${s.platformFee}`; bTotal.textContent = `₹${tot}`;
       codCapNote.textContent = `Available up to ₹${s.maxCodLimit}`;
       onlineCapNote.textContent = `Coming soon (limit ₹${s.maxOnlineLimit})`;
@@ -1173,10 +1405,12 @@
       codWarn.style.display = overCod ? "block" : "none";
       codWarn.textContent = `COD is only allowed up to ₹${s.maxCodLimit}. Reduce cart by ₹${tot - Number(s.maxCodLimit)} to place order.`;
       placeOrderBtn.disabled = sub === 0 || overCod || s.dryDay;
+      placeOrderBtn.textContent = getUser() ? "Place COD Order" : "Sign In / Sign Up to Order";
     }
 
     async function placeOrder() {
-      const u = getUser(); if (!u || !u.verified) { closeModal("cartModal"); return openAccountOrVerify(); }
+      const u = getUser();
+      if (!u) { closeModal("cartModal"); toast("Please Sign In or Create an Account to place orders."); return openAccountModal(); }
       const s = state.settings;
       if (s.dryDay) return toast("Dry Day Lock is active.");
       const shop = state.shops.find(x => x.id === selectedShopId);
@@ -1188,8 +1422,9 @@
       const first = isFirstOrder();
       const sub = items.reduce((a, i) => a + i.price * i.qty, 0);
       const add = (cupsQty * Number(s.cupsPrice)) + (chaknaToggle.checked ? (first ? 0 : Number(s.chaknaPrice)) : 0);
+      const disc = calcDiscount(sub);
       const surgeTotal = activeSurges().reduce((a, x) => a + x.amt, 0);
-      const total = sub + add + Number(s.deliveryFee) + Number(s.platformFee) + surgeTotal;
+      const total = Math.max(0, sub - disc) + add + Number(s.deliveryFee) + Number(s.platformFee) + surgeTotal;
 
       if (total > Number(s.maxCodLimit)) return toast(`COD limit is ₹${s.maxCodLimit}.`);
       items.forEach(i => { const p = state.catalog.find(x => x.id === i.id); if (p) p.stock = Math.max(0, p.stock - i.qty); });
@@ -1200,12 +1435,13 @@
         shopId: shop.id, shopName: shop.name,
         customerName: u.name, customerPhone: u.phone, customerAddr: u.addr, idType: u.idType,
         items, cupsQty, chaknaFree: chaknaToggle.checked && first, chaknaPaid: chaknaToggle.checked && !first,
+        discount: disc, promoCode: disc > 0 ? appliedOfferCode : "",
         totalMl: totalMl(), total, paymentMode: "COD",
         status: "pending", invoiceNo: null, riderName: null, riderBike: null, idCheckedAtDoor: false,
         placedAtMs: Date.now(),
         createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
       });
-      cart = {}; cupsQty = 0; closeModal("cartModal");
+      cart = {}; cupsQty = 0; appliedOfferCode = ""; closeModal("cartModal");
 
       animSub.textContent = `${newId} sent to ${shop.name} • ₹${total} COD`;
       orderAnimOverlay.style.display = "flex";
@@ -1213,7 +1449,7 @@
       setTimeout(() => { orderAnimOverlay.style.display = "none"; }, 1800);
     }
 
-    /* ---------- STORE PORTAL ---------- */
+    /* ---------- STORE PORTAL (INVENTORY + OFFERS + ORDERS) ---------- */
     function renderStore() {
       const prevSel = authStoreSel.value;
       authStoreSel.innerHTML = state.shops.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
@@ -1241,7 +1477,7 @@
         <div class="order-item">
           <div style="display:flex;justify-content:space-between;"><strong>${o.id} • ₹${o.total} (COD)</strong><span class="badge">${o.totalMl} ml</span></div>
           <div style="font-size:12px;color:var(--muted);margin:4px 0;">${o.customerName} (${o.customerPhone}) • ${o.customerAddr}</div>
-          <div style="font-size:12px;line-height:1.45;">${o.items.map(i => `${i.qty}× ${i.name} (${i.size})`).join("<br>")}${o.cupsQty ? `<br>${o.cupsQty}× Cups Pack` : ""}${o.chaknaFree ? `<br>1× Free Chakna` : (o.chaknaPaid ? `<br>1× Chakna` : "")}</div>
+          <div style="font-size:12px;line-height:1.45;">${o.items.map(i => `${i.qty}× ${i.name} (${i.size})`).join("<br>")}</div>
           <div style="display:flex;gap:8px;margin-top:10px;">
             <button class="btn btn-green btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','searching_rider')">Accept & Find Rider</button>
             <button class="btn btn-red btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','rejected')">Decline</button>
@@ -1263,13 +1499,10 @@
           </div>
         </div>`).join("");
 
-      stHistoryList.innerHTML = list.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No orders recorded for this store yet.</div>` : list.map(o => `
+      stHistoryList.innerHTML = list.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No orders recorded yet.</div>` : list.map(o => `
         <div class="order-item">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <div>
-              <strong>${o.id}</strong> ${o.invoiceNo ? `• ${o.invoiceNo}` : ""}
-              <div style="font-size:11px;color:var(--muted);margin-top:2px;">${o.customerName} (${o.customerPhone}) • ${o.createdAt} • ${o.totalMl} ml</div>
-            </div>
+            <div><strong>${o.id}</strong> ${o.invoiceNo ? `• ${o.invoiceNo}` : ""}<div style="font-size:11px;color:var(--muted);margin-top:2px;">${o.customerName} (${o.customerPhone}) • ${o.createdAt} • ${o.totalMl} ml</div></div>
             <span class="badge ${["rejected","cancelled"].includes(o.status) ? "err" : "ok"}">${o.status.replace("_", " ")}</span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
@@ -1280,32 +1513,77 @@
 
       const myProds = state.catalog.filter(p => p.shopId === shop.id);
       stStockList.innerHTML = myProds.map(p => `
-        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div>
-            <strong>${p.name}</strong> <span class="badge">${p.cat}</span>
-            <div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price} ${p.globalDisabled ? "• <strong style='color:var(--red);'>Disabled by Admin</strong>" : ""}</div>
+        <div class="order-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <div>
+              <strong>${p.name}</strong> <span class="badge">${p.cat}</span>
+              <div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price} (MRP ₹${p.mrp})</div>
+            </div>
+            <div style="display:flex;gap:5px;">
+              <button class="btn btn-sm" onclick="editStoreProduct('${p.id}')">Edit</button>
+              <button class="btn btn-sm btn-red" onclick="deleteProduct('${p.id}')">Del</button>
+            </div>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <button class="btn btn-sm" onclick="adjustStock('${p.id}',-1)">-</button>
-            <strong style="min-width:24px;text-align:center;">${p.stock}</strong>
-            <button class="btn btn-sm" onclick="adjustStock('${p.id}',1)">+</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;">
+              <span>Stock:</span>
+              <button class="btn btn-sm" onclick="adjustStock('${p.id}',-1)">-</button>
+              <strong style="min-width:22px;text-align:center;">${p.stock}</strong>
+              <button class="btn btn-sm" onclick="adjustStock('${p.id}',1)">+</button>
+            </div>
+            <button class="btn btn-sm ${p.stock === 0 ? "btn-red" : "btn-amber"}" onclick="toggleStoreOOS('${p.id}')">${p.stock === 0 ? "Mark In Stock" : "Mark Out of Stock"}</button>
+          </div>
+        </div>`).join("");
+
+      const myOffers = state.offers.filter(o => o.shopId === shop.id);
+      stOffersList.innerHTML = myOffers.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No offers created yet.</div>` : myOffers.map(o => `
+        <div class="order-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div><strong>${o.title}</strong> <span class="badge ok">${o.code}</span><div style="font-size:11px;color:var(--muted);margin-top:2px;">${o.type === "pct" ? o.val + "% Off" : "₹" + o.val + " Off"} • Min Order ₹${o.minOrder}</div></div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm ${o.active ? "btn-green" : ""}" onclick="toggleOfferActive('${o.id}')">${o.active ? "ON" : "OFF"}</button>
+              <button class="btn btn-sm btn-red" onclick="deleteOffer('${o.id}')">Del</button>
+            </div>
           </div>
         </div>`).join("");
     }
 
-    async function toggleCurrentStoreOpen() {
-      const s = state.shops.find(x => x.id === activeStoreSession); if (!s) return;
-      s.open = !s.open; await saveState(); toast(s.open ? "Store opened." : "Store closed.");
+    function editStoreProduct(id) {
+      const p = state.catalog.find(x => x.id === id); if (!p) return;
+      stEditProdId.value = p.id; stPCat.value = p.cat; stPName.value = p.name;
+      stPSize.value = p.size; stPMl.value = p.ml; stPPrice.value = p.price; stPMrp.value = p.mrp; stPStock.value = p.stock;
+      stProdFormTitle.textContent = "Edit Product"; stCancelEditBtn.style.display = "inline-flex";
     }
-
-    async function setOrderStatus(id, status) {
-      const o = state.orders.find(x => x.id === id); if (!o) return;
-      o.status = status;
-      if (status === "searching_rider" && !o.invoiceNo) o.invoiceNo = "INV-AGT-" + Math.floor(1000 + Math.random() * 9000);
-      await saveState(); toast(`Order ${id} → ${status.replace("_", " ")}`);
+    function resetStoreProdForm() {
+      stEditProdId.value = ""; stPName.value = ""; stPPrice.value = ""; stPMrp.value = ""; stPStock.value = 15;
+      stProdFormTitle.textContent = "Add New Product"; stCancelEditBtn.style.display = "none";
     }
+    async function saveStoreProduct() {
+      if (!stPName.value.trim() || !stPPrice.value) return toast("Enter name & price.");
+      const id = stEditProdId.value;
+      if (id) {
+        const p = state.catalog.find(x => x.id === id);
+        if (p) { p.cat = stPCat.value; p.name = stPName.value.trim(); p.size = stPSize.value.trim() || "750 ml"; p.ml = Number(stPMl.value) || 0; p.price = Number(stPPrice.value); p.mrp = Number(stPMrp.value) || p.price; p.stock = Number(stPStock.value) || 0; }
+        toast("Product updated.");
+      } else {
+        state.catalog.push({ id: "p_" + Date.now(), shopId: activeStoreSession, cat: stPCat.value, name: stPName.value.trim(), size: stPSize.value.trim() || "750 ml", ml: Number(stPMl.value) || 0, price: Number(stPPrice.value), mrp: Number(stPMrp.value) || Number(stPPrice.value), stock: Number(stPStock.value) || 10, globalDisabled: false });
+        toast("Product added to store.");
+      }
+      resetStoreProdForm(); await saveState();
+    }
+    async function toggleStoreOOS(id) { const p = state.catalog.find(x => x.id === id); if (!p) return; p.stock = p.stock === 0 ? 10 : 0; await saveState(); }
+    async function addStoreOffer() {
+      if (!ofTitle.value.trim() || !ofCode.value.trim() || !ofVal.value) return toast("Fill offer details.");
+      state.offers.push({ id: "of_" + Date.now(), shopId: activeStoreSession, title: ofTitle.value.trim(), code: ofCode.value.trim().toUpperCase(), type: ofType.value, val: Number(ofVal.value), minOrder: Number(ofMin.value) || 0, active: true });
+      ofTitle.value = ""; ofCode.value = ""; ofVal.value = ""; await saveState(); toast("Store offer published.");
+    }
+    async function toggleOfferActive(id) { const o = state.offers.find(x => x.id === id); if (!o) return; o.active = !o.active; await saveState(); }
+    async function deleteOffer(id) { state.offers = state.offers.filter(x => x.id !== id); await saveState(); toast("Offer deleted."); }
 
-    /* ---------- RIDER PORTAL (KEYBOARD-SAFE) ---------- */
+    async function toggleCurrentStoreOpen() { const s = state.shops.find(x => x.id === activeStoreSession); if (!s) return; s.open = !s.open; await saveState(); toast(s.open ? "Store opened." : "Store closed."); }
+    async function setOrderStatus(id, status) { const o = state.orders.find(x => x.id === id); if (!o) return; o.status = status; if (status === "searching_rider" && !o.invoiceNo) o.invoiceNo = "INV-AGT-" + Math.floor(1000 + Math.random() * 9000); await saveState(); toast(`Order ${id} → ${status.replace("_", " ")}`); }
+
+    /* ---------- RIDER PORTAL ---------- */
     function renderRider() {
       const prevSel = authRiderSel.value;
       authRiderSel.innerHTML = state.riders.map(r => `<option value="${r.id}">${r.name} (${r.zone})</option>`).join("");
@@ -1319,13 +1597,23 @@
       const r = state.riders.find(x => x.id === activeRiderSession);
       riderNameHead.textContent = r.name;
       riderBikeSub.textContent = `${r.bike} • Zone: ${r.zone}`;
+      const isOnline = r.online !== false;
+      riderDutyBtn.textContent = isOnline ? "ONLINE" : "OFFLINE";
+      riderDutyBtn.className = isOnline ? "btn btn-sm btn-green" : "btn btn-sm btn-red";
+      if (ZONE_COORDS[r.zone]) riderZoneSel.value = r.zone;
+
       const done = state.orders.filter(o => o.status === "delivered" && o.riderName === r.name);
       rdDone.textContent = done.length; rdEarn.textContent = `₹${done.length * r.payout}`; rdRate.textContent = `₹${r.payout}`;
+
+      rdHistoryList.innerHTML = done.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No completed deliveries yet.</div>` : done.map(o => `
+        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><strong>${o.id}</strong> • ${o.shopName}<div style="font-size:11px;color:var(--muted);">${o.customerAddr} • ${o.createdAt}</div></div>
+          <span class="badge ok">+₹${r.payout}</span>
+        </div>`).join("");
 
       const act = state.orders.find(o => o.riderName === r.name && ["rider_assigned", "picked_up"].includes(o.status));
       const activeKey = act ? `${act.id}|${act.status}|${act.idCheckedAtDoor}|${act.total}` : "NONE";
 
-      // Only rebuild Active Delivery DOM if state actually changed (prevents OTP keyboard dismissal)
       if (activeKey !== lastRiderActiveKey) {
         lastRiderActiveKey = activeKey;
         if (act) {
@@ -1334,6 +1622,10 @@
             <div style="display:flex;justify-content:space-between;"><strong>${act.id} • ${act.invoiceNo}</strong><span class="badge ok">Collect ₹${act.total} COD</span></div>
             <div style="font-size:12px;color:var(--muted);margin-top:6px;"><strong>Pickup:</strong> ${act.shopName}</div>
             <div style="font-size:12px;color:var(--muted);margin-top:3px;"><strong>Drop:</strong> ${act.customerName} (${act.customerPhone}) — ${act.customerAddr}</div>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <a href="tel:${act.customerPhone}" class="btn btn-sm" style="flex:1;">Call Customer</a>
+              <a href="https://maps.google.com/?q=${encodeURIComponent(act.customerAddr + ', Agartala')}" target="_blank" class="btn btn-sm btn-dark" style="flex:1;">Open Maps</a>
+            </div>
             ${act.status === "rider_assigned"
               ? `<button class="btn btn-dark btn-full" style="margin-top:12px;" onclick="setOrderStatus('${act.id}','picked_up')">Confirm Pickup & Original Invoice</button>`
               : (!act.idCheckedAtDoor
@@ -1347,6 +1639,11 @@
                    <input id="rdOtpIn" type="tel" inputmode="numeric" maxlength="4" placeholder="Enter 4-Digit Customer OTP" style="width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;margin-top:8px;font-weight:700;letter-spacing:3px;" />
                    <button class="btn btn-green btn-full" style="margin-top:10px;" onclick="completeDelivery('${act.id}')">Verify OTP & Mark Delivered</button>`)}`;
         } else { rdActiveWrap.style.display = "none"; rdActiveBox.innerHTML = ""; }
+      }
+
+      if (!isOnline) {
+        rdAvailList.innerHTML = `<div style="font-size:12px;color:var(--red);font-weight:700;">You are Offline. Tap ONLINE in the header to receive pickups.</div>`;
+        return;
       }
 
       const avail = state.orders.filter(o => o.status === "searching_rider").map(o => {
@@ -1368,32 +1665,18 @@
         </div>`).join("");
     }
 
-    async function claimOrder(id) {
-      const r = state.riders.find(x => x.id === activeRiderSession);
-      const o = state.orders.find(x => x.id === id);
-      if (!r || !o) return;
-      o.status = "rider_assigned"; o.riderName = r.name; o.riderBike = r.bike;
-      await saveState(); toast(`Assigned ${o.id} to ${r.name}`);
-    }
-
-    async function markIdVerified(id) {
-      const o = state.orders.find(x => x.id === id); if (!o) return;
-      o.idCheckedAtDoor = true;
-      await saveState(); toast("21+ ID Verified! Now enter Customer OTP.");
-    }
-
-    async function completeDelivery(id) {
-      const o = state.orders.find(x => x.id === id);
-      if (!o || !o.idCheckedAtDoor) return toast("Verify 21+ ID first.");
-      if (document.getElementById("rdOtpIn").value.trim() !== o.otp) return toast("Invalid 4-digit OTP.");
-      o.status = "delivered";
-      await saveState(); toast("Delivery completed!");
-    }
+    async function toggleRiderDuty() { const r = state.riders.find(x => x.id === activeRiderSession); if (!r) return; r.online = r.online === false ? true : false; await saveState(); }
+    async function updateRiderZone(z) { const r = state.riders.find(x => x.id === activeRiderSession); if (!r) return; r.zone = z; if (ZONE_COORDS[z]) { r.lat = ZONE_COORDS[z][0]; r.lng = ZONE_COORDS[z][1]; } await saveState(); toast(`Zone updated to ${z}`); }
+    async function claimOrder(id) { const r = state.riders.find(x => x.id === activeRiderSession); const o = state.orders.find(x => x.id === id); if (!r || !o) return; o.status = "rider_assigned"; o.riderName = r.name; o.riderBike = r.bike; await saveState(); toast(`Assigned ${o.id} to ${r.name}`); }
+    async function markIdVerified(id) { const o = state.orders.find(x => x.id === id); if (!o) return; o.idCheckedAtDoor = true; await saveState(); toast("21+ ID Verified! Enter OTP."); }
+    async function completeDelivery(id) { const o = state.orders.find(x => x.id === id); if (!o || !o.idCheckedAtDoor) return toast("Verify 21+ ID first."); if (document.getElementById("rdOtpIn").value.trim() !== o.otp) return toast("Invalid 4-digit OTP."); o.status = "delivered"; await saveState(); toast("Delivery completed!"); }
 
     /* ---------- SUPER ADMIN PORTAL ---------- */
     function populateAdminSettings(force) {
       if (!force && document.activeElement && document.activeElement.closest("#atab-settings")) return;
       const s = state.settings;
+      setBrand.value = s.brand; setEta.value = s.eta; setTag.value = s.tagline;
+      setAccent.value = s.accentColor || "#0C831F"; setBanner.value = s.announcement || "";
       setRainOn.checked = s.rainOn; setRainAmt.value = s.rainAmt;
       setNightOn.checked = s.nightOn; setNightAmt.value = s.nightAmt;
       setCustomOn.checked = s.customOn; setCustomLbl.value = s.customLbl; setCustomAmt.value = s.customAmt;
@@ -1401,7 +1684,6 @@
       setDelFee.value = s.deliveryFee; setPlatFee.value = s.platformFee;
       setCups.value = s.cupsPrice; setChakna.value = s.chaknaPrice;
       setSupPhone.value = s.supportPhone; setSupEmail.value = s.supportEmail;
-      setBrand.value = s.brand; setEta.value = s.eta; setTag.value = s.tagline;
       setStorePin.value = s.storePin; setRiderPin.value = s.riderPin; setAdminPin.value = s.adminPin;
       setFbUrl.value = getFbUrl();
     }
@@ -1462,43 +1744,34 @@
 
       admRidersList.innerHTML = state.riders.map(r => `
         <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div><strong>${r.name}</strong><div style="font-size:11px;color:var(--muted);">${r.bike} • ${r.zone} • ₹${r.payout}/order</div></div>
+          <div><strong>${r.name}</strong> <span class="badge ${r.online !== false ? "ok" : "err"}">${r.online !== false ? "ON" : "OFF"}</span><div style="font-size:11px;color:var(--muted);">${r.bike} • ${r.zone} • ₹${r.payout}/order</div></div>
           <button class="btn btn-sm btn-red" onclick="deleteRider('${r.id}')">Remove</button>
+        </div>`).join("");
+
+      admCustomersList.innerHTML = state.customers.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No registered customers yet.</div>` : state.customers.map(c => `
+        <div class="order-item">
+          <strong>${c.name}</strong> • ${c.phone}
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">DOB: ${c.dob} • ID: ${c.idType} • ${c.addr}</div>
         </div>`).join("");
 
       populateAdminSettings(false);
     }
 
     async function adjustStock(id, d) { const p = state.catalog.find(x => x.id === id); if (!p) return; p.stock = Math.max(0, p.stock + d); await saveState(); }
-    async function toggleGlobalStock(name) {
-      const items = state.catalog.filter(x => x.name === name);
-      const next = !items[0]?.globalDisabled;
-      items.forEach(x => x.globalDisabled = next);
-      await saveState(); toast(`${name} ${next ? "disabled globally" : "enabled globally"}.`);
-    }
+    async function toggleGlobalStock(name) { const items = state.catalog.filter(x => x.name === name); const next = !items[0]?.globalDisabled; items.forEach(x => x.globalDisabled = next); await saveState(); toast(`${name} ${next ? "disabled globally" : "enabled globally"}.`); }
     async function toggleDryDay() { state.settings.dryDay = !state.settings.dryDay; await saveState(); toast("Dry Day updated."); }
     async function clearAllOrders() { state.orders = []; await saveState(); toast("All orders cleared."); }
-    async function addShop() {
-      if (!nsName.value.trim() || !nsArea.value.trim()) return toast("Enter shop name & area.");
-      state.shops.push({ id: "shop_" + Date.now(), name: nsName.value.trim(), area: nsArea.value.trim(), license: nsLic.value.trim() || "TR/EX/WT/NEW", open: true, lat: Number(nsLat.value) || 23.832, lng: Number(nsLng.value) || 91.286 });
-      nsName.value = ""; nsArea.value = ""; nsLic.value = ""; await saveState(); toast("Merchant onboarded.");
-    }
+    async function addShop() { if (!nsName.value.trim() || !nsArea.value.trim()) return toast("Enter shop name & area."); state.shops.push({ id: "shop_" + Date.now(), name: nsName.value.trim(), area: nsArea.value.trim(), license: nsLic.value.trim() || "TR/EX/WT/NEW", open: true, lat: Number(nsLat.value) || 23.832, lng: Number(nsLng.value) || 91.286 }); nsName.value = ""; nsArea.value = ""; nsLic.value = ""; await saveState(); toast("Merchant onboarded."); }
     async function deleteShop(id) { state.shops = state.shops.filter(x => x.id !== id); state.catalog = state.catalog.filter(x => x.shopId !== id); await saveState(); toast("Merchant removed."); }
-    async function addProduct() {
-      if (!npName.value.trim() || !npPrice.value) return toast("Enter product name & price.");
-      state.catalog.push({ id: "p_" + Date.now(), shopId: npShop.value, cat: npCat.value, name: npName.value.trim(), size: npSize.value.trim() || "750 ml", ml: Number(npMl.value) || 0, price: Number(npPrice.value), mrp: Number(npMrp.value) || Number(npPrice.value), stock: Number(npStock.value) || 10, globalDisabled: false });
-      npName.value = ""; npPrice.value = ""; npMrp.value = ""; await saveState(); toast("Product added.");
-    }
+    async function addProduct() { if (!npName.value.trim() || !npPrice.value) return toast("Enter product name & price."); state.catalog.push({ id: "p_" + Date.now(), shopId: npShop.value, cat: npCat.value, name: npName.value.trim(), size: npSize.value.trim() || "750 ml", ml: Number(npMl.value) || 0, price: Number(npPrice.value), mrp: Number(npMrp.value) || Number(npPrice.value), stock: Number(npStock.value) || 10, globalDisabled: false }); npName.value = ""; npPrice.value = ""; npMrp.value = ""; await saveState(); toast("Product added."); }
     async function deleteProduct(id) { state.catalog = state.catalog.filter(x => x.id !== id); await saveState(); toast("Product deleted."); }
-    async function addRider() {
-      if (!nrName.value.trim() || !nrBike.value.trim()) return toast("Enter rider name & bike no.");
-      state.riders.push({ id: "r_" + Date.now(), name: nrName.value.trim(), bike: nrBike.value.trim(), zone: nrZone.value.trim() || "Agartala", payout: Number(nrPay.value) || 40, lat: Number(nrLat.value) || 23.834, lng: 91.284 });
-      nrName.value = ""; nrBike.value = ""; nrZone.value = ""; await saveState(); toast("Rider added.");
-    }
+    async function addRider() { if (!nrName.value.trim() || !nrBike.value.trim()) return toast("Enter rider name & bike no."); state.riders.push({ id: "r_" + Date.now(), name: nrName.value.trim(), bike: nrBike.value.trim(), zone: nrZone.value.trim() || "Agartala", payout: Number(nrPay.value) || 40, online: true, lat: Number(nrLat.value) || 23.834, lng: 91.284 }); nrName.value = ""; nrBike.value = ""; nrZone.value = ""; await saveState(); toast("Rider added."); }
     async function deleteRider(id) { state.riders = state.riders.filter(x => x.id !== id); await saveState(); toast("Rider removed."); }
 
     async function saveSettings() {
       const s = state.settings;
+      s.brand = setBrand.value.trim() || "Agartala Express"; s.eta = setEta.value.trim() || "DELIVERY IN 18 MINS"; s.tagline = setTag.value.trim();
+      s.accentColor = setAccent.value || "#0C831F"; s.announcement = setBanner.value.trim();
       s.rainOn = setRainOn.checked; s.rainAmt = Number(setRainAmt.value) || 0;
       s.nightOn = setNightOn.checked; s.nightAmt = Number(setNightAmt.value) || 0;
       s.customOn = setCustomOn.checked; s.customLbl = setCustomLbl.value.trim() || "Surcharge"; s.customAmt = Number(setCustomAmt.value) || 0;
@@ -1506,10 +1779,9 @@
       s.deliveryFee = Number(setDelFee.value) || 0; s.platformFee = Number(setPlatFee.value) || 0;
       s.cupsPrice = Number(setCups.value) || 0; s.chaknaPrice = Number(setChakna.value) || 0;
       s.supportPhone = setSupPhone.value.trim() || "+91 98620 00000"; s.supportEmail = setSupEmail.value.trim() || "support@agartalaexpress.in";
-      s.brand = setBrand.value.trim() || "Agartala Express"; s.eta = setEta.value.trim() || "DELIVERY IN 18 MINS"; s.tagline = setTag.value.trim();
       s.storePin = setStorePin.value.trim() || "1234"; s.riderPin = setRiderPin.value.trim() || "1111"; s.adminPin = setAdminPin.value.trim() || "9999";
       localStorage.setItem(FB_KEY, setFbUrl.value.trim().replace(/\/$/, ""));
-      await saveState(); toast("Settings saved & synced across all portals.");
+      await saveState(); toast("Saved, synced & uploaded to Cloud.");
     }
     async function resetDemoData() { state = structuredClone(DEFAULT_STATE); cart = {}; await saveState(); toast("Reset to default data."); }
 
