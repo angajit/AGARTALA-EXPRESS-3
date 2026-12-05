@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Agartala Express</title>
+  <style>
+    :root {
+      --ink: #0B0F19;
+      --ink-2: #151C2C;
+      --surface: #F3F5F8;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --emerald: #0C831F;
+      --emerald-bg: #ECFDF3;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --red: #DC2626;
+      --gold: #F59E0B;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif; }
+    body { background: var(--surface); color: var(--text); padding-bottom: 110px; min-height: 100vh; }
+
+    /* Hero / Header */
+    .hero { background: linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%); color: #FFF; padding: 16px 16px 18px; }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .eta-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(245,158,11,0.16); color: #FBBF24; border: 1px solid rgba(245,158,11,0.3); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; letter-spacing: 0.3px; text-transform: uppercase; }
+    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; margin-top: 4px; }
+    .brand-sub { font-size: 12px; color: #94A3B8; margin-top: 2px; }
+    .id-pill { padding: 7px 12px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #FFF; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .id-pill.ok { background: rgba(12,131,31,0.25); border-color: #22C55E; color: #86EFAC; }
+
+    .search-wrap { margin-top: 14px; position: relative; }
+    .search-wrap input { width: 100%; padding: 12px 14px 12px 38px; border-radius: 12px; border: none; background: #FFF; color: var(--text); font-size: 14px; font-weight: 500; box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; pointer-events: none; }
+
+    /* Container & Views */
+    .wrap { max-width: 980px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Auth Gate */
+    .auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: linear-gradient(180deg, var(--ink) 0%, #1E293B 100%); }
+    .auth-card { background: #FFF; width: 100%; max-width: 380px; border-radius: 18px; padding: 24px; box-shadow: 0 20px 45px rgba(0,0,0,0.35); }
+    .auth-card h2 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .auth-card p { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+
+    /* Banners & Strips */
+    .dry-banner { background: #FEF2F2; border: 1px solid #FECACA; color: var(--red); padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; }
+    .surge-strip { background: var(--amber-bg); border: 1px solid #FDE68A; color: #92400E; padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 700; display: none; }
+    .h-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    /* Shop & Category Chips */
+    .shop-chip { flex: 0 0 auto; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #FFF; cursor: pointer; text-align: left; min-width: 155px; transition: all 0.15s; }
+    .shop-chip.active { border-color: var(--ink); background: var(--ink); color: #FFF; box-shadow: 0 6px 16px rgba(11,15,25,0.16); }
+    .shop-chip.closed { opacity: 0.55; }
+    .shop-chip .s-name { font-size: 13px; font-weight: 700; }
+    .shop-chip .s-meta { font-size: 11px; opacity: 0.75; margin-top: 2px; }
+
+    .cat-pill { flex: 0 0 auto; padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); background: #FFF; color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .cat-pill.active { background: var(--emerald); color: #FFF; border-color: var(--emerald); }
+
+    /* Possession Meter */
+    .meter-card { background: #FFF; border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; }
+    .meter-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+    .meter-track { height: 6px; background: #E2E8F0; border-radius: 99px; overflow: hidden; }
+    .meter-fill { height: 100%; background: var(--emerald); width: 0%; transition: width 0.25s; }
+    .meter-fill.warn { background: var(--amber); }
+
+    /* Blinkit-Style 2-Column Product Grid */
+    .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 680px) { .prod-grid { grid-template-columns: repeat(4, 1fr); } }
+    .p-card { background: #FFF; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+    .p-card.oos { opacity: 0.6; }
+    .p-art { height: 112px; display: flex; align-items: center; justify-content: center; position: relative; padding: 12px; }
+    .p-vol { position: absolute; top: 8px; left: 8px; background: rgba(11,15,25,0.78); color: #FFF; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
+    .p-cat-tag { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.92); color: var(--ink); font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
+    .p-low { position: absolute; bottom: 6px; left: 8px; background: #FEF2F2; color: var(--red); font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+    .p-body { padding: 10px 11px 12px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 8px; }
+    .p-name { font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--text); }
+    .p-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .p-price { font-size: 15px; font-weight: 800; color: var(--text); }
+    .p-mrp { font-size: 11px; color: var(--muted); text-decoration: line-through; margin-left: 4px; font-weight: 500; }
+
+    .btn-add { padding: 7px 14px; border-radius: 8px; border: 1.5px solid var(--emerald); background: var(--emerald-bg); color: var(--emerald); font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn-oos { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: #F1F5F9; color: var(--muted); font-size: 10px; font-weight: 800; }
+    .stepper { display: inline-flex; align-items: center; background: var(--emerald); color: #FFF; border-radius: 8px; overflow: hidden; }
+    .stepper button { width: 26px; height: 28px; border: none; background: transparent; color: #FFF; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .stepper span { min-width: 20px; text-align: center; font-size: 12px; font-weight: 800; }
+
+    /* Floating Blinkit Cart Bar */
+    .cart-float { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 520px; background: var(--emerald); color: #FFF; border-radius: 14px; padding: 13px 16px; display: none; justify-content: space-between; align-items: center; box-shadow: 0 12px 28px rgba(12,131,31,0.35); z-index: 45; cursor: pointer; }
+    .cart-float strong { font-size: 14px; }
+    .cart-float span { font-size: 12px; opacity: 0.92; }
+
+    /* Cards, Grids & Controls */
+    .card { background: #FFF; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.03); }
+    .sec-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .kpi { background: #FFF; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .kpi .k-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .kpi .k-val { font-size: 20px; font-weight: 800; margin-top: 3px; }
+
+    .btn { padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: #FFF; color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-dark { background: var(--ink); color: #FFF; border-color: var(--ink); }
+    .btn-green { background: var(--emerald); color: #FFF; border-color: var(--emerald); }
+    .btn-red { background: #FEF2F2; color: var(--red); border-color: #FECACA; }
+    .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 7px; }
+    .btn-full { width: 100%; }
+
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .field input, .field select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 13px; font-weight: 500; background: #FFF; }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--ink); }
+
+    /* Payment Options */
+    .pay-box { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .pay-box.selected { border-color: var(--emerald); background: var(--emerald-bg); }
+    .pay-box.disabled { opacity: 0.55; background: #F8FAFC; }
+
+    /* Order Tracker & Boxes */
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 12px; }
+    .step { font-size: 10px; text-align: center; padding: 7px 2px; border-radius: 7px; background: #F1F5F9; color: var(--muted); font-weight: 700; }
+    .step.done { background: var(--ink); color: #FFF; }
+    .otp-strip { margin-top: 10px; padding: 10px 12px; background: #F8FAFC; border: 1.5px dashed #CBD5E1; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+    .order-item { border: 1px solid var(--line); border-radius: 12px; padding: 13px; margin-bottom: 10px; background: #FFF; }
+    .order-item:last-child { margin-bottom: 0; }
+    .badge { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #F1F5F9; color: var(--text); text-transform: uppercase; }
+    .badge.ok { background: var(--emerald-bg); color: var(--emerald); }
+    .badge.err { background: #FEF2F2; color: var(--red); }
+    .badge.warn { background: var(--amber-bg); color: var(--amber); }
+
+    .admin-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .a-tab { flex: 0 0 auto; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--line); background: #FFF; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .a-tab.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; gap: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 700; font-size: 11px; text-transform: uppercase; }
+
+    /* Modals & Drawers */
+    .modal-bg { position: fixed; inset: 0; background: rgba(5,7,12,0.65); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; z-index: 100; }
+    @media (min-width: 600px) { .modal-bg { align-items: center; padding: 16px; } }
+    .sheet { background: #FFF; width: 100%; max-width: 460px; border-radius: 20px 20px 0 0; padding: 20px; max-height: 88vh; overflow-y: auto; }
+    @media (min-width: 600px) { .sheet { border-radius: 18px; } }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .sheet-head h3 { font-size: 17px; font-weight: 800; }
+    .close-x { width: 30px; height: 30px; border-radius: 99px; border: 1px solid var(--line); background: #F8FAFC; font-weight: 700; cursor: pointer; }
+    .bill-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin: 5px 0; }
+    .bill-tot { display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; border-top: 1.5px solid var(--line); padding-top: 10px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. CUSTOMER PORTAL ==================== -->
+  <section id="view-customer" class="view">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eta-badge" id="uiEta">DELIVERY IN 18 MINS</div>
+          <div class="brand-title" id="uiBrand">Agartala Express</div>
+          <div class="brand-sub" id="uiTagline">Licensed Agartala Liquor & Party Delivery</div>
+        </div>
+        <button id="profileBtn" class="id-pill" onclick="openVerifyModal()">Verify 21+ ID</button>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="text" placeholder="Search whisky, beer, rum, vodka..." oninput="renderCustomer()" />
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div id="dryDayBanner" class="dry-banner">Dry Day Lock Active — Ordering is suspended per Tripura Excise rules.</div>
+      <div id="surgeStrip" class="surge-strip"></div>
+      <div id="activeOrderCard" class="card" style="display:none;"></div>
+
+      <div>
+        <div class="sec-title"><span>Select Licensed Store</span><span id="shopCountLbl"></span></div>
+        <div id="shopChips" class="h-scroll"></div>
+      </div>
+
+      <div class="meter-card">
+        <div class="meter-head">
+          <span>Tripura Legal Limit (4.435 L)</span>
+          <span id="mlText" style="color:var(--muted);">0 / 4435 ml</span>
+        </div>
+        <div class="meter-track"><div id="mlFill" class="meter-fill"></div></div>
+      </div>
+
+      <div id="catPills" class="h-scroll"></div>
+      <div id="prodGrid" class="prod-grid"></div>
+    </div>
+
+    <div id="cartFloat" class="cart-float" onclick="openCartModal()">
+      <div>
+        <strong id="cfItems">0 Items • ₹0</strong><br/>
+        <span>Tap to add cups, free chakna & checkout</span>
+      </div>
+      <strong style="font-size:14px;">View Cart →</strong>
+    </div>
+  </section>
+
+  <!-- ==================== 2. STORE TABLET PORTAL ==================== -->
+  <section id="view-store" class="view">
+    <div id="storeAuth" class="auth-screen">
+      <div class="auth-card">
+        <h2>Store Partner Login</h2>
+        <p>Select your licensed Agartala store and enter your Merchant PIN.</p>
+        <div class="field"><label>Select Store</label><select id="authStoreSel"></select></div>
+        <div class="field"><label>Merchant PIN</label><input id="authStorePin" type="password" inputmode="numeric" placeholder="Enter PIN" /></div>
+        <button class="btn btn-dark btn-full" onclick="loginPortal('store')">Unlock Store Tablet</button>
+      </div>
+    </div>
+
+    <div id="storeApp" style="display:none;">
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <div class="eta-badge">MERCHANT TABLET</div>
+            <div class="brand-title" id="storeNameHead">Store Console</div>
+            <div class="brand-sub" id="storeLicSub"></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button id="storeOpenBtn" class="btn btn-sm" onclick="toggleCurrentStoreOpen()">OPEN</button>
+            <button class="btn btn-sm" onclick="logoutPortal('store')">Lock</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">Pending</div><div class="k-val" id="stKpiPend">0</div></div>
+          <div class="kpi"><div class="k-lbl">Active / Dispatch</div><div class="k-val" id="stKpiAct">0</div></div>
+          <div class="kpi"><div class="k-lbl">Sales Today</div><div class="k-val" id="stKpiRev">₹0</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="sec-title">Incoming Orders (Action Required)</div>
+            <div id="stPendingList"></div>
+          </div>
+          <div class="card">
+            <div class="sec-title">Live Rider Dispatch & Status Control</div>
+            <div id="stActiveList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-title">Compliance & Invoice Audit Log</div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Order</th><th>Invoice</th><th>Customer</th><th>Vol</th><th>Total</th><th>21+ Door ID</th><th>Status</th></tr></thead>
+              <tbody id="stAuditBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. RIDER PORTAL ==================== -->
+  <section id="view-rider" class="view">
+    <div id="riderAuth" class="auth-screen">
+      <div class="auth-card">
+        <h2>Delivery Partner Login</h2>
+        <p>Select your rider profile and enter your Partner PIN.</p>
+        <div class="field"><label>Select Rider</label><select id="authRiderSel"></select></div>
+        <div class="field"><label>Rider PIN</label><input id="authRiderPin" type="password" inputmode="numeric" placeholder="Enter PIN" /></div>
+        <button class="btn btn-dark btn-full" onclick="loginPortal('rider')">Go Online</button>
+      </div>
+    </div>
+
+    <div id="riderApp" style="display:none;">
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <div class="eta-badge">DELIVERY PARTNER</div>
+            <div class="brand-title" id="riderNameHead">Rider Console</div>
+            <div class="brand-sub" id="riderBikeSub"></div>
+          </div>
+          <button class="btn btn-sm" onclick="logoutPortal('rider')">Lock</button>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-lbl">Completed</div><div class="k-val" id="rdDone">0</div></div>
+          <div class="kpi"><div class="k-lbl">Earnings</div><div class="k-val" id="rdEarn" style="color:var(--emerald);">₹0</div></div>
+          <div class="kpi"><div class="k-lbl">Rate / Order</div><div class="k-val" id="rdRate">₹40</div></div>
+        </div>
+
+        <div id="rdActiveWrap" class="card" style="display:none;">
+          <div class="sec-title">Active Delivery</div>
+          <div id="rdActiveBox"></div>
+        </div>
+
+        <div class="card">
+          <div class="sec-title"><span>Nearby Pickups (Ranked by Distance)</span><span class="badge ok">Live GPS</span></div>
+          <div id="rdAvailList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SUPER ADMIN PORTAL ==================== -->
+  <section id="view-admin" class="view">
+    <div id="adminAuth" class="auth-screen">
+      <div class="auth-card">
+        <h2>Super Admin HQ</h2>
+        <p>Restricted access. Enter your Master Admin PIN to manage all portals.</p>
+        <div class="field"><label>Master PIN</label><input id="authAdminPin" type="password" inputmode="numeric" placeholder="Enter Master PIN" /></div>
+        <button class="btn btn-dark btn-full" onclick="loginPortal('admin')">Unlock Master Control</button>
+      </div>
+    </div>
+
+    <div id="adminApp" style="display:none;">
+      <div class="hero" style="background:linear-gradient(180deg,#1E1B4B 0%,#0B0F19 100%);">
+        <div class="hero-top">
+          <div>
+            <div class="eta-badge" style="color:#FDE047;border-color:rgba(253,224,71,0.4);">MASTER CONTROL</div>
+            <div class="brand-title">Super Admin Panel</div>
+            <div class="brand-sub">Manage stores, stock, riders, surcharges, limits & live orders</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button id="adminDryBtn" class="btn btn-sm" onclick="toggleDryDay()">Dry Day: OFF</button>
+            <button class="btn btn-sm" onclick="logoutPortal('admin')">Lock</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="admin-tabs">
+          <button class="a-tab active" data-atab="orders" onclick="switchAdminTab('orders')">Orders</button>
+          <button class="a-tab" data-atab="stock" onclick="switchAdminTab('stock')">Products & Stock</button>
+          <button class="a-tab" data-atab="shops" onclick="switchAdminTab('shops')">Merchants</button>
+          <button class="a-tab" data-atab="riders" onclick="switchAdminTab('riders')">Riders</button>
+          <button class="a-tab" data-atab="settings" onclick="switchAdminTab('settings')">Fees, Surges & Sync</button>
+        </div>
+
+        <!-- Admin: Orders -->
+        <div id="atab-orders" class="card">
+          <div class="sec-title"><span>Live Orders & Status Override</span><button class="btn btn-sm btn-red" onclick="clearAllOrders()">Clear Orders</button></div>
+          <div id="admOrdersList"></div>
+        </div>
+
+        <!-- Admin: Products & Stock -->
+        <div id="atab-stock" class="grid-2" style="display:none;">
+          <div class="card">
+            <div class="sec-title">Add New Product</div>
+            <div class="field"><label>Assign to Store</label><select id="npShop"></select></div>
+            <div class="field"><label>Category</label>
+              <select id="npCat"><option>Whisky</option><option>Beer</option><option>Rum</option><option>Vodka</option><option>Mixers</option></select>
+            </div>
+            <div class="field"><label>Product Name</label><input id="npName" placeholder="e.g., Jameson Irish Whiskey" /></div>
+            <div class="grid-2">
+              <div class="field"><label>Size Label</label><input id="npSize" placeholder="750 ml" /></div>
+              <div class="field"><label>Volume (ml)</label><input id="npMl" type="number" value="750" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Price (₹)</label><input id="npPrice" type="number" placeholder="950" /></div>
+              <div class="field"><label>MRP (₹)</label><input id="npMrp" type="number" placeholder="1050" /></div>
+            </div>
+            <div class="field"><label>Opening Stock Units</label><input id="npStock" type="number" value="15" /></div>
+            <button class="btn btn-dark btn-full" onclick="addProduct()">+ Add Product</button>
+          </div>
+          <div class="card">
+            <div class="sec-title"><span>Per-Shop & Global Stock Control</span></div>
+            <div class="field"><select id="admStockFilter" onchange="renderAdmin()"></select></div>
+            <div id="admProdList" style="max-height:480px;overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <!-- Admin: Merchants -->
+        <div id="atab-shops" class="grid-2" style="display:none;">
+          <div class="card">
+            <div class="sec-title">Onboard New Merchant</div>
+            <div class="field"><label>Shop Name</label><input id="nsName" placeholder="e.g., Math Chowmuhani Spirits" /></div>
+            <div class="field"><label>Area / Zone</label><input id="nsArea" placeholder="e.g., Math Chowmuhani, Agartala" /></div>
+            <div class="field"><label>Excise License No.</label><input id="nsLic" placeholder="e.g., TR/EX/WT/088" /></div>
+            <div class="grid-2">
+              <div class="field"><label>Lat (Agartala)</label><input id="nsLat" type="number" step="0.001" value="23.832" /></div>
+              <div class="field"><label>Lng (Agartala)</label><input id="nsLng" type="number" step="0.001" value="91.286" /></div>
+            </div>
+            <button class="btn btn-dark btn-full" onclick="addShop()">+ Onboard Store</button>
+          </div>
+          <div class="card">
+            <div class="sec-title">Onboarded Stores</div>
+            <div id="admShopsList"></div>
+          </div>
+        </div>
+
+        <!-- Admin: Riders -->
+        <div id="atab-riders" class="grid-2" style="display:none;">
+          <div class="card">
+            <div class="sec-title">Onboard Delivery Rider</div>
+            <div class="field"><label>Rider Full Name</label><input id="nrName" placeholder="e.g., Bikram Deb" /></div>
+            <div class="field"><label>Vehicle / Bike No.</label><input id="nrBike" placeholder="e.g., TR-01-BM-7721" /></div>
+            <div class="field"><label>Current Zone</label><input id="nrZone" placeholder="e.g., Battala / GB Bazar" /></div>
+            <div class="grid-2">
+              <div class="field"><label>Payout / Order (₹)</label><input id="nrPay" type="number" value="40" /></div>
+              <div class="field"><label>Lat / Lng Offset</label><input id="nrLat" type="number" step="0.001" value="23.834" /></div>
+            </div>
+            <button class="btn btn-dark btn-full" onclick="addRider()">+ Add Rider</button>
+          </div>
+          <div class="card">
+            <div class="sec-title">Active Rider Fleet</div>
+            <div id="admRidersList"></div>
+          </div>
+        </div>
+
+        <!-- Admin: Settings -->
+        <div id="atab-settings" class="card" style="display:none;">
+          <div class="sec-title">Surcharges (Applied Immediately to Next Order)</div>
+          <div class="toggle-row">
+            <div><strong>Rain Surge Charge</strong><div style="font-size:11px;color:var(--muted);">Applied during heavy rain</div></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input id="setRainAmt" type="number" style="width:72px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-weight:700;" />
+              <input id="setRainOn" type="checkbox" style="width:20px;height:20px;accent-color:var(--emerald);" />
+            </div>
+          </div>
+          <div class="toggle-row">
+            <div><strong>Late Night Charge</strong><div style="font-size:11px;color:var(--muted);">Applied for late evening deliveries</div></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input id="setNightAmt" type="number" style="width:72px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-weight:700;" />
+              <input id="setNightOn" type="checkbox" style="width:20px;height:20px;accent-color:var(--emerald);" />
+            </div>
+          </div>
+          <div class="toggle-row">
+            <div style="flex:1;"><input id="setCustomLbl" placeholder="Custom Surcharge Label" style="width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:700;" /></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input id="setCustomAmt" type="number" style="width:72px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-weight:700;" />
+              <input id="setCustomOn" type="checkbox" style="width:20px;height:20px;accent-color:var(--emerald);" />
+            </div>
+          </div>
+
+          <div class="sec-title" style="margin-top:16px;">Order Limits, Fees & Branding</div>
+          <div class="grid-2">
+            <div class="field"><label>Max COD Order Limit (₹)</label><input id="setMaxCod" type="number" /></div>
+            <div class="field"><label>Max Online Order Limit (₹)</label><input id="setMaxOnline" type="number" /></div>
+            <div class="field"><label>Delivery Fee (₹)</label><input id="setDelFee" type="number" /></div>
+            <div class="field"><label>Platform Fee (₹)</label><input id="setPlatFee" type="number" /></div>
+            <div class="field"><label>Disposable Cups Price (₹)</label><input id="setCups" type="number" /></div>
+            <div class="field"><label>Chakna Price after 1st Order (₹)</label><input id="setChakna" type="number" /></div>
+            <div class="field"><label>Brand Name</label><input id="setBrand" /></div>
+            <div class="field"><label>ETA Badge Text</label><input id="setEta" /></div>
+            <div class="field"><label>Tagline</label><input id="setTag" /></div>
+            <div class="field"><label>Firebase Realtime DB URL</label><input id="setFbUrl" /></div>
+          </div>
+
+          <div class="sec-title" style="margin-top:14px;">Portal Security PINs</div>
+          <div class="grid-2">
+            <div class="field"><label>Store Tablet PIN</label><input id="setStorePin" /></div>
+            <div class="field"><label>Rider App PIN</label><input id="setRiderPin" /></div>
+            <div class="field"><label>Super Admin Master PIN</label><input id="setAdminPin" /></div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:12px;">
+            <button class="btn btn-green" style="flex:2;" onclick="saveSettings()">Save All Settings</button>
+            <button class="btn btn-red" style="flex:1;" onclick="resetDemoData()">Reset Default</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="verifyModal" class="modal-bg">
+    <div class="sheet">
+      <div class="sheet-head"><h3>21+ Customer Verification</h3><button class="close-x" onclick="closeModal('verifyModal')">✕</button></div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.45;">Required under Tripura Excise Rules. Original photo ID will be verified by the rider at your doorstep.</p>
+      <div class="field"><label>Full Name</label><input id="uName" placeholder="e.g., Rahul Debbarma" /></div>
+      <div class="field"><label>Date of Birth (Must be 21+)</label><input id="uDob" type="date" /></div>
+      <div class="field"><label>Mobile Number</label><input id="uPhone" type="tel" placeholder="10-digit number" /></div>
+      <div class="field"><label>Agartala Address</label><input id="uAddr" placeholder="House No, Road, Locality, Agartala" /></div>
+      <div class="field"><label>Doorstep ID Type</label>
+        <select id="uIdType"><option>Driving License</option><option>Voter ID</option><option>Masked Govt ID</option></select>
+      </div>
+      <button class="btn btn-dark btn-full" onclick="saveProfile()">Confirm & Verify Age</button>
+    </div>
+  </div>
+
+  <div id="cartModal" class="modal-bg">
+    <div class="sheet">
+      <div class="sheet-head"><h3>Your Cart & Checkout</h3><button class="close-x" onclick="closeModal('cartModal')">✕</button></div>
+      <div id="cartItemsList" style="margin-bottom:12px;"></div>
+
+      <div style="border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:13px;font-weight:700;">Disposable Cups (Pack of 10)</div>
+          <div id="cmCupsSub" style="font-size:11px;color:var(--muted);">Market rate add-on</div>
+        </div>
+        <div class="stepper">
+          <button onclick="changeCups(-1)">-</button><span id="cmCupsQty">0</span><button onclick="changeCups(1)">+</button>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:13px;font-weight:700;">Peanut Masala Chakna <span id="cmChaknaBadge" class="badge ok">FREE 1st</span></div>
+          <div id="cmChaknaSub" style="font-size:11px;color:var(--muted);">Complimentary on your first order</div>
+        </div>
+        <input type="checkbox" id="chaknaToggle" checked onchange="renderCartModal()" style="width:19px;height:19px;accent-color:var(--emerald);" />
+      </div>
+
+      <div style="border-top:1px solid var(--line);padding-top:10px;margin-top:4px;">
+        <div class="bill-row"><span>Items Subtotal</span><span id="bSub">₹0</span></div>
+        <div class="bill-row"><span>Cups & Chakna</span><span id="bAdd">₹0</span></div>
+        <div class="bill-row"><span>Delivery Fee</span><span id="bDel">₹49</span></div>
+        <div class="bill-row"><span>Platform Fee</span><span id="bPlat">₹15</span></div>
+        <div id="bSurgeRows"></div>
+        <div class="bill-tot"><span>Total Payable</span><span id="bTotal">₹0</span></div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <div class="sec-title" style="margin-bottom:6px;">Payment Method</div>
+        <div class="pay-box selected">
+          <div><strong>Cash on Delivery (COD)</strong><div id="codCapNote" style="font-size:11px;color:var(--muted);">Available up to ₹1,000</div></div>
+          <span class="badge ok">ACTIVE</span>
+        </div>
+        <div class="pay-box disabled">
+          <div><strong>UPI / Online Payment</strong><div id="onlineCapNote" style="font-size:11px;color:var(--muted);">Up to ₹5,000</div></div>
+          <span class="badge warn">COMING SOON</span>
+        </div>
+        <div id="codWarn" style="display:none;margin-top:8px;padding:9px 11px;background:#FEF2F2;border:1px solid #FECACA;border-radius:9px;color:var(--red);font-size:12px;font-weight:700;"></div>
+      </div>
+
+      <button id="placeOrderBtn" class="btn btn-green btn-full" style="margin-top:14px;padding:14px;font-size:14px;" onclick="placeOrder()">Place COD Order</button>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_FB_URL = "https://agartala-express-test-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const STORAGE_KEY = "agartala_suite_v4";
+    const FB_KEY = "agartala_fb_url_v4";
+    const LIMIT_ML = 4435;
+    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("agartala_v4") : null;
+
+    const CAT_COLORS = {
+      Whisky: ["#FEF3C7", "#B45309"], Beer: ["#FEF9C3", "#A16207"],
+      Rum: ["#FEE2E2", "#991B1B"], Vodka: ["#E0F2FE", "#0369A1"], Mixers: ["#DCFCE7", "#15803D"]
+    };
+
+    const DEFAULT_STATE = {
+      settings: {
+        brand: "Agartala Express",
+        eta: "DELIVERY IN 18 MINS",
+        tagline: "Licensed Agartala Liquor & Party Delivery",
+        deliveryFee: 49, platformFee: 15, cupsPrice: 30, chaknaPrice: 40,
+        maxCodLimit: 1000, maxOnlineLimit: 5000,
+        rainOn: false, rainAmt: 25,
+        nightOn: false, nightAmt: 30,
+        customOn: false, customLbl: "Peak Hour Surge", customAmt: 20,
+        dryDay: false,
+        storePin: "1234", riderPin: "1111", adminPin: "9999"
+      },
+      shops: [
+        { id: "shop_1", name: "Battala Fine Spirits", area: "Battala, Agartala", license: "TR/EX/WT/014", open: true, lat: 23.829, lng: 91.278 },
+        { id: "shop_2", name: "GB Bazar Cellars", area: "GB Bazar, Agartala", license: "TR/EX/WT/029", open: true, lat: 23.858, lng: 91.292 },
+        { id: "shop_3", name: "Kaman Chowmuhani Liquors", area: "Central Agartala", license: "TR/EX/WT/042", open: true, lat: 23.834, lng: 91.284 }
+      ],
+      riders: [
+        { id: "r1", name: "Rohan Das", bike: "TR-01-AQ-4821", zone: "Battala", payout: 40, lat: 23.830, lng: 91.279 },
+        { id: "r2", name: "Subham Roy", bike: "TR-01-BL-1904", zone: "GB Bazar", payout: 40, lat: 23.856, lng: 91.291 },
+        { id: "r3", name: "Bikram Deb", bike: "TR-01-CD-6612", zone: "Kaman Chowmuhani", payout: 40, lat: 23.835, lng: 91.285 }
+      ],
+      catalog: [
+        { id: "p1", shopId: "shop_1", cat: "Whisky", name: "Blenders Pride Reserve", size: "750 ml", ml: 750, price: 980, mrp: 1050, stock: 12, globalDisabled: false },
+        { id: "p2", shopId: "shop_1", cat: "Whisky", name: "Royal Stag Deluxe", size: "750 ml", ml: 750, price: 740, mrp: 790, stock: 18, globalDisabled: false },
+        { id: "p3", shopId: "shop_1", cat: "Beer", name: "Kingfisher Strong", size: "650 ml", ml: 650, price: 170, mrp: 190, stock: 24, globalDisabled: false },
+        { id: "p4", shopId: "shop_1", cat: "Rum", name: "Old Monk XXX Rum", size: "750 ml", ml: 750, price: 620, mrp: 660, stock: 10, globalDisabled: false },
+        { id: "p5", shopId: "shop_1", cat: "Mixers", name: "Schweppes Soda + Ice", size: "1 L", ml: 0, price: 85, mrp: 100, stock: 30, globalDisabled: false },
+        { id: "p6", shopId: "shop_2", cat: "Whisky", name: "Signature Premier", size: "750 ml", ml: 750, price: 920, mrp: 980, stock: 14, globalDisabled: false },
+        { id: "p7", shopId: "shop_2", cat: "Beer", name: "Budweiser Magnum", size: "650 ml", ml: 650, price: 210, mrp: 230, stock: 20, globalDisabled: false },
+        { id: "p8", shopId: "shop_2", cat: "Vodka", name: "Smirnoff Vodka", size: "750 ml", ml: 750, price: 890, mrp: 950, stock: 9, globalDisabled: false },
+        { id: "p9", shopId: "shop_3", cat: "Whisky", name: "McDowell's No.1", size: "375 ml", ml: 375, price: 320, mrp: 350, stock: 25, globalDisabled: false },
+        { id: "p10", shopId: "shop_3", cat: "Beer", name: "Tuborg Strong", size: "650 ml", ml: 650, price: 165, mrp: 185, stock: 22, globalDisabled: false }
+      ],
+      orders: []
+    };
+
+    function getFbUrl() {
+      return (localStorage.getItem(FB_KEY) || DEFAULT_FB_URL).trim().replace(/\/$/, "");
+    }
+
+    function normalizeState(d) {
+      d.settings = Object.assign(structuredClone(DEFAULT_STATE.settings), d.settings || {});
+      d.shops = Array.isArray(d.shops) ? d.shops : structuredClone(DEFAULT_STATE.shops);
+      d.riders = Array.isArray(d.riders) ? d.riders : structuredClone(DEFAULT_STATE.riders);
+      d.catalog = Array.isArray(d.catalog) ? d.catalog : structuredClone(DEFAULT_STATE.catalog);
+      d.orders = Array.isArray(d.orders) ? d.orders : [];
+      return d;
+    }
+
+    let state = loadState();
+    let selectedShopId = state.shops[0]?.id || "";
+    let selectedCat = "All";
+    let cart = {};
+    let cupsQty = 0;
+    let activeStoreSession = sessionStorage.getItem("ag_store_id") || "";
+    let activeRiderSession = sessionStorage.getItem("ag_rider_id") || "";
+    let activeAdminSession = sessionStorage.getItem("ag_admin_ok") === "1";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) { localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_STATE)); return structuredClone(DEFAULT_STATE); }
+        return normalizeState(JSON.parse(raw));
+      } catch { return structuredClone(DEFAULT_STATE); }
+    }
+
+    async function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (channel) channel.postMessage("sync");
+      const fb = getFbUrl();
+      if (fb) {
+        try { await fetch(`${fb}/state.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(state) }); } catch {}
+      }
+      renderEverything();
+    }
+
+    async function pullCloud() {
+      const fb = getFbUrl();
+      if (!fb) return;
+      try {
+        const res = await fetch(`${fb}/state.json`);
+        const d = await res.json();
+        if (d && d.shops) {
+          state = normalizeState(d);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderEverything();
+        }
+      } catch {}
+    }
+
+    function distKm(lat1, lng1, lat2, lng2) {
+      const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180;
+      const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2;
+      return +(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1);
+    }
+
+    function toast(msg) {
+      let el = document.getElementById("toast");
+      if (!el) {
+        el = document.createElement("div"); el.id = "toast";
+        el.style.cssText = "position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#0B0F19;color:#FFF;padding:11px 18px;border-radius:10px;font-size:13px;font-weight:600;z-index:999;box-shadow:0 10px 24px rgba(0,0,0,0.28);transition:opacity 0.2s;max-width:90vw;text-align:center;";
+        document.body.appendChild(el);
+      }
+      el.textContent = msg; el.style.opacity = "1";
+      clearTimeout(el._t); el._t = setTimeout(() => el.style.opacity = "0", 2400);
+    }
+
+    function activeSurges() {
+      const s = state.settings, list = [];
+      if (s.rainOn && Number(s.rainAmt) > 0) list.push({ label: "Rain Surge Charge", amt: Number(s.rainAmt) });
+      if (s.nightOn && Number(s.nightAmt) > 0) list.push({ label: "Late Night Charge", amt: Number(s.nightAmt) });
+      if (s.customOn && Number(s.customAmt) > 0) list.push({ label: s.customLbl || "Surcharge", amt: Number(s.customAmt) });
+      return list;
+    }
+
+    /* ---------- ROUTING & PIN GATES ---------- */
+    function routeView() {
+      const hash = location.hash.replace("#", "").toLowerCase();
+      const view = ["store", "rider", "admin"].includes(hash) ? hash : "customer";
+      document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+      document.getElementById("view-" + view).classList.add("active");
+      renderEverything();
+    }
+
+    function loginPortal(type) {
+      const s = state.settings;
+      if (type === "store") {
+        if (authStorePin.value !== s.storePin) return toast("Incorrect Merchant PIN.");
+        activeStoreSession = authStoreSel.value;
+        sessionStorage.setItem("ag_store_id", activeStoreSession);
+        authStorePin.value = "";
+      } else if (type === "rider") {
+        if (authRiderPin.value !== s.riderPin) return toast("Incorrect Rider PIN.");
+        activeRiderSession = authRiderSel.value;
+        sessionStorage.setItem("ag_rider_id", activeRiderSession);
+        authRiderPin.value = "";
+      } else if (type === "admin") {
+        if (authAdminPin.value !== s.adminPin) return toast("Incorrect Master Admin PIN.");
+        activeAdminSession = true;
+        sessionStorage.setItem("ag_admin_ok", "1");
+        authAdminPin.value = "";
+      }
+      renderEverything();
+    }
+
+    function logoutPortal(type) {
+      if (type === "store") { activeStoreSession = ""; sessionStorage.removeItem("ag_store_id"); }
+      if (type === "rider") { activeRiderSession = ""; sessionStorage.removeItem("ag_rider_id"); }
+      if (type === "admin") { activeAdminSession = false; sessionStorage.removeItem("ag_admin_ok"); }
+      renderEverything();
+    }
+
+    function switchAdminTab(t) {
+      ["orders", "stock", "shops", "riders", "settings"].forEach(id => {
+        const el = document.getElementById("atab-" + id);
+        if (el) el.style.display = (id === t) ? (id === "orders" || id === "settings" ? "block" : "grid") : "none";
+      });
+      document.querySelectorAll(".a-tab").forEach(b => b.classList.toggle("active", b.dataset.atab === t));
+    }
+
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
+
+    /* ---------- CUSTOMER PORTAL ---------- */
+    function getUser() { try { return JSON.parse(localStorage.getItem("agartala_user_v4") || "null"); } catch { return null; } }
+    function openVerifyModal() {
+      const u = getUser();
+      if (u) { uName.value = u.name; uDob.value = u.dob; uPhone.value = u.phone; uAddr.value = u.addr; uIdType.value = u.idType; }
+      verifyModal.style.display = "flex";
+    }
+    function saveProfile() {
+      if (!uName.value.trim() || !uDob.value || !uPhone.value.trim() || !uAddr.value.trim()) return toast("Fill all fields.");
+      const age = (Date.now() - new Date(uDob.value).getTime()) / (1000 * 60 * 60 * 24 * 365.25);
+      if (age < 21) return toast("Must be 21+ to order.");
+      localStorage.setItem("agartala_user_v4", JSON.stringify({ name: uName.value.trim(), dob: uDob.value, phone: uPhone.value.trim(), addr: uAddr.value.trim(), idType: uIdType.value, verified: true }));
+      closeModal("verifyModal"); toast("21+ Profile Verified."); renderCustomer();
+    }
+    function isFirstOrder() {
+      const u = getUser(); if (!u) return true;
+      return !state.orders.some(o => o.customerPhone === u.phone && o.status !== "rejected");
+    }
+    function totalMl() {
+      return Object.entries(cart).reduce((s, [id, q]) => { const p = state.catalog.find(x => x.id === id); return s + (p ? p.ml * q : 0); }, 0);
+    }
+    function updateQty(id, d) {
+      const p = state.catalog.find(x => x.id === id); if (!p) return;
+      if (d > 0) {
+        if (p.globalDisabled || p.stock <= 0) return toast("Item is out of stock.");
+        if ((cart[id] || 0) + d > p.stock) return toast(`Only ${p.stock} left in stock.`);
+        if (totalMl() + p.ml > LIMIT_ML) return toast("Exceeds Tripura's 4.435L limit.");
+      }
+      const n = (cart[id] || 0) + d;
+      if (n <= 0) delete cart[id]; else cart[id] = n;
+      renderCustomer();
+      if (cartModal.style.display === "flex") renderCartModal();
+    }
+    function changeCups(d) { cupsQty = Math.max(0, cupsQty + d); renderCartModal(); }
+    function selectShop(id) { if (id !== selectedShopId && Object.keys(cart).length) { cart = {}; toast("Cart cleared for new store."); } selectedShopId = id; renderCustomer(); }
+    function openCartModal() { renderCartModal(); cartModal.style.display = "flex"; }
+
+    function bottleSVG(color) {
+      return `<svg width="42" height="72" viewBox="0 0 42 72" fill="none">
+        <rect x="16" y="2" width="10" height="8" rx="2" fill="${color}" opacity="0.9"/>
+        <path d="M16 10H26L28 22C33 25 36 30 36 37V64C36 67.3 33.3 70 30 70H12C8.7 70 6 67.3 6 64V37C6 30 9 25 14 22L16 10Z" fill="${color}"/>
+        <rect x="10" y="38" width="22" height="18" rx="3" fill="#FFFFFF" opacity="0.92"/>
+        <rect x="14" y="44" width="14" height="3" rx="1.5" fill="${color}" opacity="0.6"/>
+        <rect x="16" y="49" width="10" height="2" rx="1" fill="${color}" opacity="0.4"/>
+      </svg>`;
+    }
+
+    function renderCustomer() {
+      const s = state.settings;
+      uiBrand.textContent = s.brand; uiEta.textContent = s.eta; uiTagline.textContent = s.tagline;
+      dryDayBanner.style.display = s.dryDay ? "block" : "none";
+
+      const surges = activeSurges();
+      if (surges.length) {
+        surgeStrip.style.display = "block";
+        surgeStrip.textContent = "Active Surcharges: " + surges.map(x => `${x.label} (+₹${x.amt})`).join(" • ");
+      } else { surgeStrip.style.display = "none"; }
+
+      const u = getUser();
+      profileBtn.textContent = u ? `${u.name.split(" ")[0]} (21+)` : "Verify 21+ ID";
+      profileBtn.className = u ? "id-pill ok" : "id-pill";
+
+      if (!state.shops.some(x => x.id === selectedShopId) && state.shops.length) selectedShopId = state.shops[0].id;
+      shopCountLbl.textContent = `${state.shops.length} Stores`;
+      shopChips.innerHTML = state.shops.map(sh => `
+        <button class="shop-chip ${sh.id === selectedShopId ? "active" : ""} ${!sh.open ? "closed" : ""}" onclick="selectShop('${sh.id}')">
+          <div class="s-name">${sh.name}</div>
+          <div class="s-meta">${sh.open ? sh.area : "Currently Closed"}</div>
+        </button>`).join("");
+
+      const ml = totalMl();
+      mlText.textContent = `${ml} / ${LIMIT_ML} ml`;
+      mlFill.style.width = `${Math.min(100, (ml / LIMIT_ML) * 100)}%`;
+      mlFill.className = ml > 3500 ? "meter-fill warn" : "meter-fill";
+
+      const cats = ["All", "Whisky", "Beer", "Rum", "Vodka", "Mixers"];
+      catPills.innerHTML = cats.map(c => `<button class="cat-pill ${selectedCat === c ? "active" : ""}" onclick="selectedCat='${c}';renderCustomer()">${c}</button>`).join("");
+
+      const q = searchInput.value.trim().toLowerCase();
+      const items = state.catalog.filter(p => p.shopId === selectedShopId && (selectedCat === "All" || p.cat === selectedCat) && (!q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
+
+      prodGrid.innerHTML = items.length === 0
+        ? `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;">No products found in this store.</div>`
+        : items.map(p => {
+          const qty = cart[p.id] || 0;
+          const oos = p.globalDisabled || p.stock <= 0;
+          const [bg, fg] = CAT_COLORS[p.cat] || ["#F1F5F9", "#334155"];
+          return `
+            <div class="p-card ${oos ? "oos" : ""}">
+              <div class="p-art" style="background:${bg};">
+                <span class="p-vol">${p.size}</span>
+                <span class="p-cat-tag">${p.cat}</span>
+                ${!oos && p.stock <= 4 ? `<span class="p-low">Only ${p.stock} left</span>` : ""}
+                ${bottleSVG(fg)}
+              </div>
+              <div class="p-body">
+                <div class="p-name">${p.name}</div>
+                <div class="p-foot">
+                  <div><span class="p-price">₹${p.price}</span>${p.mrp > p.price ? `<span class="p-mrp">₹${p.mrp}</span>` : ""}</div>
+                  ${oos ? `<span class="btn-oos">OUT OF STOCK</span>` : (qty === 0
+                    ? `<button class="btn-add" onclick="updateQty('${p.id}',1)">ADD</button>`
+                    : `<div class="stepper"><button onclick="updateQty('${p.id}',-1)">-</button><span>${qty}</span><button onclick="updateQty('${p.id}',1)">+</button></div>`)}
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+
+      const count = Object.values(cart).reduce((a, b) => a + b, 0);
+      const sub = Object.entries(cart).reduce((sum, [id, qt]) => { const p = state.catalog.find(x => x.id === id); return sum + (p ? p.price * qt : 0); }, 0);
+      cartFloat.style.display = (count > 0 && !s.dryDay) ? "flex" : "none";
+      cfItems.textContent = `${count} Item${count > 1 ? "s" : ""} • ₹${sub}`;
+
+      const ord = u ? state.orders.find(o => o.customerPhone === u.phone) : state.orders[0];
+      if (!ord) { activeOrderCard.style.display = "none"; return; }
+      const idx = { pending: 0, searching_rider: 1, rider_assigned: 2, picked_up: 3, delivered: 4 }[ord.status] ?? -1;
+      activeOrderCard.style.display = "block";
+      activeOrderCard.innerHTML = `
+        <div class="sec-title" style="margin-bottom:4px;">
+          <span>Live Order ${ord.id}</span>
+          <span class="badge ${ord.status === "rejected" ? "err" : "ok"}">${ord.status.replace("_", " ")}</span>
+        </div>
+        <div style="font-size:13px;font-weight:700;">${ord.shopName} • ₹${ord.total} (COD) ${ord.invoiceNo ? "• " + ord.invoiceNo : ""}</div>
+        ${ord.status === "searching_rider" ? `<div style="font-size:12px;color:var(--amber);font-weight:700;margin-top:4px;">Searching for closest delivery partner near ${ord.shopName}...</div>` : ""}
+        ${ord.riderName ? `<div style="font-size:12px;color:var(--muted);margin-top:3px;">Rider: <strong>${ord.riderName}</strong> (${ord.riderBike})</div>` : ""}
+        ${ord.status !== "rejected" ? `
+          <div class="steps">
+            <div class="step ${idx >= 0 ? "done" : ""}">Placed</div>
+            <div class="step ${idx >= 1 ? "done" : ""}">Finding</div>
+            <div class="step ${idx >= 2 ? "done" : ""}">Assigned</div>
+            <div class="step ${idx >= 3 ? "done" : ""}">On Way</div>
+            <div class="step ${idx >= 4 ? "done" : ""}">Done</div>
+          </div>
+          ${ord.status !== "delivered" ? `<div class="otp-strip"><span>Show original <strong>${ord.idType}</strong> & share OTP</span><strong style="font-size:16px;letter-spacing:2px;">${ord.otp}</strong></div>` : ""}
+        ` : `<div style="font-size:12px;color:var(--red);margin-top:6px;">Order was declined by store.</div>`}`;
+    }
+
+    function renderCartModal() {
+      const s = state.settings, first = isFirstOrder();
+      cmCupsSub.textContent = `Market rate add-on — ₹${s.cupsPrice}`;
+      cmCupsQty.textContent = cupsQty;
+      cmChaknaBadge.textContent = first ? "FREE 1st" : `₹${s.chaknaPrice}`;
+      cmChaknaSub.textContent = first ? "Complimentary on your first order" : "Standard snack add-on";
+
+      const entries = Object.entries(cart);
+      cartItemsList.innerHTML = entries.map(([id, qt]) => {
+        const p = state.catalog.find(x => x.id === id);
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px;">
+          <div><strong>${p.name}</strong> <span style="color:var(--muted);">(${p.size})</span></div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-weight:700;">₹${p.price * qt}</span>
+            <div class="stepper"><button onclick="updateQty('${p.id}',-1)">-</button><span>${qt}</span><button onclick="updateQty('${p.id}',1)">+</button></div>
+          </div>
+        </div>`;
+      }).join("");
+
+      const sub = entries.reduce((sum, [id, qt]) => { const p = state.catalog.find(x => x.id === id); return sum + (p ? p.price * qt : 0); }, 0);
+      const add = (cupsQty * Number(s.cupsPrice)) + (chaknaToggle.checked ? (first ? 0 : Number(s.chaknaPrice)) : 0);
+      const surges = activeSurges();
+      const surgeTotal = surges.reduce((a, x) => a + x.amt, 0);
+      bSurgeRows.innerHTML = surges.map(x => `<div class="bill-row" style="color:var(--amber);font-weight:600;"><span>${x.label}</span><span>+₹${x.amt}</span></div>`).join("");
+
+      const tot = sub > 0 ? sub + add + Number(s.deliveryFee) + Number(s.platformFee) + surgeTotal : 0;
+      bSub.textContent = `₹${sub}`; bAdd.textContent = `₹${add}`; bDel.textContent = `₹${s.deliveryFee}`; bPlat.textContent = `₹${s.platformFee}`; bTotal.textContent = `₹${tot}`;
+      codCapNote.textContent = `Available up to ₹${s.maxCodLimit}`;
+      onlineCapNote.textContent = `Coming soon (limit ₹${s.maxOnlineLimit})`;
+
+      const overCod = tot > Number(s.maxCodLimit);
+      codWarn.style.display = overCod ? "block" : "none";
+      codWarn.textContent = `COD is only allowed up to ₹${s.maxCodLimit}. Reduce cart by ₹${tot - Number(s.maxCodLimit)} to place order.`;
+      placeOrderBtn.disabled = sub === 0 || overCod || s.dryDay;
+    }
+
+    async function placeOrder() {
+      const u = getUser(); if (!u || !u.verified) { closeModal("cartModal"); return openVerifyModal(); }
+      const s = state.settings;
+      if (s.dryDay) return toast("Dry Day Lock is active.");
+      const shop = state.shops.find(x => x.id === selectedShopId);
+      if (!shop || !shop.open) return toast("Selected store is closed.");
+
+      const items = Object.entries(cart).map(([id, qty]) => { const p = state.catalog.find(x => x.id === id); return { id, name: p.name, size: p.size, ml: p.ml, price: p.price, qty }; });
+      if (!items.length) return toast("Cart is empty.");
+
+      const first = isFirstOrder();
+      const sub = items.reduce((a, i) => a + i.price * i.qty, 0);
+      const add = (cupsQty * Number(s.cupsPrice)) + (chaknaToggle.checked ? (first ? 0 : Number(s.chaknaPrice)) : 0);
+      const surgeTotal = activeSurges().reduce((a, x) => a + x.amt, 0);
+      const total = sub + add + Number(s.deliveryFee) + Number(s.platformFee) + surgeTotal;
+
+      if (total > Number(s.maxCodLimit)) return toast(`COD limit is ₹${s.maxCodLimit}.`);
+
+      items.forEach(i => { const p = state.catalog.find(x => x.id === i.id); if (p) p.stock = Math.max(0, p.stock - i.qty); });
+
+      state.orders.unshift({
+        id: "ORD-" + Math.floor(1000 + Math.random() * 9000),
+        otp: String(Math.floor(1000 + Math.random() * 9000)),
+        shopId: shop.id, shopName: shop.name,
+        customerName: u.name, customerPhone: u.phone, customerAddr: u.addr, idType: u.idType,
+        items, cupsQty, chaknaFree: chaknaToggle.checked && first, chaknaPaid: chaknaToggle.checked && !first,
+        totalMl: totalMl(), total, paymentMode: "COD",
+        status: "pending", invoiceNo: null, riderName: null, riderBike: null, idCheckedAtDoor: false,
+        createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      cart = {}; cupsQty = 0; closeModal("cartModal");
+      await saveState(); toast("COD Order placed & sent to " + shop.name);
+    }
+
+    /* ---------- STORE PORTAL ---------- */
+    function renderStore() {
+      const prevSel = authStoreSel.value;
+      authStoreSel.innerHTML = state.shops.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+      if (prevSel && state.shops.some(s => s.id === prevSel)) authStoreSel.value = prevSel;
+
+      const unlocked = activeStoreSession && state.shops.some(s => s.id === activeStoreSession);
+      storeAuth.style.display = unlocked ? "none" : "flex";
+      storeApp.style.display = unlocked ? "block" : "none";
+      if (!unlocked) return;
+
+      const shop = state.shops.find(s => s.id === activeStoreSession);
+      storeNameHead.textContent = shop.name;
+      storeLicSub.textContent = `${shop.area} • License: ${shop.license}`;
+      storeOpenBtn.textContent = shop.open ? "OPEN" : "CLOSED";
+      storeOpenBtn.className = shop.open ? "btn btn-sm btn-green" : "btn btn-sm btn-red";
+
+      const list = state.orders.filter(o => o.shopId === shop.id);
+      const pend = list.filter(o => o.status === "pending");
+      const act = list.filter(o => ["searching_rider", "rider_assigned", "picked_up"].includes(o.status));
+      const rev = list.filter(o => o.status === "delivered").reduce((a, o) => a + o.total, 0);
+
+      stKpiPend.textContent = pend.length; stKpiAct.textContent = act.length; stKpiRev.textContent = `₹${rev}`;
+
+      stPendingList.innerHTML = pend.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No incoming orders.</div>` : pend.map(o => `
+        <div class="order-item">
+          <div style="display:flex;justify-content:space-between;"><strong>${o.id} • ₹${o.total} (COD)</strong><span class="badge">${o.totalMl} ml</span></div>
+          <div style="font-size:12px;color:var(--muted);margin:4px 0;">${o.customerName} (${o.customerPhone}) • ${o.customerAddr}</div>
+          <div style="font-size:12px;line-height:1.45;">${o.items.map(i => `${i.qty}× ${i.name} (${i.size})`).join("<br>")}${o.cupsQty ? `<br>${o.cupsQty}× Cups Pack` : ""}${o.chaknaFree ? `<br>1× Free Chakna` : (o.chaknaPaid ? `<br>1× Chakna` : "")}</div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button class="btn btn-green btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','searching_rider')">Accept & Find Rider</button>
+            <button class="btn btn-red btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','rejected')">Decline</button>
+          </div>
+        </div>`).join("");
+
+      stActiveList.innerHTML = act.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No active deliveries.</div>` : act.map(o => `
+        <div class="order-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong>${o.id} (${o.invoiceNo})</strong>
+            <select onchange="setOrderStatus('${o.id}', this.value)" style="padding:4px 7px;border-radius:7px;border:1px solid var(--line);font-size:11px;font-weight:700;">
+              ${["searching_rider","rider_assigned","picked_up","delivered"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st.replace("_"," ").toUpperCase()}</option>`).join("")}
+            </select>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:5px;">${o.riderName ? `Rider: <strong>${o.riderName}</strong> (${o.riderBike})` : "Broadcasted to nearest riders..."}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Drop: ${o.customerAddr} • ₹${o.total}</div>
+        </div>`).join("");
+
+      stAuditBody.innerHTML = list.length === 0 ? `<tr><td colspan="7" style="color:var(--muted);">No orders yet.</td></tr>` : list.map(o => `
+        <tr><td><strong>${o.id}</strong></td><td>${o.invoiceNo || "-"}</td><td>${o.customerName}</td><td>${o.totalMl}ml</td><td>₹${o.total}</td><td>${o.idCheckedAtDoor ? "Verified" : "Pending"}</td><td><span class="badge">${o.status.replace("_", " ")}</span></td></tr>`).join("");
+    }
+
+    async function toggleCurrentStoreOpen() {
+      const s = state.shops.find(x => x.id === activeStoreSession); if (!s) return;
+      s.open = !s.open; await saveState(); toast(s.open ? "Store opened." : "Store closed.");
+    }
+
+    async function setOrderStatus(id, status) {
+      const o = state.orders.find(x => x.id === id); if (!o) return;
+      o.status = status;
+      if (status === "searching_rider" && !o.invoiceNo) o.invoiceNo = "INV-AGT-" + Math.floor(1000 + Math.random() * 9000);
+      await saveState(); toast(`Order ${id} → ${status.replace("_", " ")}`);
+    }
+
+    /* ---------- RIDER PORTAL ---------- */
+    function renderRider() {
+      const prevSel = authRiderSel.value;
+      authRiderSel.innerHTML = state.riders.map(r => `<option value="${r.id}">${r.name} (${r.zone})</option>`).join("");
+      if (prevSel && state.riders.some(r => r.id === prevSel)) authRiderSel.value = prevSel;
+
+      const unlocked = activeRiderSession && state.riders.some(r => r.id === activeRiderSession);
+      riderAuth.style.display = unlocked ? "none" : "flex";
+      riderApp.style.display = unlocked ? "block" : "none";
+      if (!unlocked) return;
+
+      const r = state.riders.find(x => x.id === activeRiderSession);
+      riderNameHead.textContent = r.name;
+      riderBikeSub.textContent = `${r.bike} • Zone: ${r.zone}`;
+      const done = state.orders.filter(o => o.status === "delivered" && o.riderName === r.name);
+      rdDone.textContent = done.length; rdEarn.textContent = `₹${done.length * r.payout}`; rdRate.textContent = `₹${r.payout}`;
+
+      const act = state.orders.find(o => o.riderName === r.name && ["rider_assigned", "picked_up"].includes(o.status));
+      if (act) {
+        rdActiveWrap.style.display = "block";
+        rdActiveBox.innerHTML = `
+          <div style="display:flex;justify-content:space-between;"><strong>${act.id} • ${act.invoiceNo}</strong><span class="badge ok">Collect ₹${act.total} COD</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;"><strong>Pickup:</strong> ${act.shopName}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;"><strong>Drop:</strong> ${act.customerName} (${act.customerPhone}) — ${act.customerAddr}</div>
+          ${act.status === "rider_assigned"
+            ? `<button class="btn btn-dark btn-full" style="margin-top:12px;" onclick="setOrderStatus('${act.id}','picked_up')">Confirm Pickup & Original Invoice</button>`
+            : `<label style="display:flex;gap:8px;align-items:flex-start;background:#F8FAFC;padding:10px;border-radius:10px;margin-top:10px;font-size:12px;">
+                 <input type="checkbox" id="rdIdChk" style="margin-top:2px;" />
+                 <span>Verified customer's original <strong>${act.idType}</strong> (Age 21+) at doorstep.</span>
+               </label>
+               <input id="rdOtpIn" maxlength="4" placeholder="Enter 4-Digit Customer OTP" style="width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;margin-top:8px;font-weight:700;letter-spacing:2px;" />
+               <button class="btn btn-green btn-full" style="margin-top:10px;" onclick="completeDelivery('${act.id}')">Complete Handover</button>`}`;
+      } else { rdActiveWrap.style.display = "none"; }
+
+      const avail = state.orders.filter(o => o.status === "searching_rider").map(o => {
+        const sh = state.shops.find(x => x.id === o.shopId) || { lat: 23.83, lng: 91.28 };
+        const d = distKm(r.lat, r.lng, sh.lat, sh.lng);
+        const allDists = state.riders.map(x => distKm(x.lat, x.lng, sh.lat, sh.lng));
+        const isClosest = d === Math.min(...allDists);
+        return { o, d, isClosest };
+      }).sort((a, b) => a.d - b.d);
+
+      rdAvailList.innerHTML = avail.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No pickups searching for riders right now.</div>` : avail.map(({ o, d, isClosest }) => `
+        <div class="order-item" style="${isClosest ? "border-color:var(--emerald);background:#F9FFFB;" : ""}">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${o.shopName}</strong>
+            <span class="badge ${isClosest ? "ok" : ""}">${d} km away ${isClosest ? "• CLOSEST" : ""}</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin:4px 0;">${o.id} (${o.invoiceNo}) • Earn ₹${r.payout} • Drop: ${o.customerAddr}</div>
+          <button class="btn btn-dark btn-sm btn-full" style="margin-top:8px;" ${act ? "disabled" : ""} onclick="claimOrder('${o.id}')">Accept Delivery</button>
+        </div>`).join("");
+    }
+
+    async function claimOrder(id) {
+      const r = state.riders.find(x => x.id === activeRiderSession);
+      const o = state.orders.find(x => x.id === id);
+      if (!r || !o) return;
+      o.status = "rider_assigned"; o.riderName = r.name; o.riderBike = r.bike;
+      await saveState(); toast(`Assigned ${o.id} to ${r.name}`);
+    }
+
+    async function completeDelivery(id) {
+      const o = state.orders.find(x => x.id === id);
+      if (!document.getElementById("rdIdChk").checked) return toast("Confirm doorstep 21+ ID check.");
+      if (document.getElementById("rdOtpIn").value.trim() !== o.otp) return toast("Invalid 4-digit OTP.");
+      o.status = "delivered"; o.idCheckedAtDoor = true;
+      await saveState(); toast("Delivery completed!");
+    }
+
+    /* ---------- SUPER ADMIN PORTAL ---------- */
+    function renderAdmin() {
+      adminAuth.style.display = activeAdminSession ? "none" : "flex";
+      adminApp.style.display = activeAdminSession ? "block" : "none";
+      if (!activeAdminSession) return;
+
+      const s = state.settings;
+      adminDryBtn.textContent = s.dryDay ? "Dry Day: ON" : "Dry Day: OFF";
+      adminDryBtn.className = s.dryDay ? "btn btn-sm btn-red" : "btn btn-sm";
+
+      admOrdersList.innerHTML = state.orders.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No orders on platform yet.</div>` : state.orders.map(o => `
+        <div class="order-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>${o.id} • ${o.shopName} • ₹${o.total}</strong>
+            <select onchange="setOrderStatus('${o.id}', this.value)" style="padding:5px 8px;border-radius:7px;border:1px solid var(--line);font-size:11px;font-weight:700;">
+              ${["pending","searching_rider","rider_assigned","picked_up","delivered","rejected"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st.replace("_"," ").toUpperCase()}</option>`).join("")}
+            </select>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">${o.customerName} (${o.customerPhone}) • OTP: <strong>${o.otp}</strong> • Rider: ${o.riderName || "Unassigned"}</div>
+        </div>`).join("");
+
+      const curF = admStockFilter.value || "all";
+      admStockFilter.innerHTML = `<option value="all">All Stores (Global View)</option>` + state.shops.map(sh => `<option value="${sh.id}">${sh.name}</option>`).join("");
+      admStockFilter.value = curF;
+      npShop.innerHTML = state.shops.map(sh => `<option value="${sh.id}">${sh.name}</option>`).join("");
+
+      const filteredProds = curF === "all" ? state.catalog : state.catalog.filter(p => p.shopId === curF);
+      admProdList.innerHTML = filteredProds.map(p => {
+        const sh = state.shops.find(x => x.id === p.shopId)?.name || "Store";
+        return `<div class="order-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <div><strong>${p.name}</strong> <span class="badge">${p.cat}</span><div style="font-size:11px;color:var(--muted);">${sh} • ${p.size} • ₹${p.price}</div></div>
+            <button class="btn btn-sm btn-red" onclick="deleteProduct('${p.id}')">Del</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;">
+              <span>Stock:</span>
+              <button class="btn btn-sm" onclick="adjustStock('${p.id}',-1)">-</button>
+              <strong style="min-width:22px;text-align:center;">${p.stock}</strong>
+              <button class="btn btn-sm" onclick="adjustStock('${p.id}',1)">+</button>
+            </div>
+            <button class="btn btn-sm ${p.globalDisabled ? "btn-red" : "btn-green"}" onclick="toggleGlobalStock('${p.name.replace(/'/g,"\\'")}')">${p.globalDisabled ? "Globally OFF" : "Globally ON"}</button>
+          </div>
+        </div>`;
+      }).join("");
+
+      admShopsList.innerHTML = state.shops.map(sh => `
+        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div><strong>${sh.name}</strong><div style="font-size:11px;color:var(--muted);">${sh.area} • ${sh.license}</div></div>
+          <button class="btn btn-sm btn-red" onclick="deleteShop('${sh.id}')">Remove</button>
+        </div>`).join("");
+
+      admRidersList.innerHTML = state.riders.map(r => `
+        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div><strong>${r.name}</strong><div style="font-size:11px;color:var(--muted);">${r.bike} • ${r.zone} • ₹${r.payout}/order</div></div>
+          <button class="btn btn-sm btn-red" onclick="deleteRider('${r.id}')">Remove</button>
+        </div>`).join("");
+
+      setRainOn.checked = s.rainOn; setRainAmt.value = s.rainAmt;
+      setNightOn.checked = s.nightOn; setNightAmt.value = s.nightAmt;
+      setCustomOn.checked = s.customOn; setCustomLbl.value = s.customLbl; setCustomAmt.value = s.customAmt;
+      setMaxCod.value = s.maxCodLimit; setMaxOnline.value = s.maxOnlineLimit;
+      setDelFee.value = s.deliveryFee; setPlatFee.value = s.platformFee;
+      setCups.value = s.cupsPrice; setChakna.value = s.chaknaPrice;
+      setBrand.value = s.brand; setEta.value = s.eta; setTag.value = s.tagline;
+      setStorePin.value = s.storePin; setRiderPin.value = s.riderPin; setAdminPin.value = s.adminPin;
+      setFbUrl.value = getFbUrl();
+    }
+
+    async function adjustStock(id, d) { const p = state.catalog.find(x => x.id === id); if (!p) return; p.stock = Math.max(0, p.stock + d); await saveState(); }
+    async function toggleGlobalStock(name) {
+      const items = state.catalog.filter(x => x.name === name);
+      const next = !items[0]?.globalDisabled;
+      items.forEach(x => x.globalDisabled = next);
+      await saveState(); toast(`${name} ${next ? "disabled globally" : "enabled globally"}.`);
+    }
+    async function toggleDryDay() { state.settings.dryDay = !state.settings.dryDay; await saveState(); toast("Dry Day updated."); }
+    async function clearAllOrders() { state.orders = []; await saveState(); toast("All orders cleared."); }
+    async function addShop() {
+      if (!nsName.value.trim() || !nsArea.value.trim()) return toast("Enter shop name & area.");
+      state.shops.push({ id: "shop_" + Date.now(), name: nsName.value.trim(), area: nsArea.value.trim(), license: nsLic.value.trim() || "TR/EX/WT/NEW", open: true, lat: Number(nsLat.value) || 23.832, lng: Number(nsLng.value) || 91.286 });
+      nsName.value = ""; nsArea.value = ""; nsLic.value = ""; await saveState(); toast("Merchant onboarded.");
+    }
+    async function deleteShop(id) { state.shops = state.shops.filter(x => x.id !== id); state.catalog = state.catalog.filter(x => x.shopId !== id); await saveState(); toast("Merchant removed."); }
+    async function addProduct() {
+      if (!npName.value.trim() || !npPrice.value) return toast("Enter product name & price.");
+      state.catalog.push({ id: "p_" + Date.now(), shopId: npShop.value, cat: npCat.value, name: npName.value.trim(), size: npSize.value.trim() || "750 ml", ml: Number(npMl.value) || 0, price: Number(npPrice.value), mrp: Number(npMrp.value) || Number(npPrice.value), stock: Number(npStock.value) || 10, globalDisabled: false });
+      npName.value = ""; npPrice.value = ""; npMrp.value = ""; await saveState(); toast("Product added.");
+    }
+    async function deleteProduct(id) { state.catalog = state.catalog.filter(x => x.id !== id); await saveState(); toast("Product deleted."); }
+    async function addRider() {
+      if (!nrName.value.trim() || !nrBike.value.trim()) return toast("Enter rider name & bike no.");
+      state.riders.push({ id: "r_" + Date.now(), name: nrName.value.trim(), bike: nrBike.value.trim(), zone: nrZone.value.trim() || "Agartala", payout: Number(nrPay.value) || 40, lat: Number(nrLat.value) || 23.834, lng: 91.284 });
+      nrName.value = ""; nrBike.value = ""; nrZone.value = ""; await saveState(); toast("Rider added.");
+    }
+    async function deleteRider(id) { state.riders = state.riders.filter(x => x.id !== id); await saveState(); toast("Rider removed."); }
+
+    async function saveSettings() {
+      const s = state.settings;
+      s.rainOn = setRainOn.checked; s.rainAmt = Number(setRainAmt.value) || 0;
+      s.nightOn = setNightOn.checked; s.nightAmt = Number(setNightAmt.value) || 0;
+      s.customOn = setCustomOn.checked; s.customLbl = setCustomLbl.value.trim() || "Surcharge"; s.customAmt = Number(setCustomAmt.value) || 0;
+      s.maxCodLimit = Number(setMaxCod.value) || 1000; s.maxOnlineLimit = Number(setMaxOnline.value) || 5000;
+      s.deliveryFee = Number(setDelFee.value) || 0; s.platformFee = Number(setPlatFee.value) || 0;
+      s.cupsPrice = Number(setCups.value) || 0; s.chaknaPrice = Number(setChakna.value) || 0;
+      s.brand = setBrand.value.trim() || "Agartala Express"; s.eta = setEta.value.trim() || "DELIVERY IN 18 MINS"; s.tagline = setTag.value.trim();
+      s.storePin = setStorePin.value.trim() || "1234"; s.riderPin = setRiderPin.value.trim() || "1111"; s.adminPin = setAdminPin.value.trim() || "9999";
+      localStorage.setItem(FB_KEY, setFbUrl.value.trim().replace(/\/$/, ""));
+      await saveState(); toast("All settings saved & synced.");
+    }
+    async function resetDemoData() { state = structuredClone(DEFAULT_STATE); cart = {}; await saveState(); toast("Reset to default data."); }
+
+    function renderEverything() { renderCustomer(); renderStore(); renderRider(); renderAdmin(); }
+
+    window.addEventListener("hashchange", routeView);
+    window.addEventListener("storage", (e) => { if (e.key === STORAGE_KEY) { state = loadState(); renderEverything(); } });
+    if (channel) channel.onmessage = () => { state = loadState(); renderEverything(); };
+    pullCloud();
+    setInterval(pullCloud, 2500);
+    routeView();
+  </script>
+</body>
+</html>
