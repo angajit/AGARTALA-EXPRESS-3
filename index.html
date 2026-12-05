@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>TRIPPPP! — Agartala</title>
+  <title>Tripppp! — Agartala</title>
   <style>
     :root {
       --bg: #09090B;
@@ -13,8 +13,9 @@
       --text: #FAFAFA;
       --muted: #A1A1AA;
       --line: #272732;
-      --accent: #C6F627;
+      --accent: #FFD000;
       --accent-ink: #09090B;
+      --lime: #C6F627;
       --violet: #8B5CF6;
       --violet-bg: rgba(139, 92, 246, 0.16);
       --amber: #FBBF24;
@@ -25,22 +26,27 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif; }
     html, body { width: 100%; max-width: 100vw; overflow-x: hidden; background: var(--bg); color: var(--text); min-height: 100vh; }
-    body { padding-bottom: 115px; }
+    body { padding-bottom: 92px; }
     input, select, textarea { font-size: 16px !important; }
 
-    /* Hero / Header (District Vibe) */
-    .hero { background: radial-gradient(circle at 85% 0%, rgba(139,92,246,0.28) 0%, rgba(9,9,11,0) 55%), linear-gradient(180deg, #12121A 0%, var(--bg) 100%); color: #FFF; padding: 18px 16px 18px; border-bottom: 1px solid var(--line); }
-    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .eta-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(198,246,39,0.12); color: var(--accent); border: 1px solid rgba(198,246,39,0.35); font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 99px; letter-spacing: 0.7px; text-transform: uppercase; }
-    .brand-title { font-size: 26px; font-weight: 900; letter-spacing: -1px; margin-top: 4px; background: linear-gradient(90deg, #FFFFFF 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .hdr-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+    /* Brand Logo SVG */
+    .tripppp-logo { display: inline-flex; align-items: center; line-height: 1; user-select: none; }
+    .tripppp-logo svg { height: 34px; width: auto; display: block; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.45)); }
+    .tripppp-logo.lg svg { height: 46px; }
+    .tripppp-logo.sm svg { height: 26px; }
+
+    /* Hero / Header */
+    .hero { background: radial-gradient(circle at 85% 0%, rgba(139,92,246,0.26) 0%, rgba(9,9,11,0) 55%), linear-gradient(180deg, #12121A 0%, var(--bg) 100%); color: #FFF; padding: 16px 16px 16px; border-bottom: 1px solid var(--line); }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .eta-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,208,0,0.12); color: var(--accent); border: 1px solid rgba(255,208,0,0.35); font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 99px; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 5px; }
+    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .hdr-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
     .id-pill { padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: #FFF; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .id-pill.ok { background: rgba(198,246,39,0.14); border-color: var(--accent); color: var(--accent); }
+    .id-pill.ok { background: rgba(255,208,0,0.14); border-color: var(--accent); color: var(--accent); }
 
     .search-wrap { margin-top: 14px; position: relative; }
-    .search-wrap input { width: 100%; padding: 12px 14px 12px 40px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: #FFF; font-weight: 500; }
-    .search-wrap input:focus { outline: none; border-color: var(--violet); }
+    .search-wrap input { width: 100%; padding: 11px 14px 11px 40px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: #FFF; font-weight: 500; }
+    .search-wrap input:focus { outline: none; border-color: var(--accent); }
     .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 15px; pointer-events: none; }
 
     /* Container & Views */
@@ -48,15 +54,23 @@
     .view { display: none; width: 100%; overflow-x: hidden; }
     .view.active { display: block; }
 
+    /* Bottom Navigation Bar (Customer App) */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(18,18,23,0.95); backdrop-filter: blur(14px); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 60; }
+    .nav-btn { background: transparent; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 700; cursor: pointer; position: relative; padding: 4px 0; }
+    .nav-btn.active { color: var(--accent); }
+    .nav-ico { font-size: 18px; line-height: 1; }
+    .nav-badge { position: absolute; top: 0; right: 16%; background: var(--accent); color: var(--accent-ink); font-size: 10px; font-weight: 900; min-width: 17px; height: 17px; border-radius: 99px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
+
     /* Auth Gate */
     .auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at 50% 0%, rgba(139,92,246,0.22), var(--bg) 60%); }
     .auth-card { background: var(--card); border: 1px solid var(--line); width: 100%; max-width: 380px; border-radius: 20px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
-    .auth-card h2 { font-size: 22px; font-weight: 900; margin-bottom: 4px; letter-spacing: -0.5px; }
+    .auth-card h2 { font-size: 20px; font-weight: 900; margin: 10px 0 4px; letter-spacing: -0.4px; }
     .auth-card p { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
 
-    /* Banners & Strips */
+    /* Banners & Notifications */
     .promo-banner { background: linear-gradient(90deg, var(--violet) 0%, #6D28D9 100%); color: #FFF; padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 700; display: none; text-align: center; }
-    .dry-banner { background: var(--red-bg); border: 1px solid rgba(248,113,113,0.4); color: var(--red); padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; display: none; }
+    .dry-notice { background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(255,208,0,0.1)); border: 1px solid rgba(255,208,0,0.35); color: #FAFAFA; padding: 13px 15px; border-radius: 14px; font-size: 12px; line-height: 1.5; display: none; }
+    .dry-notice strong { color: var(--accent); display: block; font-size: 13px; margin-bottom: 2px; }
     .surge-strip { background: var(--amber-bg); border: 1px solid rgba(251,191,36,0.35); color: var(--amber); padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 700; display: none; }
     .offer-strip { display: flex; gap: 8px; overflow-x: auto; }
     .offer-strip::-webkit-scrollbar { display: none; }
@@ -66,7 +80,7 @@
 
     /* Shop & Category Chips */
     .shop-chip { flex: 0 0 auto; padding: 11px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; text-align: left; min-width: 160px; }
-    .shop-chip.active { border-color: var(--accent); background: rgba(198,246,39,0.1); color: #FFF; }
+    .shop-chip.active { border-color: var(--accent); background: rgba(255,208,0,0.1); color: #FFF; }
     .shop-chip.closed { opacity: 0.45; }
     .shop-chip .s-name { font-size: 13px; font-weight: 800; }
     .shop-chip .s-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
@@ -79,33 +93,28 @@
     .meter-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 7px; }
     .meter-track { height: 6px; background: var(--card-2); border-radius: 99px; overflow: hidden; }
     .meter-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s; }
-    .meter-fill.warn { background: var(--amber); }
+    .meter-fill.warn { background: var(--red); }
 
     /* Product Grid */
     .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (min-width: 680px) { .prod-grid { grid-template-columns: repeat(4, 1fr); } }
     .p-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
     .p-card.oos { opacity: 0.45; }
-    .p-art { height: 116px; display: flex; align-items: center; justify-content: center; position: relative; padding: 12px; }
+    .p-art { height: 112px; display: flex; align-items: center; justify-content: center; position: relative; padding: 12px; }
     .p-vol { position: absolute; top: 8px; left: 8px; background: rgba(9,9,11,0.82); color: #FFF; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.12); }
-    .p-cat-tag { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.14); backdrop-filter: blur(6px); color: #FFF; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
-    .p-low { position: absolute; bottom: 6px; left: 8px; background: rgba(248,113,113,0.9); color: #09090B; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 4px; }
+    .p-cat-tag { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.14); color: #FFF; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
+    .p-low { position: absolute; bottom: 6px; left: 8px; background: rgba(248,113,113,0.92); color: #09090B; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 4px; }
     .p-body { padding: 11px 12px 13px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 10px; }
     .p-name { font-size: 13px; font-weight: 800; line-height: 1.3; color: #FFF; }
     .p-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .p-price { font-size: 15px; font-weight: 900; color: #FFF; }
     .p-mrp { font-size: 11px; color: var(--muted); text-decoration: line-through; margin-left: 4px; font-weight: 500; }
 
-    .btn-add { padding: 7px 14px; border-radius: 9px; border: 1.5px solid var(--accent); background: rgba(198,246,39,0.12); color: var(--accent); font-size: 12px; font-weight: 900; cursor: pointer; }
+    .btn-add { padding: 7px 14px; border-radius: 9px; border: 1.5px solid var(--accent); background: rgba(255,208,0,0.12); color: var(--accent); font-size: 12px; font-weight: 900; cursor: pointer; }
     .btn-oos { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card-2); color: var(--muted); font-size: 10px; font-weight: 800; }
     .stepper { display: inline-flex; align-items: center; background: var(--accent); color: var(--accent-ink); border-radius: 9px; overflow: hidden; }
     .stepper button { width: 28px; height: 30px; border: none; background: transparent; color: var(--accent-ink); font-size: 16px; font-weight: 900; cursor: pointer; }
     .stepper span { min-width: 22px; text-align: center; font-size: 12px; font-weight: 900; }
-
-    /* Floating Cart Bar */
-    .cart-float { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 520px; background: var(--accent); color: var(--accent-ink); border-radius: 16px; padding: 14px 18px; display: none; justify-content: space-between; align-items: center; box-shadow: 0 12px 32px rgba(198,246,39,0.28); z-index: 45; cursor: pointer; }
-    .cart-float strong { font-size: 14px; font-weight: 900; }
-    .cart-float span { font-size: 12px; opacity: 0.85; font-weight: 600; }
 
     /* Cards, Grids & Controls */
     .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
@@ -135,7 +144,7 @@
 
     /* Payment Options */
     .pay-box { border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 12px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; background: var(--bg-2); }
-    .pay-box.selected { border-color: var(--accent); background: rgba(198,246,39,0.08); }
+    .pay-box.selected { border-color: var(--accent); background: rgba(255,208,0,0.08); }
     .pay-box.disabled { opacity: 0.45; }
 
     /* Order Tracker & Boxes */
@@ -146,7 +155,7 @@
     .order-item { border: 1px solid var(--line); border-radius: 13px; padding: 13px; margin-bottom: 10px; background: var(--bg-2); }
     .order-item:last-child { margin-bottom: 0; }
     .badge { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: var(--card-2); color: var(--text); text-transform: uppercase; }
-    .badge.ok { background: rgba(198,246,39,0.16); color: var(--accent); }
+    .badge.ok { background: rgba(255,208,0,0.16); color: var(--accent); }
     .badge.err { background: var(--red-bg); color: var(--red); }
     .badge.warn { background: var(--amber-bg); color: var(--amber); }
     .badge.vio { background: var(--violet-bg); color: #C4B5FD; }
@@ -161,11 +170,11 @@
     th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
     th { color: var(--muted); font-weight: 700; font-size: 11px; text-transform: uppercase; }
 
-    /* Modals & Drawers */
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(6px); display: none; align-items: flex-end; justify-content: center; z-index: 100; }
-    @media (min-width: 600px) { .modal-bg { align-items: center; padding: 16px; } }
-    .sheet { background: var(--card); border: 1px solid var(--line); width: 100%; max-width: 480px; border-radius: 22px 22px 0 0; padding: 20px; max-height: 90vh; overflow-y: auto; }
-    @media (min-width: 600px) { .sheet { border-radius: 20px; } }
+    /* CENTERED FAST-ANIMATED POPUP MODALS */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 120; animation: fadeInBg 0.14s ease-out; }
+    @keyframes fadeInBg { from { opacity: 0; } to { opacity: 1; } }
+    .sheet { background: var(--card); border: 1px solid var(--line); width: 100%; max-width: 440px; border-radius: 22px; padding: 20px; max-height: 86vh; overflow-y: auto; box-shadow: 0 24px 64px rgba(0,0,0,0.65); animation: popModal 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes popModal { from { opacity: 0; transform: scale(0.92) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .sheet.wide { max-width: 680px; }
     .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .sheet-head h3 { font-size: 17px; font-weight: 900; letter-spacing: -0.3px; }
@@ -175,12 +184,12 @@
 
     /* Order Confirmation Animation */
     .anim-overlay { position: fixed; inset: 0; background: rgba(9,9,11,0.95); backdrop-filter: blur(10px); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 200; color: #FFF; text-align: center; padding: 24px; }
-    .anim-circle { width: 88px; height: 88px; border-radius: 99px; background: var(--accent); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 18px rgba(198,246,39,0.18); animation: popIn 0.45s cubic-bezier(0.175,0.885,0.32,1.275); }
+    .anim-circle { width: 88px; height: 88px; border-radius: 99px; background: var(--accent); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 18px rgba(255,208,0,0.18); animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275); }
     @keyframes popIn { 0% { transform: scale(0.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-    .anim-check { stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawCheck 0.5s 0.25s forwards ease-out; }
+    .anim-check { stroke-dasharray: 60; stroke-dashoffset: 60; animation: drawCheck 0.45s 0.2s forwards ease-out; }
     @keyframes drawCheck { to { stroke-dashoffset: 0; } }
 
-    /* A4 Invoice Styling (Crisp White for Print) */
+    /* A4 Invoice Styling */
     .a4-doc { background: #FFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 20px; color: #0F172A; font-size: 12px; line-height: 1.5; }
     .a4-doc th, .a4-doc td { border-bottom: 1px solid #E2E8F0; color: #0F172A; }
     .a4-doc .bill-row { color: #475569; }
@@ -201,12 +210,13 @@
 
   <!-- ORDER CONFIRMATION ANIMATION -->
   <div id="orderAnimOverlay" class="anim-overlay">
+    <div class="tripppp-logo lg" style="margin-bottom:20px;" data-logo></div>
     <div class="anim-circle">
       <svg width="44" height="44" viewBox="0 0 42 42" fill="none">
         <path class="anim-check" d="M10 22L18 30L33 13" stroke="#09090B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <h2 style="margin-top:22px;font-size:24px;font-weight:900;letter-spacing:-0.5px;">TRIPPPP! Order Locked In</h2>
+    <h2 style="margin-top:20px;font-size:22px;font-weight:900;">Order Confirmed!</h2>
     <p id="animSub" style="margin-top:6px;font-size:13px;color:var(--muted);"></p>
   </div>
 
@@ -216,23 +226,23 @@
       <div class="hero-top">
         <div>
           <div class="eta-badge" id="uiEta">DROPPING IN 18 MINS</div>
-          <div class="brand-title" id="uiBrand">TRIPPPP!</div>
+          <div class="tripppp-logo" data-logo></div>
           <div class="brand-sub" id="uiTagline">Agartala's Nightlife & Express Spirits Drop</div>
         </div>
         <div class="hdr-actions">
-          <button class="id-pill" onclick="openHelpModal()">Help & Policies</button>
-          <button id="profileBtn" class="id-pill" onclick="openAccountModal()">My Account</button>
+          <button id="profileBtn" class="id-pill" onclick="openAccountModal()">Sign In</button>
         </div>
       </div>
-      <div class="search-wrap">
+      <div class="search-wrap" id="custSearchWrap">
         <span class="search-icon">⌕</span>
         <input id="searchInput" type="text" placeholder="Search whisky, beer, rum, vodka, mixers..." oninput="renderCustomer()" />
       </div>
     </div>
 
-    <div class="wrap">
+    <!-- Customer Section 1: Home / Shop -->
+    <div id="cust-sec-home" class="wrap">
       <div id="promoBanner" class="promo-banner"></div>
-      <div id="dryDayBanner" class="dry-banner">Dry Day Lock Active — Ordering is suspended per Tripura Excise rules.</div>
+      <div id="dryDayNotice" class="dry-notice"></div>
       <div id="surgeStrip" class="surge-strip"></div>
       <div id="activeOrderCard" class="card" style="display:none;"></div>
 
@@ -255,20 +265,30 @@
       <div id="prodGrid" class="prod-grid"></div>
     </div>
 
-    <div id="cartFloat" class="cart-float" onclick="openCartModal()">
-      <div>
-        <strong id="cfItems">0 Items • ₹0</strong><br/>
-        <span>Tap to apply coupons, wallet & checkout</span>
+    <!-- Customer Section 2: Dedicated Orders Tab -->
+    <div id="cust-sec-orders" class="wrap" style="display:none;">
+      <div class="card">
+        <div class="sec-title"><span>My Orders & Live Tracking</span></div>
+        <div id="custOrdersTabBody"></div>
       </div>
-      <strong style="font-size:14px;">View Bag →</strong>
     </div>
+
+    <!-- Customer Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-cnav="home" onclick="switchCustNav('home')"><span class="nav-ico">⌂</span><span>Home</span></button>
+      <button class="nav-btn" data-cnav="orders" onclick="switchCustNav('orders')"><span class="nav-ico">☰</span><span>Orders</span></button>
+      <button class="nav-btn" data-cnav="cart" onclick="openCartModal()"><span class="nav-ico">🛍</span><span id="navCartBadge" class="nav-badge">0</span><span>Cart</span></button>
+      <button class="nav-btn" data-cnav="account" onclick="openAccountModal()"><span class="nav-ico">◉</span><span>Account</span></button>
+      <button class="nav-btn" data-cnav="help" onclick="openHelpModal()"><span class="nav-ico">?</span><span>Help</span></button>
+    </nav>
   </section>
 
   <!-- ==================== 2. STORE TABLET PORTAL ==================== -->
   <section id="view-store" class="view">
     <div id="storeAuth" class="auth-screen">
       <div class="auth-card">
-        <h2>TRIPPPP! Partner</h2>
+        <div class="tripppp-logo sm" data-logo></div>
+        <h2>Partner Tablet Login</h2>
         <p>Select your licensed Agartala store and enter your Merchant PIN.</p>
         <div class="field"><label>Select Store</label><select id="authStoreSel"></select></div>
         <div class="field"><label>Merchant PIN</label><input id="authStorePin" type="password" inputmode="numeric" placeholder="Enter PIN" /></div>
@@ -281,7 +301,7 @@
         <div class="hero-top">
           <div>
             <div class="eta-badge">MERCHANT TABLET</div>
-            <div class="brand-title" id="storeNameHead">Store Console</div>
+            <div style="font-size:20px;font-weight:900;" id="storeNameHead">Store Console</div>
             <div class="brand-sub" id="storeLicSub"></div>
           </div>
           <div class="hdr-actions">
@@ -306,18 +326,12 @@
         </div>
 
         <div id="sttab-live" class="grid-2">
-          <div class="card">
-            <div class="sec-title">Incoming Orders (Action Required)</div>
-            <div id="stPendingList"></div>
-          </div>
-          <div class="card">
-            <div class="sec-title">Active Dispatch & Status Control</div>
-            <div id="stActiveList"></div>
-          </div>
+          <div class="card"><div class="sec-title">Incoming Orders</div><div id="stPendingList"></div></div>
+          <div class="card"><div class="sec-title">Active Dispatch</div><div id="stActiveList"></div></div>
         </div>
 
         <div id="sttab-history" class="card" style="display:none;">
-          <div class="sec-title"><span>All Store Orders (Tap for Details & A4 Bill)</span></div>
+          <div class="sec-title">All Store Orders (Tap for A4 Bill)</div>
           <div id="stHistoryList"></div>
         </div>
 
@@ -325,9 +339,7 @@
           <div class="card">
             <div class="sec-title" id="stProdFormTitle">Add New Product</div>
             <input type="hidden" id="stEditProdId" />
-            <div class="field"><label>Category</label>
-              <select id="stPCat"><option>Whisky</option><option>Beer</option><option>Rum</option><option>Vodka</option><option>Mixers</option></select>
-            </div>
+            <div class="field"><label>Category</label><select id="stPCat"><option>Whisky</option><option>Beer</option><option>Rum</option><option>Vodka</option><option>Mixers</option></select></div>
             <div class="field"><label>Product Name</label><input id="stPName" placeholder="e.g., Jameson Irish Whiskey" /></div>
             <div class="grid-2">
               <div class="field"><label>Size Label</label><input id="stPSize" placeholder="750 ml" /></div>
@@ -351,20 +363,18 @@
 
         <div id="sttab-offers" class="grid-2" style="display:none;">
           <div class="card">
-            <div class="sec-title">Create Store Offer / Promo</div>
+            <div class="sec-title">Create Store Offer</div>
             <div class="field"><label>Offer Title</label><input id="ofTitle" placeholder="e.g., Weekend Flat ₹50 Off" /></div>
             <div class="field"><label>Promo Code</label><input id="ofCode" placeholder="e.g., SAVE50" style="text-transform:uppercase;" /></div>
             <div class="grid-2">
-              <div class="field"><label>Discount Type</label>
-                <select id="ofType"><option value="flat">Flat ₹ Off</option><option value="pct">Percentage % Off</option></select>
-              </div>
-              <div class="field"><label>Discount Value</label><input id="ofVal" type="number" placeholder="50" /></div>
+              <div class="field"><label>Discount Type</label><select id="ofType"><option value="flat">Flat ₹ Off</option><option value="pct">Percentage % Off</option></select></div>
+              <div class="field"><label>Value</label><input id="ofVal" type="number" placeholder="50" /></div>
             </div>
             <div class="field"><label>Minimum Order Value (₹)</label><input id="ofMin" type="number" value="500" /></div>
             <button class="btn btn-green btn-full" onclick="addStoreOffer()">+ Publish Store Offer</button>
           </div>
           <div class="card">
-            <div class="sec-title">Active & Past Store Offers</div>
+            <div class="sec-title">Active Store Offers</div>
             <div id="stOffersList"></div>
           </div>
         </div>
@@ -376,7 +386,8 @@
   <section id="view-rider" class="view">
     <div id="riderAuth" class="auth-screen">
       <div class="auth-card">
-        <h2>TRIPPPP! Rider</h2>
+        <div class="tripppp-logo sm" data-logo></div>
+        <h2>Rider Partner Login</h2>
         <p>Select your rider profile and enter your Partner PIN.</p>
         <div class="field"><label>Select Rider</label><select id="authRiderSel"></select></div>
         <div class="field"><label>Rider PIN</label><input id="authRiderPin" type="password" inputmode="numeric" placeholder="Enter PIN" /></div>
@@ -389,7 +400,7 @@
         <div class="hero-top">
           <div>
             <div class="eta-badge">DELIVERY PARTNER</div>
-            <div class="brand-title" id="riderNameHead">Rider Console</div>
+            <div style="font-size:20px;font-weight:900;" id="riderNameHead">Rider Console</div>
             <div class="brand-sub" id="riderBikeSub"></div>
           </div>
           <div class="hdr-actions">
@@ -407,13 +418,9 @@
         </div>
 
         <div class="card" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <div style="font-size:12px;font-weight:700;">Current Agartala Zone (GPS Ranking):</div>
+          <div style="font-size:12px;font-weight:700;">Current Zone (GPS Ranking):</div>
           <select id="riderZoneSel" onchange="updateRiderZone(this.value)" style="padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;font-weight:700;background:var(--bg-2);color:#FFF;">
-            <option value="Battala">Battala</option>
-            <option value="GB Bazar">GB Bazar</option>
-            <option value="Kaman Chowmuhani">Kaman Chowmuhani</option>
-            <option value="Math Chowmuhani">Math Chowmuhani</option>
-            <option value="Krishnanagar">Krishnanagar</option>
+            <option value="Battala">Battala</option><option value="GB Bazar">GB Bazar</option><option value="Kaman Chowmuhani">Kaman Chowmuhani</option><option value="Math Chowmuhani">Math Chowmuhani</option><option value="Krishnanagar">Krishnanagar</option>
           </select>
         </div>
 
@@ -423,19 +430,12 @@
         </div>
 
         <div id="rdtab-active" style="display:flex;flex-direction:column;gap:14px;">
-          <div id="rdActiveWrap" class="card" style="display:none;">
-            <div class="sec-title">Active Delivery</div>
-            <div id="rdActiveBox"></div>
-          </div>
-
-          <div class="card">
-            <div class="sec-title"><span>Nearby Pickups (Ranked by Distance)</span><span class="badge ok">Live GPS</span></div>
-            <div id="rdAvailList"></div>
-          </div>
+          <div id="rdActiveWrap" class="card" style="display:none;"><div class="sec-title">Active Delivery</div><div id="rdActiveBox"></div></div>
+          <div class="card"><div class="sec-title"><span>Nearby Pickups</span><span class="badge ok">Live GPS</span></div><div id="rdAvailList"></div></div>
         </div>
 
         <div id="rdtab-history" class="card" style="display:none;">
-          <div class="sec-title">Completed Deliveries & Payouts</div>
+          <div class="sec-title">Completed Deliveries</div>
           <div id="rdHistoryList"></div>
         </div>
       </div>
@@ -446,8 +446,9 @@
   <section id="view-admin" class="view">
     <div id="adminAuth" class="auth-screen">
       <div class="auth-card">
-        <h2>TRIPPPP! Master HQ</h2>
-        <p>Restricted access. Enter your Master Admin PIN to control everything.</p>
+        <div class="tripppp-logo sm" data-logo></div>
+        <h2>Super Admin HQ</h2>
+        <p>Restricted access. Enter your Master Admin PIN.</p>
         <div class="field"><label>Master PIN</label><input id="authAdminPin" type="password" inputmode="numeric" placeholder="Enter Master PIN" /></div>
         <button class="btn btn-green btn-full" onclick="loginPortal('admin')">Unlock Master Control</button>
       </div>
@@ -457,12 +458,11 @@
       <div class="hero">
         <div class="hero-top">
           <div>
-            <div class="eta-badge" style="color:#C4B5FD;border-color:rgba(139,92,246,0.5);">MASTER CONTROL</div>
-            <div class="brand-title">TRIPPPP! HQ</div>
-            <div class="brand-sub">Frontend, Backend, Coupons, Credit Notes & Policies</div>
+            <div class="eta-badge" style="color:#C4B5FD;border-color:rgba(139,92,246,0.5);">MASTER HQ</div>
+            <div class="tripppp-logo sm" data-logo></div>
           </div>
           <div class="hdr-actions">
-            <button class="btn btn-sm btn-green" onclick="forceSyncUpload()">↑ Sync & Upload</button>
+            <button class="btn btn-sm btn-green" onclick="forceSyncUpload()">↑ Sync</button>
             <button id="adminDryBtn" class="btn btn-sm" onclick="toggleDryDay()">Dry Day: OFF</button>
             <button class="btn btn-sm" onclick="logoutPortal('admin')">Lock</button>
           </div>
@@ -472,12 +472,12 @@
       <div class="wrap">
         <div class="sub-tabs">
           <button class="a-tab active" data-atab="orders" onclick="switchAdminTab('orders')">Orders</button>
+          <button class="a-tab" data-atab="customers" onclick="switchAdminTab('customers')">Customers CRM</button>
           <button class="a-tab" data-atab="coupons" onclick="switchAdminTab('coupons')">Coupons</button>
           <button class="a-tab" data-atab="credits" onclick="switchAdminTab('credits')">Credit Notes</button>
           <button class="a-tab" data-atab="stock" onclick="switchAdminTab('stock')">Stock</button>
           <button class="a-tab" data-atab="shops" onclick="switchAdminTab('shops')">Merchants</button>
           <button class="a-tab" data-atab="riders" onclick="switchAdminTab('riders')">Riders</button>
-          <button class="a-tab" data-atab="customers" onclick="switchAdminTab('customers')">Customers</button>
           <button class="a-tab" data-atab="policies" onclick="switchAdminTab('policies')">Policies</button>
           <button class="a-tab" data-atab="settings" onclick="switchAdminTab('settings')">Frontend & Fees</button>
         </div>
@@ -488,41 +488,40 @@
           <div id="admOrdersList"></div>
         </div>
 
-        <!-- Admin: Custom Coupon Generator -->
+        <!-- Admin: Full Customers CRM (Search, Edit, Block/Suspend/Disable/Restrict) -->
+        <div id="atab-customers" class="card" style="display:none;">
+          <div class="sec-title"><span>Customer Directory & Account Control</span><span id="admCustCount" class="badge ok">0 Users</span></div>
+          <div class="field"><input id="admCustSearch" type="text" placeholder="Search by User ID (TRP-XXXX), Name, Phone, Address, or Status..." oninput="renderAdmin()" /></div>
+          <div id="admCustomersList"></div>
+        </div>
+
+        <!-- Admin: Coupons -->
         <div id="atab-coupons" class="grid-2" style="display:none;">
           <div class="card">
-            <div class="sec-title"><span>Generate Global Coupon Code</span><button class="btn btn-sm btn-violet" onclick="genRandomCoupon()">Random Code</button></div>
+            <div class="sec-title"><span>Generate Global Coupon</span><button class="btn btn-sm btn-violet" onclick="genRandomCoupon()">Random Code</button></div>
             <div class="field"><label>Coupon Code</label><input id="cpCode" placeholder="e.g., TRIP50" style="text-transform:uppercase;" /></div>
-            <div class="field"><label>Title / Description</label><input id="cpTitle" placeholder="e.g., Flat ₹50 Off on Any Store" /></div>
+            <div class="field"><label>Title / Description</label><input id="cpTitle" placeholder="e.g., Flat ₹50 Off Any Store" /></div>
             <div class="grid-2">
-              <div class="field"><label>Discount Type</label>
-                <select id="cpType"><option value="flat">Flat ₹ Off</option><option value="pct">Percentage % Off</option></select>
-              </div>
+              <div class="field"><label>Discount Type</label><select id="cpType"><option value="flat">Flat ₹ Off</option><option value="pct">Percentage % Off</option></select></div>
               <div class="field"><label>Value</label><input id="cpVal" type="number" placeholder="50" /></div>
             </div>
             <div class="field"><label>Min Order Value (₹)</label><input id="cpMin" type="number" value="400" /></div>
-            <button class="btn btn-green btn-full" onclick="addGlobalCoupon()">+ Generate & Publish Coupon</button>
+            <button class="btn btn-green btn-full" onclick="addGlobalCoupon()">+ Generate & Publish</button>
           </div>
-          <div class="card">
-            <div class="sec-title">Active Global Coupons</div>
-            <div id="admCouponsList"></div>
-          </div>
+          <div class="card"><div class="sec-title">Global Coupons</div><div id="admCouponsList"></div></div>
         </div>
 
         <!-- Admin: Credit Notes -->
         <div id="atab-credits" class="grid-2" style="display:none;">
           <div class="card">
             <div class="sec-title">Issue Customer Credit Note</div>
-            <div class="field"><label>Customer Mobile Number</label><input id="cnPhone" type="tel" placeholder="10-digit customer phone" /></div>
-            <div class="field"><label>Reference Order ID (Optional)</label><input id="cnOrder" placeholder="e.g., ORD-4821" /></div>
+            <div class="field"><label>Customer Phone or User ID</label><input id="cnPhone" placeholder="10-digit phone or TRP-XXXX" /></div>
+            <div class="field"><label>Reference Order ID (Optional)</label><input id="cnOrder" placeholder="e.g., TRP-4821" /></div>
             <div class="field"><label>Credit Amount (₹)</label><input id="cnAmt" type="number" placeholder="100" /></div>
-            <div class="field"><label>Reason / Note</label><input id="cnReason" placeholder="e.g., Refund for damaged seal / late drop" /></div>
-            <button class="btn btn-green btn-full" onclick="issueCreditNote()">+ Issue Credit Note to Wallet</button>
+            <div class="field"><label>Reason / Note</label><input id="cnReason" placeholder="e.g., Refund for damaged seal" /></div>
+            <button class="btn btn-green btn-full" onclick="issueCreditNote()">+ Issue Credit Note</button>
           </div>
-          <div class="card">
-            <div class="sec-title">Issued Credit Notes Ledger</div>
-            <div id="admCreditsList"></div>
-          </div>
+          <div class="card"><div class="sec-title">Credit Notes Ledger</div><div id="admCreditsList"></div></div>
         </div>
 
         <!-- Admin: Stock -->
@@ -530,9 +529,7 @@
           <div class="card">
             <div class="sec-title">Add New Product</div>
             <div class="field"><label>Assign to Store</label><select id="npShop"></select></div>
-            <div class="field"><label>Category</label>
-              <select id="npCat"><option>Whisky</option><option>Beer</option><option>Rum</option><option>Vodka</option><option>Mixers</option></select>
-            </div>
+            <div class="field"><label>Category</label><select id="npCat"><option>Whisky</option><option>Beer</option><option>Rum</option><option>Vodka</option><option>Mixers</option></select></div>
             <div class="field"><label>Product Name</label><input id="npName" placeholder="e.g., Jameson Irish Whiskey" /></div>
             <div class="grid-2">
               <div class="field"><label>Size Label</label><input id="npSize" placeholder="750 ml" /></div>
@@ -546,7 +543,7 @@
             <button class="btn btn-green btn-full" onclick="addProduct()">+ Add Product</button>
           </div>
           <div class="card">
-            <div class="sec-title"><span>Per-Shop & Global Stock Control</span></div>
+            <div class="sec-title">Per-Shop & Global Stock</div>
             <div class="field"><select id="admStockFilter" onchange="renderAdmin()"></select></div>
             <div id="admProdList" style="max-height:480px;overflow-y:auto;"></div>
           </div>
@@ -560,15 +557,12 @@
             <div class="field"><label>Area / Zone</label><input id="nsArea" placeholder="e.g., Math Chowmuhani, Agartala" /></div>
             <div class="field"><label>Excise License No.</label><input id="nsLic" placeholder="e.g., TR/EX/WT/088" /></div>
             <div class="grid-2">
-              <div class="field"><label>Lat (Agartala)</label><input id="nsLat" type="number" step="0.001" value="23.832" /></div>
-              <div class="field"><label>Lng (Agartala)</label><input id="nsLng" type="number" step="0.001" value="91.286" /></div>
+              <div class="field"><label>Lat</label><input id="nsLat" type="number" step="0.001" value="23.832" /></div>
+              <div class="field"><label>Lng</label><input id="nsLng" type="number" step="0.001" value="91.286" /></div>
             </div>
             <button class="btn btn-green btn-full" onclick="addShop()">+ Onboard Store</button>
           </div>
-          <div class="card">
-            <div class="sec-title">Onboarded Stores</div>
-            <div id="admShopsList"></div>
-          </div>
+          <div class="card"><div class="sec-title">Onboarded Stores</div><div id="admShopsList"></div></div>
         </div>
 
         <!-- Admin: Riders -->
@@ -577,55 +571,47 @@
             <div class="sec-title">Onboard Delivery Rider</div>
             <div class="field"><label>Rider Full Name</label><input id="nrName" placeholder="e.g., Bikram Deb" /></div>
             <div class="field"><label>Vehicle / Bike No.</label><input id="nrBike" placeholder="e.g., TR-01-BM-7721" /></div>
-            <div class="field"><label>Current Zone</label><input id="nrZone" placeholder="e.g., Battala / GB Bazar" /></div>
+            <div class="field"><label>Current Zone</label><input id="nrZone" placeholder="e.g., Battala" /></div>
             <div class="grid-2">
               <div class="field"><label>Payout / Order (₹)</label><input id="nrPay" type="number" value="40" /></div>
               <div class="field"><label>Lat Offset</label><input id="nrLat" type="number" step="0.001" value="23.834" /></div>
             </div>
             <button class="btn btn-green btn-full" onclick="addRider()">+ Add Rider</button>
           </div>
-          <div class="card">
-            <div class="sec-title">Active Rider Fleet</div>
-            <div id="admRidersList"></div>
-          </div>
+          <div class="card"><div class="sec-title">Active Rider Fleet</div><div id="admRidersList"></div></div>
         </div>
 
-        <!-- Admin: Customers -->
-        <div id="atab-customers" class="card" style="display:none;">
-          <div class="sec-title">Registered Customer Accounts & Wallet Balances</div>
-          <div id="admCustomersList"></div>
-        </div>
-
-        <!-- Admin: Policies (Return, Refund, Terms) -->
+        <!-- Admin: Policies -->
         <div id="atab-policies" class="card" style="display:none;">
           <div class="sec-title">Platform Legal & Customer Policies</div>
           <div class="field"><label>Return Policy</label><textarea id="polReturn" rows="4"></textarea></div>
           <div class="field"><label>Refund & Credit Note Policy</label><textarea id="polRefund" rows="4"></textarea></div>
-          <div class="field"><label>Terms of Service & Tripura Excise Compliance</label><textarea id="polTerms" rows="4"></textarea></div>
+          <div class="field"><label>Terms & Excise Compliance</label><textarea id="polTerms" rows="4"></textarea></div>
           <button class="btn btn-green btn-full" onclick="savePolicies()">Save & Publish Policies</button>
         </div>
 
-        <!-- Admin: Frontend, Fees & Sync -->
+        <!-- Admin: Settings -->
         <div id="atab-settings" class="card" style="display:none;">
-          <div class="sec-title">Frontend Appearance & Announcement Banner</div>
+          <div class="sec-title">Frontend Appearance & Notifications</div>
           <div class="grid-2">
             <div class="field"><label>Brand Name</label><input id="setBrand" /></div>
             <div class="field"><label>ETA Badge Text</label><input id="setEta" /></div>
             <div class="field"><label>Tagline</label><input id="setTag" /></div>
-            <div class="field"><label>Primary Neon Accent</label><input id="setAccent" type="color" style="height:44px;padding:4px;" /></div>
+            <div class="field"><label>Primary Accent Color</label><input id="setAccent" type="color" style="height:44px;padding:4px;" /></div>
           </div>
-          <div class="field"><label>Top Announcement Banner (Leave blank to hide)</label><input id="setBanner" placeholder="e.g., Use code TRIP50 for ₹50 off! Free Chakna on 1st order." /></div>
+          <div class="field"><label>Top Announcement Banner</label><input id="setBanner" /></div>
+          <div class="field"><label>Dry Day Customer Notification Message</label><input id="setDryMsg" /></div>
 
-          <div class="sec-title" style="margin-top:16px;">Surcharges (Applied Immediately to Next Order)</div>
+          <div class="sec-title" style="margin-top:16px;">Surcharges</div>
           <div class="toggle-row">
-            <div><strong>Rain Surge Charge</strong><div style="font-size:11px;color:var(--muted);">Applied during heavy rain</div></div>
+            <div><strong>Rain Surge Charge</strong></div>
             <div style="display:flex;align-items:center;gap:8px;">
               <input id="setRainAmt" type="number" style="width:76px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-weight:700;background:var(--card);color:#FFF;" />
               <input id="setRainOn" type="checkbox" style="width:20px;height:20px;accent-color:var(--accent);" />
             </div>
           </div>
           <div class="toggle-row">
-            <div><strong>Late Night Charge</strong><div style="font-size:11px;color:var(--muted);">Applied for late evening deliveries</div></div>
+            <div><strong>Late Night Charge</strong></div>
             <div style="display:flex;align-items:center;gap:8px;">
               <input id="setNightAmt" type="number" style="width:76px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-weight:700;background:var(--card);color:#FFF;" />
               <input id="setNightOn" type="checkbox" style="width:20px;height:20px;accent-color:var(--accent);" />
@@ -639,28 +625,28 @@
             </div>
           </div>
 
-          <div class="sec-title" style="margin-top:16px;">Order Limits, Fees, Support & Database</div>
+          <div class="sec-title" style="margin-top:16px;">Order Limits, Fees & Support</div>
           <div class="grid-2">
-            <div class="field"><label>Max COD Order Limit (₹)</label><input id="setMaxCod" type="number" /></div>
-            <div class="field"><label>Max Online Order Limit (₹)</label><input id="setMaxOnline" type="number" /></div>
+            <div class="field"><label>Max COD Limit (₹)</label><input id="setMaxCod" type="number" /></div>
+            <div class="field"><label>Max Online Limit (₹)</label><input id="setMaxOnline" type="number" /></div>
             <div class="field"><label>Delivery Fee (₹)</label><input id="setDelFee" type="number" /></div>
             <div class="field"><label>Platform Fee (₹)</label><input id="setPlatFee" type="number" /></div>
-            <div class="field"><label>Disposable Cups Price (₹)</label><input id="setCups" type="number" /></div>
-            <div class="field"><label>Chakna Price after 1st Order (₹)</label><input id="setChakna" type="number" /></div>
-            <div class="field"><label>Support Phone / WhatsApp</label><input id="setSupPhone" /></div>
+            <div class="field"><label>Cups Price (₹)</label><input id="setCups" type="number" /></div>
+            <div class="field"><label>Chakna Price (₹)</label><input id="setChakna" type="number" /></div>
+            <div class="field"><label>Support Phone</label><input id="setSupPhone" /></div>
             <div class="field"><label>Support Email</label><input id="setSupEmail" /></div>
           </div>
           <div class="field"><label>Firebase Realtime DB URL</label><input id="setFbUrl" /></div>
 
           <div class="sec-title" style="margin-top:14px;">Portal Security PINs</div>
           <div class="grid-2">
-            <div class="field"><label>Store Tablet PIN</label><input id="setStorePin" /></div>
-            <div class="field"><label>Rider App PIN</label><input id="setRiderPin" /></div>
-            <div class="field"><label>Super Admin Master PIN</label><input id="setAdminPin" /></div>
+            <div class="field"><label>Store PIN</label><input id="setStorePin" /></div>
+            <div class="field"><label>Rider PIN</label><input id="setRiderPin" /></div>
+            <div class="field"><label>Admin PIN</label><input id="setAdminPin" /></div>
           </div>
 
-          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
-            <button class="btn btn-green" style="flex:2;" onclick="saveSettings()">Save, Sync & Upload to Cloud</button>
+          <div style="display:flex;gap:10px;margin-top:14px;">
+            <button class="btn btn-green" style="flex:2;" onclick="saveSettings()">Save, Sync & Upload</button>
             <button class="btn btn-red" style="flex:1;" onclick="resetDemoData()">Reset Default</button>
           </div>
         </div>
@@ -668,7 +654,7 @@
     </div>
   </section>
 
-  <!-- ==================== MODALS ==================== -->
+  <!-- ==================== CENTERED POPUP MODALS ==================== -->
   <!-- Help & Policies Modal -->
   <div id="helpModal" class="modal-bg">
     <div class="sheet">
@@ -678,10 +664,10 @@
         <a id="helpWaBtn" href="#" target="_blank" class="btn btn-green">WhatsApp Us</a>
       </div>
       <div style="background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px;font-size:12px;line-height:1.5;">
-        <strong>TRIPPPP! Agartala Support Desk</strong><br/>
+        <strong>Tripppp! Support Desk</strong><br/>
         Phone: <span id="helpPhoneTxt"></span><br/>
         Email: <span id="helpEmailTxt"></span><br/>
-        Hours: 11:00 AM – 10:30 PM (Closed on Tripura Dry Days)
+        Hours: 11:00 AM – 10:30 PM
       </div>
       <div class="sub-tabs" style="margin-bottom:12px;">
         <button class="a-tab active" data-poltab="return" onclick="switchPolTab('return')">Return Policy</button>
@@ -692,10 +678,10 @@
     </div>
   </div>
 
-  <!-- Customer My Account (Sign In / Sign Up / Profile / Orders / Wallet & Credits) -->
+  <!-- Customer My Account (Centered Popup) -->
   <div id="accountModal" class="modal-bg">
     <div class="sheet">
-      <div class="sheet-head"><h3 id="accModalTitle">My Account</h3><button class="close-x" onclick="closeModal('accountModal')">✕</button></div>
+      <div class="sheet-head"><div class="tripppp-logo sm" data-logo></div><button class="close-x" onclick="closeModal('accountModal')">✕</button></div>
 
       <div id="accLoggedOut" style="display:none;">
         <div class="sub-tabs" style="margin-bottom:14px;">
@@ -704,13 +690,13 @@
         </div>
 
         <div id="auth-signin">
-          <div class="field"><label>Mobile Number</label><input id="siPhone" type="tel" placeholder="10-digit mobile number" /></div>
+          <div class="field"><label>Mobile Number or User ID</label><input id="siIdent" placeholder="10-digit phone or TRP-XXXX" /></div>
           <div class="field"><label>Password</label><input id="siPass" type="password" placeholder="Enter your password" /></div>
           <button class="btn btn-green btn-full" onclick="customerSignIn()">Sign In</button>
         </div>
 
         <div id="auth-signup" style="display:none;">
-          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Create your TRIPPPP! account to place orders. Must be 21+ per Tripura Excise rules.</p>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Create your Tripppp! account. Must be 21+ per Tripura Excise rules.</p>
           <div class="field"><label>Full Name</label><input id="suName" placeholder="e.g., Rahul Debbarma" /></div>
           <div class="field"><label>Mobile Number</label><input id="suPhone" type="tel" placeholder="10-digit number" /></div>
           <div class="field"><label>Create Password</label><input id="suPass" type="password" placeholder="Min 4 characters" /></div>
@@ -724,9 +710,16 @@
       </div>
 
       <div id="accLoggedIn" style="display:none;">
+        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-color:var(--accent);">
+          <div>
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;">Your Official User ID</div>
+            <div id="uUserIdDisp" style="font-size:16px;font-weight:900;color:var(--accent);letter-spacing:0.5px;">TRP-0000</div>
+          </div>
+          <span id="uStatusBadge" class="badge ok">ACTIVE</span>
+        </div>
+
         <div class="sub-tabs" style="margin-bottom:14px;">
           <button class="a-tab active" data-acctab="profile" onclick="switchAccTab('profile')">Profile</button>
-          <button class="a-tab" data-acctab="orders" onclick="switchAccTab('orders')">Orders</button>
           <button class="a-tab" data-acctab="wallet" onclick="switchAccTab('wallet')">Wallet & Credits</button>
         </div>
 
@@ -744,19 +737,39 @@
           </div>
         </div>
 
-        <div id="acctab-orders" style="display:none;">
-          <div id="custOrderHistory"></div>
-        </div>
-
         <div id="acctab-wallet" style="display:none;">
           <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;border-color:var(--accent);">
             <div><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;">Available Credit Balance</div><div id="custWalletBal" style="font-size:26px;font-weight:900;color:var(--accent);">₹0</div></div>
-            <span class="badge ok">Auto-usable in Cart</span>
+            <span class="badge ok">Usable in Cart</span>
           </div>
           <div class="sec-title" style="margin-top:12px;">Credit Notes History</div>
           <div id="custCreditsList"></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Super Admin Edit Customer Modal -->
+  <div id="editCustModal" class="modal-bg">
+    <div class="sheet">
+      <div class="sheet-head"><h3>Edit Customer Details</h3><button class="close-x" onclick="closeModal('editCustModal')">✕</button></div>
+      <input type="hidden" id="ecOrigPhone" />
+      <div class="field"><label>User ID</label><input id="ecUserId" disabled style="opacity:0.6;" /></div>
+      <div class="field"><label>Full Name</label><input id="ecName" /></div>
+      <div class="field"><label>Mobile Number</label><input id="ecPhone" type="tel" /></div>
+      <div class="field"><label>Date of Birth</label><input id="ecDob" type="date" /></div>
+      <div class="field"><label>Delivery Address</label><input id="ecAddr" /></div>
+      <div class="field"><label>ID Type</label><select id="ecIdType"><option>Driving License</option><option>Voter ID</option><option>Masked Govt ID</option></select></div>
+      <div class="field"><label>Account Status</label>
+        <select id="ecStatus">
+          <option value="active">Active (Full Access)</option>
+          <option value="restricted">Restricted (Browse Only — No Orders)</option>
+          <option value="suspended">Suspended (Temporary Lock)</option>
+          <option value="disabled">Disabled</option>
+          <option value="blocked">Blocked (Permanent Ban)</option>
+        </select>
+      </div>
+      <button class="btn btn-green btn-full" onclick="saveAdminCustEdit()">Save & Sync Customer</button>
     </div>
   </div>
 
@@ -775,48 +788,34 @@
   <!-- Add More Items Modal -->
   <div id="addMoreModal" class="modal-bg">
     <div class="sheet">
-      <div class="sheet-head"><h3>Add More Items to Order</h3><button class="close-x" onclick="closeModal('addMoreModal')">✕</button></div>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Items added here are included in your current delivery with no extra delivery fee.</p>
+      <div class="sheet-head"><h3>Add More Items</h3><button class="close-x" onclick="closeModal('addMoreModal')">✕</button></div>
       <div id="addMoreList"></div>
     </div>
   </div>
 
-  <!-- Cart & Checkout Drawer -->
+  <!-- Cart & Checkout Modal -->
   <div id="cartModal" class="modal-bg">
     <div class="sheet">
-      <div class="sheet-head"><h3>Your TRIPPPP! Bag</h3><button class="close-x" onclick="closeModal('cartModal')">✕</button></div>
+      <div class="sheet-head"><h3>Your Cart & Checkout</h3><button class="close-x" onclick="closeModal('cartModal')">✕</button></div>
       <div id="cartItemsList" style="margin-bottom:12px;"></div>
 
       <div style="border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;">
-        <div>
-          <div style="font-size:13px;font-weight:700;">Disposable Cups (Pack of 10)</div>
-          <div id="cmCupsSub" style="font-size:11px;color:var(--muted);">Market rate add-on</div>
-        </div>
-        <div class="stepper">
-          <button onclick="changeCups(-1)">-</button><span id="cmCupsQty">0</span><button onclick="changeCups(1)">+</button>
-        </div>
+        <div><div style="font-size:13px;font-weight:700;">Disposable Cups (Pack of 10)</div><div id="cmCupsSub" style="font-size:11px;color:var(--muted);"></div></div>
+        <div class="stepper"><button onclick="changeCups(-1)">-</button><span id="cmCupsQty">0</span><button onclick="changeCups(1)">+</button></div>
       </div>
 
       <div style="border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;">
-        <div>
-          <div style="font-size:13px;font-weight:700;">Peanut Masala Chakna <span id="cmChaknaBadge" class="badge ok">FREE 1st</span></div>
-          <div id="cmChaknaSub" style="font-size:11px;color:var(--muted);">Complimentary on your first order</div>
-        </div>
+        <div><div style="font-size:13px;font-weight:700;">Peanut Masala Chakna <span id="cmChaknaBadge" class="badge ok">FREE 1st</span></div><div id="cmChaknaSub" style="font-size:11px;color:var(--muted);"></div></div>
         <input type="checkbox" id="chaknaToggle" checked onchange="renderCartModal()" style="width:19px;height:19px;accent-color:var(--accent);" />
       </div>
 
-      <!-- Wallet Credit Toggle -->
       <div id="walletUseRow" style="display:none;border-top:1px solid var(--line);padding:10px 0;justify-content:space-between;align-items:center;">
-        <div>
-          <div style="font-size:13px;font-weight:700;color:var(--accent);">Use Wallet Credit (<span id="cmWalletAvail">₹0</span>)</div>
-          <div style="font-size:11px;color:var(--muted);">Deduct from your issued Credit Notes</div>
-        </div>
+        <div><div style="font-size:13px;font-weight:700;color:var(--accent);">Use Wallet Credit (<span id="cmWalletAvail">₹0</span>)</div><div style="font-size:11px;color:var(--muted);">Deduct from Credit Notes</div></div>
         <input type="checkbox" id="useWalletToggle" onchange="renderCartModal()" style="width:19px;height:19px;accent-color:var(--accent);" />
       </div>
 
-      <!-- Promo Code Box -->
       <div style="border-top:1px solid var(--line);padding:10px 0;display:flex;gap:8px;">
-        <input id="promoInput" placeholder="Enter Store or TRIPPPP! Coupon" style="flex:1;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;text-transform:uppercase;background:var(--bg-2);color:#FFF;" />
+        <input id="promoInput" placeholder="Enter Store or Tripppp! Coupon" style="flex:1;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;text-transform:uppercase;background:var(--bg-2);color:#FFF;" />
         <button class="btn btn-violet btn-sm" onclick="applyPromoCode()">Apply</button>
       </div>
 
@@ -849,19 +848,25 @@
   </div>
 
   <script>
+    /* Official Tripppp! Vector Wordmark (Matches Uploaded Brand Logo) */
+    const TRIPPPP_LOGO_SVG = `<svg viewBox="0 0 280 68" xmlns="http://www.w3.org/2000/svg" aria-label="Tripppp!">
+      <g transform="skewX(-12) translate(10, 0)">
+        <text x="4" y="52" font-family="'Arial Black','SF Pro Display',Impact,sans-serif" font-weight="900" font-size="50" letter-spacing="-2.5" stroke="#000000" stroke-width="8" stroke-linejoin="round" paint-order="stroke fill">
+          <tspan fill="#FFFFFF">Tri</tspan><tspan fill="#FFD000">pppp!</tspan>
+        </text>
+      </g>
+    </svg>`;
+
     const DEFAULT_FB_URL = "https://agartala-express-test-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const STORAGE_KEY = "tripppp_suite_v7";
-    const FB_KEY = "tripppp_fb_url_v7";
-    const USER_KEY = "tripppp_logged_phone_v7";
+    const STORAGE_KEY = "tripppp_suite_v8";
+    const FB_KEY = "tripppp_fb_url_v8";
+    const USER_KEY = "tripppp_logged_phone_v8";
     const LIMIT_ML = 4435;
-    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("tripppp_v7") : null;
+    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("tripppp_v8") : null;
 
     const ZONE_COORDS = {
-      "Battala": [23.829, 91.278],
-      "GB Bazar": [23.858, 91.292],
-      "Kaman Chowmuhani": [23.834, 91.284],
-      "Math Chowmuhani": [23.831, 91.289],
-      "Krishnanagar": [23.839, 91.277]
+      "Battala": [23.829, 91.278], "GB Bazar": [23.858, 91.292],
+      "Kaman Chowmuhani": [23.834, 91.284], "Math Chowmuhani": [23.831, 91.289], "Krishnanagar": [23.839, 91.277]
     };
 
     const CAT_COLORS = {
@@ -874,25 +879,25 @@
 
     const DEFAULT_STATE = {
       settings: {
-        brand: "TRIPPPP!",
+        brand: "Tripppp!",
         eta: "DROPPING IN 18 MINS",
         tagline: "Agartala's Nightlife & Express Spirits Drop",
-        accentColor: "#C6F627",
+        accentColor: "#FFD000",
         announcement: "Use code TRIP50 for ₹50 Off! Free Chakna on your 1st drop.",
+        dryDayMsg: "Heads up! In observance of a notified Dry Day in Tripura, deliveries are paused for today. We'll be right back as soon as stores reopen!",
         supportPhone: "+91 98620 00000",
         supportEmail: "hello@tripppp.in",
         deliveryFee: 49, platformFee: 15, cupsPrice: 30, chaknaPrice: 40,
         maxCodLimit: 1000, maxOnlineLimit: 5000,
-        rainOn: false, rainAmt: 25,
-        nightOn: false, nightAmt: 30,
+        rainOn: false, rainAmt: 25, nightOn: false, nightAmt: 30,
         customOn: false, customLbl: "Peak Hour Surge", customAmt: 20,
         dryDay: false,
         storePin: "1234", riderPin: "1111", adminPin: "9999"
       },
       policies: {
         returnPolicy: "• Sealed bottles with damaged packaging, broken seals, or wrong items delivered can be returned immediately at the doorstep.\n• Opened or partially consumed bottles are strictly non-returnable under Tripura Excise guidelines.",
-        refundPolicy: "• Approved returns or cancelled prepaid orders are refunded via instant TRIPPPP! Credit Notes directly to your account wallet.\n• Wallet credits never expire and can be applied to any future order.",
-        termsPolicy: "• Strictly for adults aged 21 and above.\n• Original government photo ID (Driving License / Voter ID / Masked Govt ID) must be shown to the rider at handover.\n• Maximum order volume is capped at 4.435 L per Tripura Excise retail possession rules."
+        refundPolicy: "• Approved returns or cancelled orders with wallet credits are refunded via instant Tripppp! Credit Notes directly to your account wallet.\n• Wallet credits never expire and can be applied to any future order.",
+        termsPolicy: "• Strictly for adults aged 21 and above.\n• Original government photo ID must be shown to the rider at handover.\n• Maximum order volume is capped at 4.435 L per Tripura Excise retail possession rules."
       },
       shops: [
         { id: "shop_1", name: "Battala Fine Spirits", area: "Battala, Agartala", license: "TR/EX/WT/014", open: true, lat: 23.829, lng: 91.278 },
@@ -930,6 +935,12 @@
     function getFbUrl() { return (localStorage.getItem(FB_KEY) || DEFAULT_FB_URL).trim().replace(/\/$/, ""); }
     function normalizeState(d) {
       d.settings = Object.assign(structuredClone(DEFAULT_STATE.settings), d.settings || {});
+      // Auto-upgrade old brand name from Firebase
+      if (!d.settings.brand || d.settings.brand.toLowerCase().includes("agartala express")) {
+        d.settings.brand = "Tripppp!";
+        d.settings.tagline = DEFAULT_STATE.settings.tagline;
+        d.settings.accentColor = "#FFD000";
+      }
       d.policies = Object.assign(structuredClone(DEFAULT_STATE.policies), d.policies || {});
       d.shops = Array.isArray(d.shops) ? d.shops : structuredClone(DEFAULT_STATE.shops);
       d.riders = Array.isArray(d.riders) ? d.riders : structuredClone(DEFAULT_STATE.riders);
@@ -937,7 +948,11 @@
       d.offers = Array.isArray(d.offers) ? d.offers : [];
       d.coupons = Array.isArray(d.coupons) ? d.coupons : structuredClone(DEFAULT_STATE.coupons);
       d.creditNotes = Array.isArray(d.creditNotes) ? d.creditNotes : [];
-      d.customers = Array.isArray(d.customers) ? d.customers : [];
+      d.customers = Array.isArray(d.customers) ? d.customers.map(c => ({
+        ...c,
+        userId: c.userId || ("TRP-" + String(c.phone || "").slice(-4)),
+        status: c.status || "active"
+      })) : [];
       d.orders = Array.isArray(d.orders) ? d.orders : [];
       return d;
     }
@@ -974,7 +989,7 @@
       }
     }
 
-    async function forceSyncUpload() { await saveState(); toast("All TRIPPPP! data synced & uploaded to Cloud."); }
+    async function forceSyncUpload() { await saveState(); toast("Synced & uploaded to Cloud!"); }
 
     async function pullCloud() {
       const fb = getFbUrl();
@@ -1005,7 +1020,7 @@
       let el = document.getElementById("toast");
       if (!el) {
         el = document.createElement("div"); el.id = "toast";
-        el.style.cssText = "position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#C6F627;color:#09090B;padding:11px 18px;border-radius:12px;font-size:13px;font-weight:800;z-index:999;box-shadow:0 10px 28px rgba(0,0,0,0.5);transition:opacity 0.2s;max-width:90vw;text-align:center;";
+        el.style.cssText = "position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#FFD000;color:#09090B;padding:11px 18px;border-radius:12px;font-size:13px;font-weight:800;z-index:999;box-shadow:0 10px 28px rgba(0,0,0,0.5);transition:opacity 0.2s;max-width:90vw;text-align:center;";
         document.body.appendChild(el);
       }
       el.textContent = msg; el.style.opacity = "1";
@@ -1025,13 +1040,22 @@
       return state.creditNotes.filter(c => c.phone === phone).reduce((sum, c) => sum + Number(c.amt || 0), 0);
     }
 
-    /* ---------- ROUTING & PIN GATES ---------- */
+    /* ---------- ROUTING & NAVIGATION ---------- */
     function routeView() {
       const hash = location.hash.replace("#", "").toLowerCase();
       const view = ["store", "rider", "admin"].includes(hash) ? hash : "customer";
       document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
       document.getElementById("view-" + view).classList.add("active");
+      document.querySelectorAll("[data-logo]").forEach(el => el.innerHTML = TRIPPPP_LOGO_SVG);
       renderEverything();
+    }
+
+    function switchCustNav(tab) {
+      document.getElementById("cust-sec-home").style.display = tab === "home" ? "flex" : "none";
+      document.getElementById("custSearchWrap").style.display = tab === "home" ? "block" : "none";
+      document.getElementById("cust-sec-orders").style.display = tab === "orders" ? "flex" : "none";
+      document.querySelectorAll(".nav-btn[data-cnav]").forEach(b => b.classList.toggle("active", b.dataset.cnav === tab));
+      if (tab === "orders") renderCustomerOrdersTab();
     }
 
     function loginPortal(type) {
@@ -1071,7 +1095,7 @@
     }
 
     function switchAdminTab(t) {
-      ["orders", "coupons", "credits", "stock", "shops", "riders", "customers", "policies", "settings"].forEach(id => {
+      ["orders", "customers", "coupons", "credits", "stock", "shops", "riders", "policies", "settings"].forEach(id => {
         const el = document.getElementById("atab-" + id);
         if (el) el.style.display = (id === t) ? (["orders", "customers", "policies", "settings"].includes(id) ? "block" : "grid") : "none";
       });
@@ -1082,25 +1106,30 @@
 
     function closeModal(id) { document.getElementById(id).style.display = "none"; }
 
-    /* ---------- CUSTOMER AUTH & WALLET ---------- */
+    /* ---------- CUSTOMER AUTH (USER ID + STATUS ENFORCEMENT) ---------- */
     function getUser() {
       const phone = localStorage.getItem(USER_KEY);
       if (!phone) return null;
-      return state.customers.find(c => c.phone === phone) || null;
+      const u = state.customers.find(c => c.phone === phone) || null;
+      if (u && ["blocked", "suspended", "disabled"].includes(u.status)) {
+        localStorage.removeItem(USER_KEY);
+        toast(`Your account is ${u.status}. Contact Tripppp! Support.`);
+        return null;
+      }
+      return u;
     }
 
     function openAccountModal() {
       const u = getUser();
       if (u) {
-        accModalTitle.textContent = "My TRIPPPP! Account";
-        accLoggedOut.style.display = "none";
-        accLoggedIn.style.display = "block";
+        accLoggedOut.style.display = "none"; accLoggedIn.style.display = "block";
+        uUserIdDisp.textContent = u.userId;
+        uStatusBadge.textContent = u.status.toUpperCase();
+        uStatusBadge.className = u.status === "active" ? "badge ok" : "badge warn";
         uName.value = u.name; uDob.value = u.dob; uPhone.value = u.phone; uAddr.value = u.addr; uIdType.value = u.idType;
         switchAccTab("profile");
       } else {
-        accModalTitle.textContent = "Sign In / Sign Up";
-        accLoggedOut.style.display = "block";
-        accLoggedIn.style.display = "none";
+        accLoggedOut.style.display = "block"; accLoggedIn.style.display = "none";
         switchAuthTab("signin");
       }
       accountModal.style.display = "flex";
@@ -1113,9 +1142,8 @@
     }
 
     function switchAccTab(t) {
-      ["profile", "orders", "wallet"].forEach(id => document.getElementById("acctab-" + id).style.display = id === t ? "block" : "none");
+      ["profile", "wallet"].forEach(id => document.getElementById("acctab-" + id).style.display = id === t ? "block" : "none");
       document.querySelectorAll(".a-tab[data-acctab]").forEach(b => b.classList.toggle("active", b.dataset.acctab === t));
-      if (t === "orders") renderCustomerOrderHistory();
       if (t === "wallet") renderCustomerWallet();
     }
 
@@ -1124,21 +1152,27 @@
       if (!name || !phone || !pass || !dob || !addr) return toast("Please fill all fields.");
       if (pass.length < 4) return toast("Password must be at least 4 characters.");
       const age = (Date.now() - new Date(dob).getTime()) / (1000 * 60 * 60 * 24 * 365.25);
-      if (age < 21) return toast("You must be 21+ to join TRIPPPP!.");
+      if (age < 21) return toast("You must be 21+ to join Tripppp!.");
       if (state.customers.some(c => c.phone === phone)) return toast("Account already exists. Please Sign In.");
 
-      state.customers.push({ name, phone, pass, dob, addr, idType, createdAt: new Date().toLocaleDateString() });
+      const userId = "TRP-" + Math.floor(1000 + Math.random() * 9000);
+      state.customers.unshift({ userId, name, phone, pass, dob, addr, idType, status: "active", createdAt: new Date().toLocaleDateString() });
       localStorage.setItem(USER_KEY, phone);
-      await saveState(); closeModal("accountModal"); toast("Welcome to TRIPPPP!!");
+      await saveState(); closeModal("accountModal");
+      toast(`Welcome! Your User ID is ${userId}`);
     }
 
     function customerSignIn() {
-      const phone = siPhone.value.trim(), pass = siPass.value.trim();
-      const user = state.customers.find(c => c.phone === phone && c.pass === pass);
-      if (!user) return toast("Invalid mobile number or password.");
+      const ident = siIdent.value.trim().toUpperCase(), pass = siPass.value.trim();
+      const user = state.customers.find(c => (c.phone === siIdent.value.trim() || (c.userId || "").toUpperCase() === ident) && c.pass === pass);
+      if (!user) return toast("Invalid Phone/User ID or password.");
+      if (["blocked", "suspended", "disabled"].includes(user.status)) {
+        return toast(`Account ${user.status}. Please contact Support.`);
+      }
       localStorage.setItem(USER_KEY, user.phone);
-      siPhone.value = ""; siPass.value = "";
-      closeModal("accountModal"); renderCustomer(); toast(`Welcome back, ${user.name.split(" ")[0]}!`);
+      siIdent.value = ""; siPass.value = "";
+      closeModal("accountModal"); renderCustomer();
+      toast(`Welcome back, ${user.name.split(" ")[0]}!`);
     }
 
     async function saveProfileEdits() {
@@ -1152,11 +1186,15 @@
 
     function customerSignOut() { localStorage.removeItem(USER_KEY); closeModal("accountModal"); renderCustomer(); toast("Signed out."); }
 
-    function renderCustomerOrderHistory() {
+    function renderCustomerOrdersTab() {
       const u = getUser();
-      const myOrders = u ? state.orders.filter(o => o.customerPhone === u.phone) : [];
-      custOrderHistory.innerHTML = myOrders.length === 0
-        ? `<div style="font-size:13px;color:var(--muted);text-align:center;padding:20px 0;">No orders yet.</div>`
+      if (!u) {
+        custOrdersTabBody.innerHTML = `<div style="text-align:center;padding:24px 0;"><p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Sign in to view your live and previous orders.</p><button class="btn btn-green" onclick="openAccountModal()">Sign In / Sign Up</button></div>`;
+        return;
+      }
+      const myOrders = state.orders.filter(o => o.customerPhone === u.phone);
+      custOrdersTabBody.innerHTML = myOrders.length === 0
+        ? `<div style="font-size:13px;color:var(--muted);text-align:center;padding:24px 0;">You haven't placed any orders yet.</div>`
         : myOrders.map(o => `
           <div class="order-item">
             <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -1171,8 +1209,7 @@
 
     function renderCustomerWallet() {
       const u = getUser(); if (!u) return;
-      const bal = getCustomerWallet(u.phone);
-      custWalletBal.textContent = `₹${bal}`;
+      custWalletBal.textContent = `₹${getCustomerWallet(u.phone)}`;
       const list = state.creditNotes.filter(c => c.phone === u.phone);
       custCreditsList.innerHTML = list.length === 0
         ? `<div style="font-size:12px;color:var(--muted);">No credit notes issued yet.</div>`
@@ -1183,107 +1220,92 @@
           </div>`).join("");
     }
 
-    /* ---------- HELP & POLICIES MODAL ---------- */
+    /* ---------- HELP & POLICIES ---------- */
     function openHelpModal() {
       const s = state.settings;
       const cleanPhone = (s.supportPhone || "").replace(/[^0-9+]/g, "");
       helpPhoneTxt.textContent = s.supportPhone; helpEmailTxt.textContent = s.supportEmail;
       helpCallBtn.href = `tel:${cleanPhone}`;
-      helpWaBtn.href = `https://wa.me/${cleanPhone.replace("+", "")}?text=${encodeURIComponent("Hi TRIPPPP! Support, I need help.")}`;
-      switchPolTab("return");
-      helpModal.style.display = "flex";
+      helpWaBtn.href = `https://wa.me/${cleanPhone.replace("+", "")}?text=${encodeURIComponent("Hi Tripppp! Support, I need help.")}`;
+      switchPolTab("return"); helpModal.style.display = "flex";
     }
-
     function switchPolTab(t) {
       document.querySelectorAll(".a-tab[data-poltab]").forEach(b => b.classList.toggle("active", b.dataset.poltab === t));
       const p = state.policies;
       polDisplayBox.textContent = t === "return" ? p.returnPolicy : (t === "refund" ? p.refundPolicy : p.termsPolicy);
     }
 
-    /* ---------- A4 INVOICE GENERATOR ---------- */
+    /* ---------- A4 INVOICE ---------- */
     function openInvoiceModal(orderId) {
       const o = state.orders.find(x => x.id === orderId); if (!o) return;
       const sh = state.shops.find(x => x.id === o.shopId) || { name: o.shopName, area: "Agartala, Tripura", license: "TR/EX/WT" };
       const itemSub = o.items.reduce((a, i) => a + i.price * i.qty, 0);
-      const disc = o.discount || 0;
-      const wal = o.walletUsed || 0;
+      const disc = o.discount || 0, wal = o.walletUsed || 0;
       const otherFees = Math.max(0, o.total - Math.max(0, itemSub - disc - wal));
 
       invoicePrintArea.innerHTML = `
         <div class="a4-top">
           <div>
-            <div style="font-size:18px;font-weight:800;">${sh.name}</div>
-            <div>${sh.area}</div>
-            <div style="font-weight:700;margin-top:2px;">Tripura Excise License: ${sh.license}</div>
+            <div style="margin-bottom:4px;">${TRIPPPP_LOGO_SVG.replace('viewBox="0 0 280 68"', 'viewBox="0 0 280 68" style="height:26px;width:auto;"')}</div>
+            <div style="font-size:15px;font-weight:800;">${sh.name}</div>
+            <div>${sh.area} • License: ${sh.license}</div>
           </div>
           <div style="text-align:right;">
-            <div style="font-size:14px;font-weight:800;letter-spacing:0.5px;">TAX INVOICE / BILL</div>
-            <div><strong>Invoice No:</strong> ${o.invoiceNo || "PENDING"}</div>
-            <div><strong>Order ID:</strong> ${o.id}</div>
+            <div style="font-size:14px;font-weight:800;">TAX INVOICE</div>
+            <div><strong>Invoice:</strong> ${o.invoiceNo || "PENDING"}</div>
+            <div><strong>Order:</strong> ${o.id}</div>
             <div><strong>Time:</strong> ${o.createdAt}</div>
           </div>
         </div>
         <div class="a4-grid">
           <div>
-            <div style="font-size:10px;text-transform:uppercase;color:#64748B;font-weight:700;">Billed & Delivered To</div>
+            <div style="font-size:10px;text-transform:uppercase;color:#64748B;font-weight:700;">Customer Details</div>
             <div style="font-weight:700;margin-top:2px;">${o.customerName}</div>
             <div>Phone: ${o.customerPhone}</div>
             <div>${o.customerAddr}</div>
           </div>
           <div>
-            <div style="font-size:10px;text-transform:uppercase;color:#64748B;font-weight:700;">Delivery & Compliance</div>
+            <div style="font-size:10px;text-transform:uppercase;color:#64748B;font-weight:700;">Delivery & Excise</div>
             <div><strong>Payment:</strong> ${o.paymentMode || "COD"}</div>
-            <div><strong>Total Volume:</strong> ${o.totalMl} ml (Limit: 4435 ml)</div>
-            <div><strong>Rider:</strong> ${o.riderName ? `${o.riderName} (${o.riderBike})` : "Not Assigned"}</div>
-            <div><strong>Status:</strong> ${o.status.replace("_", " ").toUpperCase()}</div>
+            <div><strong>Volume:</strong> ${o.totalMl} ml (Limit: 4435 ml)</div>
+            <div><strong>Rider:</strong> ${o.riderName ? `${o.riderName} (${o.riderBike})` : "Pending"}</div>
           </div>
         </div>
         <table style="margin-bottom:14px;">
-          <thead><tr><th>Item Description</th><th>Size</th><th>Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Amount</th></tr></thead>
+          <thead><tr><th>Item</th><th>Size</th><th>Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Amount</th></tr></thead>
           <tbody>
             ${o.items.map(i => `<tr><td><strong>${i.name}</strong></td><td>${i.size}</td><td>${i.qty}</td><td style="text-align:right;">₹${i.price}</td><td style="text-align:right;">₹${i.price * i.qty}</td></tr>`).join("")}
             ${o.cupsQty ? `<tr><td>Disposable Cups (Pack of 10)</td><td>Pack</td><td>${o.cupsQty}</td><td style="text-align:right;">-</td><td style="text-align:right;">Included</td></tr>` : ""}
-            ${o.chaknaFree ? `<tr><td>Peanut Masala Chakna (1st Order Offer)</td><td>Pack</td><td>1</td><td style="text-align:right;">FREE</td><td style="text-align:right;">₹0</td></tr>` : (o.chaknaPaid ? `<tr><td>Peanut Masala Chakna</td><td>Pack</td><td>1</td><td style="text-align:right;">-</td><td style="text-align:right;">Included</td></tr>` : "")}
+            ${o.chaknaFree ? `<tr><td>Peanut Masala Chakna (1st Order)</td><td>Pack</td><td>1</td><td style="text-align:right;">FREE</td><td style="text-align:right;">₹0</td></tr>` : (o.chaknaPaid ? `<tr><td>Peanut Masala Chakna</td><td>Pack</td><td>1</td><td style="text-align:right;">-</td><td style="text-align:right;">Included</td></tr>` : "")}
           </tbody>
         </table>
         <div style="display:flex;justify-content:flex-end;">
           <div style="width:250px;">
             <div class="bill-row"><span>Items Subtotal</span><span>₹${itemSub}</span></div>
             ${disc > 0 ? `<div class="bill-row" style="color:#0C831F;font-weight:700;"><span>Coupon (${o.promoCode || ""})</span><span>-₹${disc}</span></div>` : ""}
-            ${wal > 0 ? `<div class="bill-row" style="color:#0C831F;font-weight:700;"><span>Wallet Credit Note</span><span>-₹${wal}</span></div>` : ""}
+            ${wal > 0 ? `<div class="bill-row" style="color:#0C831F;font-weight:700;"><span>Wallet Credit</span><span>-₹${wal}</span></div>` : ""}
             <div class="bill-row"><span>Delivery, Platform & Add-ons</span><span>₹${otherFees}</span></div>
             <div class="bill-tot"><span>Grand Total</span><span>₹${o.total}</span></div>
           </div>
         </div>
         <div style="margin-top:16px;padding-top:12px;border-top:1px dashed #CBD5E1;display:flex;justify-content:space-between;align-items:flex-end;">
           <div>
-            <div style="font-size:11px;color:#64748B;">Facilitated by ${state.settings.brand} • Strictly for 21+ Adults</div>
+            <div style="font-size:11px;color:#64748B;">Facilitated by Tripppp! • Strictly for 21+ Adults</div>
             ${o.idCheckedAtDoor ? `<div class="a4-stamp">✓ 21+ ORIGINAL ${o.idType.toUpperCase()} VERIFIED AT DOORSTEP</div>` : `<div style="font-size:11px;color:#D97706;font-weight:700;margin-top:4px;">Doorstep 21+ ID Check: Pending</div>`}
           </div>
-          <div style="text-align:right;font-size:11px;color:#64748B;">
-            <div style="margin-bottom:18px;">Authorized Store Signatory</div>
-            <strong>${sh.name}</strong>
-          </div>
-        </div>
-      `;
+          <div style="text-align:right;font-size:11px;color:#64748B;"><strong>${sh.name}</strong></div>
+        </div>`;
       invoiceModal.style.display = "flex";
     }
 
-    /* ---------- CUSTOMER CART, COUPONS & ORDERS ---------- */
-    function isFirstOrder() {
-      const u = getUser(); if (!u) return true;
-      return !state.orders.some(o => o.customerPhone === u.phone && !["rejected", "cancelled"].includes(o.status));
-    }
-
-    function totalMl() {
-      return Object.entries(cart).reduce((s, [id, q]) => { const p = state.catalog.find(x => x.id === id); return s + (p ? p.ml * q : 0); }, 0);
-    }
-
+    /* ---------- CUSTOMER CART & ORDERS ---------- */
+    function isFirstOrder() { const u = getUser(); if (!u) return true; return !state.orders.some(o => o.customerPhone === u.phone && !["rejected", "cancelled"].includes(o.status)); }
+    function totalMl() { return Object.entries(cart).reduce((s, [id, q]) => { const p = state.catalog.find(x => x.id === id); return s + (p ? p.ml * q : 0); }, 0); }
     function updateQty(id, d) {
       const p = state.catalog.find(x => x.id === id); if (!p) return;
       if (d > 0) {
         if (p.globalDisabled || p.stock <= 0) return toast("Item is out of stock.");
-        if ((cart[id] || 0) + d > p.stock) return toast(`Only ${p.stock} left in stock.`);
+        if ((cart[id] || 0) + d > p.stock) return toast(`Only ${p.stock} left.`);
         if (totalMl() + p.ml > LIMIT_ML) return toast("Exceeds Tripura's 4.435L limit.");
       }
       const n = (cart[id] || 0) + d;
@@ -1291,52 +1313,41 @@
       renderCustomer();
       if (cartModal.style.display === "flex") renderCartModal();
     }
-
     function changeCups(d) { cupsQty = Math.max(0, cupsQty + d); renderCartModal(); }
-    function selectShop(id) { if (id !== selectedShopId && Object.keys(cart).length) { cart = {}; appliedOfferCode = ""; toast("Bag cleared for new store."); } selectedShopId = id; renderCustomer(); }
+    function selectShop(id) { if (id !== selectedShopId && Object.keys(cart).length) { cart = {}; appliedOfferCode = ""; toast("Cart cleared for new store."); } selectedShopId = id; renderCustomer(); }
     function openCartModal() { promoInput.value = appliedOfferCode; renderCartModal(); cartModal.style.display = "flex"; }
 
     function findValidCoupon(code) {
       const c = code.toUpperCase();
       return state.offers.find(x => x.shopId === selectedShopId && x.active && x.code.toUpperCase() === c)
-          || state.coupons.find(x => x.active && x.code.toUpperCase() === c)
-          || null;
+          || state.coupons.find(x => x.active && x.code.toUpperCase() === c) || null;
     }
-
     function applyPromoCode() {
       const code = promoInput.value.trim().toUpperCase();
       if (!code) { appliedOfferCode = ""; renderCartModal(); return; }
       const cp = findValidCoupon(code);
-      if (!cp) return toast("Invalid or expired coupon code.");
-      appliedOfferCode = cp.code.toUpperCase();
-      renderCartModal(); toast(`Coupon ${appliedOfferCode} applied!`);
+      if (!cp) return toast("Invalid or expired coupon.");
+      appliedOfferCode = cp.code.toUpperCase(); renderCartModal(); toast(`Coupon ${appliedOfferCode} applied!`);
     }
-
     function calcDiscount(sub) {
       if (!appliedOfferCode) return 0;
       const cp = findValidCoupon(appliedOfferCode);
       if (!cp || sub < Number(cp.minOrder || 0)) return 0;
       return cp.type === "pct" ? Math.round(sub * (Number(cp.val) / 100)) : Math.min(sub, Number(cp.val));
     }
-
     function canModifyOrder(o) {
       if (!o || ["delivered", "rejected", "cancelled"].includes(o.status)) return false;
       return ["pending", "searching_rider"].includes(o.status) || (o.placedAtMs && (Date.now() - o.placedAtMs < 60000));
     }
-
     async function cancelCustomerOrder(id) {
       const o = state.orders.find(x => x.id === id);
       if (!o || !canModifyOrder(o)) return toast("Order can no longer be cancelled.");
       o.status = "cancelled";
       o.items.forEach(i => { const p = state.catalog.find(x => x.id === i.id); if (p) p.stock += i.qty; });
-      if (o.walletUsed > 0) {
-        state.creditNotes.unshift({ id: "CN-REF-" + Math.floor(1000 + Math.random() * 9000), phone: o.customerPhone, orderId: o.id, amt: o.walletUsed, reason: "Wallet refund for cancelled order", date: new Date().toLocaleDateString() });
-      }
+      if (o.walletUsed > 0) state.creditNotes.unshift({ id: "CN-REF-" + Math.floor(1000 + Math.random() * 9000), phone: o.customerPhone, orderId: o.id, amt: o.walletUsed, reason: "Wallet refund for cancelled order", date: new Date().toLocaleDateString() });
       await saveState(); toast(`Order ${o.id} cancelled.`);
     }
-
     function openAddMoreModal(id) { activeModifyOrderId = id; renderAddMoreModal(); addMoreModal.style.display = "flex"; }
-
     function renderAddMoreModal() {
       const o = state.orders.find(x => x.id === activeModifyOrderId);
       if (!o || !canModifyOrder(o)) { closeModal("addMoreModal"); return; }
@@ -1347,22 +1358,16 @@
           <button class="btn-add" onclick="addItemToActiveOrder('${o.id}','${p.id}')">+ ADD</button>
         </div>`).join("");
     }
-
     async function addItemToActiveOrder(orderId, prodId) {
-      const o = state.orders.find(x => x.id === orderId);
-      const p = state.catalog.find(x => x.id === prodId);
+      const o = state.orders.find(x => x.id === orderId), p = state.catalog.find(x => x.id === prodId);
       if (!o || !p || !canModifyOrder(o)) return toast("Cannot modify order now.");
       if (p.stock <= 0 || p.globalDisabled) return toast("Out of stock.");
-      if (o.totalMl + p.ml > LIMIT_ML) return toast("Exceeds Tripura's 4.435L limit.");
+      if (o.totalMl + p.ml > LIMIT_ML) return toast("Exceeds 4.435L limit.");
       if (o.total + p.price > Number(state.settings.maxCodLimit)) return toast(`Exceeds ₹${state.settings.maxCodLimit} COD limit.`);
-
       const existing = o.items.find(i => i.id === p.id);
-      if (existing) existing.qty += 1;
-      else o.items.push({ id: p.id, name: p.name, size: p.size, ml: p.ml, price: p.price, qty: 1 });
-      p.stock = Math.max(0, p.stock - 1);
-      o.total += p.price; o.totalMl += p.ml;
-      await saveState(); renderAddMoreModal();
-      toast(`Added ${p.name} to ${o.id} (New total: ₹${o.total})`);
+      if (existing) existing.qty += 1; else o.items.push({ id: p.id, name: p.name, size: p.size, ml: p.ml, price: p.price, qty: 1 });
+      p.stock = Math.max(0, p.stock - 1); o.total += p.price; o.totalMl += p.ml;
+      await saveState(); renderAddMoreModal(); toast(`Added ${p.name} to ${o.id}`);
     }
 
     function bottleSVG(color) {
@@ -1377,606 +1382,9 @@
 
     function renderCustomer() {
       const s = state.settings;
-      document.documentElement.style.setProperty("--accent", s.accentColor || "#C6F627");
-      uiBrand.textContent = s.brand; uiEta.textContent = s.eta; uiTagline.textContent = s.tagline;
+      document.documentElement.style.setProperty("--accent", s.accentColor || "#FFD000");
+      uiEta.textContent = s.eta; uiTagline.textContent = s.tagline;
       promoBanner.style.display = s.announcement ? "block" : "none";
       promoBanner.textContent = s.announcement || "";
-      dryDayBanner.style.display = s.dryDay ? "block" : "none";
 
-      const surges = activeSurges();
-      if (surges.length) {
-        surgeStrip.style.display = "block";
-        surgeStrip.textContent = "Active Surcharges: " + surges.map(x => `${x.label} (+₹${x.amt})`).join(" • ");
-      } else { surgeStrip.style.display = "none"; }
-
-      const u = getUser();
-      profileBtn.textContent = u ? `${u.name.split(" ")[0]} • ₹${getCustomerWallet(u.phone)}` : "My Account";
-      profileBtn.className = u ? "id-pill ok" : "id-pill";
-
-      if (!state.shops.some(x => x.id === selectedShopId) && state.shops.length) selectedShopId = state.shops[0].id;
-      shopCountLbl.textContent = `${state.shops.length} Stores`;
-      shopChips.innerHTML = state.shops.map(sh => `
-        <button class="shop-chip ${sh.id === selectedShopId ? "active" : ""} ${!sh.open ? "closed" : ""}" onclick="selectShop('${sh.id}')">
-          <div class="s-name">${sh.name}</div>
-          <div class="s-meta">${sh.open ? sh.area : "Currently Closed"}</div>
-        </button>`).join("");
-
-      const allOffers = [
-        ...state.offers.filter(o => o.shopId === selectedShopId && o.active),
-        ...state.coupons.filter(c => c.active)
-      ];
-      if (allOffers.length) {
-        shopOffersStrip.style.display = "flex";
-        shopOffersStrip.innerHTML = allOffers.map(o => `<div class="offer-pill" onclick="appliedOfferCode='${o.code}';toast('Code ${o.code} ready in bag!')">${o.title} • <strong>${o.code}</strong></div>`).join("");
-      } else { shopOffersStrip.style.display = "none"; }
-
-      const ml = totalMl();
-      mlText.textContent = `${ml} / ${LIMIT_ML} ml`;
-      mlFill.style.width = `${Math.min(100, (ml / LIMIT_ML) * 100)}%`;
-      mlFill.className = ml > 3500 ? "meter-fill warn" : "meter-fill";
-
-      const cats = ["All", "Whisky", "Beer", "Rum", "Vodka", "Mixers"];
-      catPills.innerHTML = cats.map(c => `<button class="cat-pill ${selectedCat === c ? "active" : ""}" onclick="selectedCat='${c}';renderCustomer()">${c}</button>`).join("");
-
-      const q = searchInput.value.trim().toLowerCase();
-      const items = state.catalog.filter(p => p.shopId === selectedShopId && (selectedCat === "All" || p.cat === selectedCat) && (!q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
-
-      prodGrid.innerHTML = items.length === 0
-        ? `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;">No products found in this store.</div>`
-        : items.map(p => {
-          const qty = cart[p.id] || 0;
-          const oos = p.globalDisabled || p.stock <= 0;
-          const [bg, fg] = CAT_COLORS[p.cat] || ["#20202A", "#A1A1AA"];
-          return `
-            <div class="p-card ${oos ? "oos" : ""}">
-              <div class="p-art" style="background:${bg};">
-                <span class="p-vol">${p.size}</span>
-                <span class="p-cat-tag">${p.cat}</span>
-                ${!oos && p.stock <= 4 ? `<span class="p-low">Only ${p.stock} left</span>` : ""}
-                ${bottleSVG(fg)}
-              </div>
-              <div class="p-body">
-                <div class="p-name">${p.name}</div>
-                <div class="p-foot">
-                  <div><span class="p-price">₹${p.price}</span>${p.mrp > p.price ? `<span class="p-mrp">₹${p.mrp}</span>` : ""}</div>
-                  ${oos ? `<span class="btn-oos">OUT OF STOCK</span>` : (qty === 0
-                    ? `<button class="btn-add" onclick="updateQty('${p.id}',1)">ADD</button>`
-                    : `<div class="stepper"><button onclick="updateQty('${p.id}',-1)">-</button><span>${qty}</span><button onclick="updateQty('${p.id}',1)">+</button></div>`)}
-                </div>
-              </div>
-            </div>`;
-        }).join("");
-
-      const count = Object.values(cart).reduce((a, b) => a + b, 0);
-      const sub = Object.entries(cart).reduce((sum, [id, qt]) => { const p = state.catalog.find(x => x.id === id); return sum + (p ? p.price * qt : 0); }, 0);
-      cartFloat.style.display = (count > 0 && !s.dryDay) ? "flex" : "none";
-      cfItems.textContent = `${count} Item${count > 1 ? "s" : ""} • ₹${sub}`;
-
-      const ord = u ? state.orders.find(o => o.customerPhone === u.phone) : null;
-      if (!ord) { activeOrderCard.style.display = "none"; return; }
-      const idx = { pending: 0, searching_rider: 1, rider_assigned: 2, picked_up: 3, delivered: 4 }[ord.status] ?? -1;
-      const modifiable = canModifyOrder(ord);
-      const isClosed = ["rejected", "cancelled"].includes(ord.status);
-
-      activeOrderCard.style.display = "block";
-      activeOrderCard.innerHTML = `
-        <div class="sec-title" style="margin-bottom:4px;">
-          <span>Live Order ${ord.id}</span>
-          <span class="badge ${isClosed ? "err" : "ok"}">${ord.status.replace("_", " ")}</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div style="font-size:13px;font-weight:800;">${ord.shopName} • ₹${ord.total} (COD)</div>
-          <button class="btn btn-sm" onclick="openInvoiceModal('${ord.id}')">A4 Bill</button>
-        </div>
-        ${ord.status === "searching_rider" ? `<div style="font-size:12px;color:var(--amber);font-weight:700;margin-top:4px;">Finding closest rider near ${ord.shopName}...</div>` : ""}
-        ${ord.riderName ? `<div style="font-size:12px;color:var(--muted);margin-top:3px;">Rider: <strong style="color:#FFF;">${ord.riderName}</strong> (${ord.riderBike}) ${ord.idCheckedAtDoor ? "• <span style='color:var(--accent);font-weight:800;'>21+ ID Verified</span>" : ""}</div>` : ""}
-        ${!isClosed ? `
-          <div class="steps">
-            <div class="step ${idx >= 0 ? "done" : ""}">Placed</div>
-            <div class="step ${idx >= 1 ? "done" : ""}">Finding</div>
-            <div class="step ${idx >= 2 ? "done" : ""}">Assigned</div>
-            <div class="step ${idx >= 3 ? "done" : ""}">On Way</div>
-            <div class="step ${idx >= 4 ? "done" : ""}">Done</div>
-          </div>
-          ${modifiable ? `
-            <div style="display:flex;gap:8px;margin-top:10px;">
-              <button class="btn btn-sm btn-green" style="flex:1;" onclick="openAddMoreModal('${ord.id}')">+ Add Items</button>
-              <button class="btn btn-sm btn-red" style="flex:1;" onclick="cancelCustomerOrder('${ord.id}')">Cancel Order</button>
-            </div>` : ""}
-          ${ord.status !== "delivered" ? `<div class="otp-strip"><span>Show original <strong>${ord.idType}</strong> & share OTP</span><strong style="font-size:16px;letter-spacing:2px;color:var(--accent);">${ord.otp}</strong></div>` : ""}
-        ` : `<div style="font-size:12px;color:var(--red);margin-top:6px;">Order was ${ord.status}.</div>`}`;
-    }
-
-    function renderCartModal() {
-      const s = state.settings, first = isFirstOrder(), u = getUser();
-      cmCupsSub.textContent = `Market rate add-on — ₹${s.cupsPrice}`;
-      cmCupsQty.textContent = cupsQty;
-      cmChaknaBadge.textContent = first ? "FREE 1st" : `₹${s.chaknaPrice}`;
-      cmChaknaSub.textContent = first ? "Complimentary on your first order" : "Standard snack add-on";
-
-      const entries = Object.entries(cart);
-      cartItemsList.innerHTML = entries.map(([id, qt]) => {
-        const p = state.catalog.find(x => x.id === id);
-        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px;">
-          <div><strong>${p.name}</strong> <span style="color:var(--muted);">(${p.size})</span></div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <span style="font-weight:800;">₹${p.price * qt}</span>
-            <div class="stepper"><button onclick="updateQty('${p.id}',-1)">-</button><span>${qt}</span><button onclick="updateQty('${p.id}',1)">+</button></div>
-          </div>
-        </div>`;
-      }).join("");
-
-      const sub = entries.reduce((sum, [id, qt]) => { const p = state.catalog.find(x => x.id === id); return sum + (p ? p.price * qt : 0); }, 0);
-      const add = (cupsQty * Number(s.cupsPrice)) + (chaknaToggle.checked ? (first ? 0 : Number(s.chaknaPrice)) : 0);
-      const disc = calcDiscount(sub);
-      bDiscRow.style.display = disc > 0 ? "flex" : "none";
-      bDisc.textContent = `-₹${disc}`;
-
-      const surges = activeSurges();
-      const surgeTotal = surges.reduce((a, x) => a + x.amt, 0);
-      bSurgeRows.innerHTML = surges.map(x => `<div class="bill-row" style="color:var(--amber);font-weight:600;"><span>${x.label}</span><span>+₹${x.amt}</span></div>`).join("");
-
-      const preWallet = sub > 0 ? Math.max(0, sub - disc) + add + Number(s.deliveryFee) + Number(s.platformFee) + surgeTotal : 0;
-      const wBal = u ? getCustomerWallet(u.phone) : 0;
-      walletUseRow.style.display = wBal > 0 ? "flex" : "none";
-      cmWalletAvail.textContent = `₹${wBal}`;
-      const walUsed = (wBal > 0 && useWalletToggle.checked) ? Math.min(wBal, preWallet) : 0;
-      bWalRow.style.display = walUsed > 0 ? "flex" : "none";
-      bWal.textContent = `-₹${walUsed}`;
-
-      const tot = Math.max(0, preWallet - walUsed);
-      bSub.textContent = `₹${sub}`; bAdd.textContent = `₹${add}`; bDel.textContent = `₹${s.deliveryFee}`; bPlat.textContent = `₹${s.platformFee}`; bTotal.textContent = `₹${tot}`;
-      codCapNote.textContent = `Available up to ₹${s.maxCodLimit}`;
-      onlineCapNote.textContent = `Coming soon (limit ₹${s.maxOnlineLimit})`;
-
-      const overCod = tot > Number(s.maxCodLimit);
-      codWarn.style.display = overCod ? "block" : "none";
-      codWarn.textContent = `COD is only allowed up to ₹${s.maxCodLimit}. Reduce bag by ₹${tot - Number(s.maxCodLimit)} to place order.`;
-      placeOrderBtn.disabled = sub === 0 || overCod || s.dryDay;
-      placeOrderBtn.textContent = u ? "Place COD Order" : "Sign In / Sign Up to Order";
-    }
-
-    async function placeOrder() {
-      const u = getUser();
-      if (!u) { closeModal("cartModal"); toast("Sign In or Sign Up to place orders."); return openAccountModal(); }
-      const s = state.settings;
-      if (s.dryDay) return toast("Dry Day Lock is active.");
-      const shop = state.shops.find(x => x.id === selectedShopId);
-      if (!shop || !shop.open) return toast("Selected store is closed.");
-
-      const items = Object.entries(cart).map(([id, qty]) => { const p = state.catalog.find(x => x.id === id); return { id, name: p.name, size: p.size, ml: p.ml, price: p.price, qty }; });
-      if (!items.length) return toast("Bag is empty.");
-
-      const first = isFirstOrder();
-      const sub = items.reduce((a, i) => a + i.price * i.qty, 0);
-      const add = (cupsQty * Number(s.cupsPrice)) + (chaknaToggle.checked ? (first ? 0 : Number(s.chaknaPrice)) : 0);
-      const disc = calcDiscount(sub);
-      const surgeTotal = activeSurges().reduce((a, x) => a + x.amt, 0);
-      const preWallet = Math.max(0, sub - disc) + add + Number(s.deliveryFee) + Number(s.platformFee) + surgeTotal;
-      const wBal = getCustomerWallet(u.phone);
-      const walUsed = (wBal > 0 && useWalletToggle.checked) ? Math.min(wBal, preWallet) : 0;
-      const total = Math.max(0, preWallet - walUsed);
-
-      if (total > Number(s.maxCodLimit)) return toast(`COD limit is ₹${s.maxCodLimit}.`);
-      items.forEach(i => { const p = state.catalog.find(x => x.id === i.id); if (p) p.stock = Math.max(0, p.stock - i.qty); });
-
-      const newId = "TRP-" + Math.floor(1000 + Math.random() * 9000);
-      if (walUsed > 0) {
-        state.creditNotes.unshift({ id: "CN-USE-" + Math.floor(1000 + Math.random() * 9000), phone: u.phone, orderId: newId, amt: -walUsed, reason: "Redeemed on order " + newId, date: new Date().toLocaleDateString() });
-      }
-
-      state.orders.unshift({
-        id: newId, otp: String(Math.floor(1000 + Math.random() * 9000)),
-        shopId: shop.id, shopName: shop.name,
-        customerName: u.name, customerPhone: u.phone, customerAddr: u.addr, idType: u.idType,
-        items, cupsQty, chaknaFree: chaknaToggle.checked && first, chaknaPaid: chaknaToggle.checked && !first,
-        discount: disc, promoCode: disc > 0 ? appliedOfferCode : "", walletUsed: walUsed,
-        totalMl: totalMl(), total, paymentMode: "COD",
-        status: "pending", invoiceNo: null, riderName: null, riderBike: null, idCheckedAtDoor: false,
-        placedAtMs: Date.now(),
-        createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      });
-      cart = {}; cupsQty = 0; appliedOfferCode = ""; useWalletToggle.checked = false; closeModal("cartModal");
-
-      animSub.textContent = `${newId} sent to ${shop.name} • ₹${total} COD`;
-      orderAnimOverlay.style.display = "flex";
-      await saveState();
-      setTimeout(() => { orderAnimOverlay.style.display = "none"; }, 1800);
-    }
-
-    /* ---------- STORE PORTAL ---------- */
-    function renderStore() {
-      const prevSel = authStoreSel.value;
-      authStoreSel.innerHTML = state.shops.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
-      if (prevSel && state.shops.some(s => s.id === prevSel)) authStoreSel.value = prevSel;
-
-      const unlocked = activeStoreSession && state.shops.some(s => s.id === activeStoreSession);
-      storeAuth.style.display = unlocked ? "none" : "flex";
-      storeApp.style.display = unlocked ? "block" : "none";
-      if (!unlocked) return;
-
-      const shop = state.shops.find(s => s.id === activeStoreSession);
-      storeNameHead.textContent = shop.name;
-      storeLicSub.textContent = `${shop.area} • License: ${shop.license}`;
-      storeOpenBtn.textContent = shop.open ? "OPEN" : "CLOSED";
-      storeOpenBtn.className = shop.open ? "btn btn-sm btn-green" : "btn btn-sm btn-red";
-
-      const list = state.orders.filter(o => o.shopId === shop.id);
-      const pend = list.filter(o => o.status === "pending");
-      const act = list.filter(o => ["searching_rider", "rider_assigned", "picked_up"].includes(o.status));
-      const rev = list.filter(o => o.status === "delivered").reduce((a, o) => a + o.total, 0);
-
-      stKpiPend.textContent = pend.length; stKpiAct.textContent = act.length; stKpiRev.textContent = `₹${rev}`;
-
-      stPendingList.innerHTML = pend.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No incoming orders.</div>` : pend.map(o => `
-        <div class="order-item">
-          <div style="display:flex;justify-content:space-between;"><strong>${o.id} • ₹${o.total} (COD)</strong><span class="badge">${o.totalMl} ml</span></div>
-          <div style="font-size:12px;color:var(--muted);margin:4px 0;">${o.customerName} (${o.customerPhone}) • ${o.customerAddr}</div>
-          <div style="font-size:12px;line-height:1.45;">${o.items.map(i => `${i.qty}× ${i.name} (${i.size})`).join("<br>")}</div>
-          <div style="display:flex;gap:8px;margin-top:10px;">
-            <button class="btn btn-green btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','searching_rider')">Accept & Find Rider</button>
-            <button class="btn btn-red btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','rejected')">Decline</button>
-          </div>
-        </div>`).join("");
-
-      stActiveList.innerHTML = act.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No active deliveries.</div>` : act.map(o => `
-        <div class="order-item">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <strong>${o.id} (${o.invoiceNo})</strong>
-            <select onchange="setOrderStatus('${o.id}', this.value)" style="padding:4px 7px;border-radius:7px;border:1px solid var(--line);font-size:12px;font-weight:700;background:var(--card);color:#FFF;">
-              ${["searching_rider","rider_assigned","picked_up","delivered"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st.replace("_"," ").toUpperCase()}</option>`).join("")}
-            </select>
-          </div>
-          <div style="font-size:12px;color:var(--muted);margin-top:5px;">${o.riderName ? `Rider: <strong style="color:#FFF;">${o.riderName}</strong> (${o.riderBike})` : "Broadcasted to nearest riders..."}</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-            <span style="font-size:12px;color:var(--muted);">₹${o.total} ${o.idCheckedAtDoor ? "• <strong style='color:var(--accent);'>ID Verified</strong>" : ""}</span>
-            <button class="btn btn-sm btn-dark" onclick="openInvoiceModal('${o.id}')">A4 Bill</button>
-          </div>
-        </div>`).join("");
-
-      stHistoryList.innerHTML = list.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No orders recorded yet.</div>` : list.map(o => `
-        <div class="order-item">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <div><strong>${o.id}</strong> ${o.invoiceNo ? `• ${o.invoiceNo}` : ""}<div style="font-size:11px;color:var(--muted);margin-top:2px;">${o.customerName} (${o.customerPhone}) • ${o.createdAt} • ${o.totalMl} ml</div></div>
-            <span class="badge ${["rejected","cancelled"].includes(o.status) ? "err" : "ok"}">${o.status.replace("_", " ")}</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
-            <strong>Total: ₹${o.total}</strong>
-            <button class="btn btn-sm btn-dark" onclick="openInvoiceModal('${o.id}')">Open Details & A4 Bill</button>
-          </div>
-        </div>`).join("");
-
-      const myProds = state.catalog.filter(p => p.shopId === shop.id);
-      stStockList.innerHTML = myProds.map(p => `
-        <div class="order-item">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <div><strong>${p.name}</strong> <span class="badge">${p.cat}</span><div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price} (MRP ₹${p.mrp})</div></div>
-            <div style="display:flex;gap:5px;">
-              <button class="btn btn-sm" onclick="editStoreProduct('${p.id}')">Edit</button>
-              <button class="btn btn-sm btn-red" onclick="deleteProduct('${p.id}')">Del</button>
-            </div>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-            <div style="display:flex;align-items:center;gap:6px;font-size:12px;">
-              <span>Stock:</span>
-              <button class="btn btn-sm" onclick="adjustStock('${p.id}',-1)">-</button>
-              <strong style="min-width:22px;text-align:center;">${p.stock}</strong>
-              <button class="btn btn-sm" onclick="adjustStock('${p.id}',1)">+</button>
-            </div>
-            <button class="btn btn-sm ${p.stock === 0 ? "btn-red" : "btn-amber"}" onclick="toggleStoreOOS('${p.id}')">${p.stock === 0 ? "Mark In Stock" : "Mark Out of Stock"}</button>
-          </div>
-        </div>`).join("");
-
-      const myOffers = state.offers.filter(o => o.shopId === shop.id);
-      stOffersList.innerHTML = myOffers.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No offers created yet.</div>` : myOffers.map(o => `
-        <div class="order-item">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div><strong>${o.title}</strong> <span class="badge ok">${o.code}</span><div style="font-size:11px;color:var(--muted);margin-top:2px;">${o.type === "pct" ? o.val + "% Off" : "₹" + o.val + " Off"} • Min Order ₹${o.minOrder}</div></div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-sm ${o.active ? "btn-green" : ""}" onclick="toggleOfferActive('${o.id}')">${o.active ? "ON" : "OFF"}</button>
-              <button class="btn btn-sm btn-red" onclick="deleteOffer('${o.id}')">Del</button>
-            </div>
-          </div>
-        </div>`).join("");
-    }
-
-    function editStoreProduct(id) {
-      const p = state.catalog.find(x => x.id === id); if (!p) return;
-      stEditProdId.value = p.id; stPCat.value = p.cat; stPName.value = p.name;
-      stPSize.value = p.size; stPMl.value = p.ml; stPPrice.value = p.price; stPMrp.value = p.mrp; stPStock.value = p.stock;
-      stProdFormTitle.textContent = "Edit Product"; stCancelEditBtn.style.display = "inline-flex";
-    }
-    function resetStoreProdForm() {
-      stEditProdId.value = ""; stPName.value = ""; stPPrice.value = ""; stPMrp.value = ""; stPStock.value = 15;
-      stProdFormTitle.textContent = "Add New Product"; stCancelEditBtn.style.display = "none";
-    }
-    async function saveStoreProduct() {
-      if (!stPName.value.trim() || !stPPrice.value) return toast("Enter name & price.");
-      const id = stEditProdId.value;
-      if (id) {
-        const p = state.catalog.find(x => x.id === id);
-        if (p) { p.cat = stPCat.value; p.name = stPName.value.trim(); p.size = stPSize.value.trim() || "750 ml"; p.ml = Number(stPMl.value) || 0; p.price = Number(stPPrice.value); p.mrp = Number(stPMrp.value) || p.price; p.stock = Number(stPStock.value) || 0; }
-        toast("Product updated.");
-      } else {
-        state.catalog.push({ id: "p_" + Date.now(), shopId: activeStoreSession, cat: stPCat.value, name: stPName.value.trim(), size: stPSize.value.trim() || "750 ml", ml: Number(stPMl.value) || 0, price: Number(stPPrice.value), mrp: Number(stPMrp.value) || Number(stPPrice.value), stock: Number(stPStock.value) || 10, globalDisabled: false });
-        toast("Product added.");
-      }
-      resetStoreProdForm(); await saveState();
-    }
-    async function toggleStoreOOS(id) { const p = state.catalog.find(x => x.id === id); if (!p) return; p.stock = p.stock === 0 ? 10 : 0; await saveState(); }
-    async function addStoreOffer() {
-      if (!ofTitle.value.trim() || !ofCode.value.trim() || !ofVal.value) return toast("Fill offer details.");
-      state.offers.push({ id: "of_" + Date.now(), shopId: activeStoreSession, title: ofTitle.value.trim(), code: ofCode.value.trim().toUpperCase(), type: ofType.value, val: Number(ofVal.value), minOrder: Number(ofMin.value) || 0, active: true });
-      ofTitle.value = ""; ofCode.value = ""; ofVal.value = ""; await saveState(); toast("Store offer published.");
-    }
-    async function toggleOfferActive(id) { const o = state.offers.find(x => x.id === id); if (!o) return; o.active = !o.active; await saveState(); }
-    async function deleteOffer(id) { state.offers = state.offers.filter(x => x.id !== id); await saveState(); toast("Offer deleted."); }
-    async function toggleCurrentStoreOpen() { const s = state.shops.find(x => x.id === activeStoreSession); if (!s) return; s.open = !s.open; await saveState(); toast(s.open ? "Store opened." : "Store closed."); }
-    async function setOrderStatus(id, status) { const o = state.orders.find(x => x.id === id); if (!o) return; o.status = status; if (status === "searching_rider" && !o.invoiceNo) o.invoiceNo = "INV-TRP-" + Math.floor(1000 + Math.random() * 9000); await saveState(); toast(`Order ${id} → ${status.replace("_", " ")}`); }
-
-    /* ---------- RIDER PORTAL ---------- */
-    function renderRider() {
-      const prevSel = authRiderSel.value;
-      authRiderSel.innerHTML = state.riders.map(r => `<option value="${r.id}">${r.name} (${r.zone})</option>`).join("");
-      if (prevSel && state.riders.some(r => r.id === prevSel)) authRiderSel.value = prevSel;
-
-      const unlocked = activeRiderSession && state.riders.some(r => r.id === activeRiderSession);
-      riderAuth.style.display = unlocked ? "none" : "flex";
-      riderApp.style.display = unlocked ? "block" : "none";
-      if (!unlocked) return;
-
-      const r = state.riders.find(x => x.id === activeRiderSession);
-      riderNameHead.textContent = r.name;
-      riderBikeSub.textContent = `${r.bike} • Zone: ${r.zone}`;
-      const isOnline = r.online !== false;
-      riderDutyBtn.textContent = isOnline ? "ONLINE" : "OFFLINE";
-      riderDutyBtn.className = isOnline ? "btn btn-sm btn-green" : "btn btn-sm btn-red";
-      if (ZONE_COORDS[r.zone]) riderZoneSel.value = r.zone;
-
-      const done = state.orders.filter(o => o.status === "delivered" && o.riderName === r.name);
-      rdDone.textContent = done.length; rdEarn.textContent = `₹${done.length * r.payout}`; rdRate.textContent = `₹${r.payout}`;
-
-      rdHistoryList.innerHTML = done.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No completed deliveries yet.</div>` : done.map(o => `
-        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;">
-          <div><strong>${o.id}</strong> • ${o.shopName}<div style="font-size:11px;color:var(--muted);">${o.customerAddr} • ${o.createdAt}</div></div>
-          <span class="badge ok">+₹${r.payout}</span>
-        </div>`).join("");
-
-      const act = state.orders.find(o => o.riderName === r.name && ["rider_assigned", "picked_up"].includes(o.status));
-      const activeKey = act ? `${act.id}|${act.status}|${act.idCheckedAtDoor}|${act.total}` : "NONE";
-
-      if (activeKey !== lastRiderActiveKey) {
-        lastRiderActiveKey = activeKey;
-        if (act) {
-          rdActiveWrap.style.display = "block";
-          rdActiveBox.innerHTML = `
-            <div style="display:flex;justify-content:space-between;"><strong>${act.id} • ${act.invoiceNo}</strong><span class="badge ok">Collect ₹${act.total} COD</span></div>
-            <div style="font-size:12px;color:var(--muted);margin-top:6px;"><strong>Pickup:</strong> ${act.shopName}</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:3px;"><strong>Drop:</strong> ${act.customerName} (${act.customerPhone}) — ${act.customerAddr}</div>
-            <div style="display:flex;gap:8px;margin-top:10px;">
-              <a href="tel:${act.customerPhone}" class="btn btn-sm" style="flex:1;">Call Customer</a>
-              <a href="https://maps.google.com/?q=${encodeURIComponent(act.customerAddr + ', Agartala')}" target="_blank" class="btn btn-sm btn-violet" style="flex:1;">Open Maps</a>
-            </div>
-            ${act.status === "rider_assigned"
-              ? `<button class="btn btn-green btn-full" style="margin-top:12px;" onclick="setOrderStatus('${act.id}','picked_up')">Confirm Pickup & Original Invoice</button>`
-              : (!act.idCheckedAtDoor
-                ? `<div style="margin-top:12px;padding:12px;background:var(--amber-bg);border:1px solid rgba(251,191,36,0.4);border-radius:10px;font-size:12px;color:var(--amber);">
-                     <strong>Step 1: Doorstep ID Check</strong><br/>Physically verify customer's original <strong>${act.idType}</strong> (Age 21+).
-                   </div>
-                   <button class="btn btn-green btn-full" style="margin-top:10px;" onclick="markIdVerified('${act.id}')">Mark 21+ ID Verified</button>`
-                : `<div style="margin-top:12px;padding:10px 12px;background:rgba(198,246,39,0.12);border:1px solid var(--accent);border-radius:10px;font-size:12px;color:var(--accent);font-weight:800;">
-                     ✓ 21+ ID Verified (${act.idType}) — Step 2: Enter OTP
-                   </div>
-                   <input id="rdOtpIn" type="tel" inputmode="numeric" maxlength="4" placeholder="Enter 4-Digit Customer OTP" style="width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;margin-top:8px;font-weight:800;letter-spacing:3px;background:var(--bg-2);color:#FFF;" />
-                   <button class="btn btn-green btn-full" style="margin-top:10px;" onclick="completeDelivery('${act.id}')">Verify OTP & Mark Delivered</button>`)}`;
-        } else { rdActiveWrap.style.display = "none"; rdActiveBox.innerHTML = ""; }
-      }
-
-      if (!isOnline) {
-        rdAvailList.innerHTML = `<div style="font-size:12px;color:var(--red);font-weight:700;">You are Offline. Tap ONLINE in the header to receive pickups.</div>`;
-        return;
-      }
-
-      const avail = state.orders.filter(o => o.status === "searching_rider").map(o => {
-        const sh = state.shops.find(x => x.id === o.shopId) || { lat: 23.83, lng: 91.28 };
-        const d = distKm(r.lat, r.lng, sh.lat, sh.lng);
-        const allDists = state.riders.map(x => distKm(x.lat, x.lng, sh.lat, sh.lng));
-        const isClosest = d === Math.min(...allDists);
-        return { o, d, isClosest };
-      }).sort((a, b) => a.d - b.d);
-
-      rdAvailList.innerHTML = avail.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No pickups searching for riders right now.</div>` : avail.map(({ o, d, isClosest }) => `
-        <div class="order-item" style="${isClosest ? "border-color:var(--accent);" : ""}">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>${o.shopName}</strong>
-            <span class="badge ${isClosest ? "ok" : ""}">${d} km away ${isClosest ? "• CLOSEST" : ""}</span>
-          </div>
-          <div style="font-size:12px;color:var(--muted);margin:4px 0;">${o.id} (${o.invoiceNo}) • Earn ₹${r.payout} • Drop: ${o.customerAddr}</div>
-          <button class="btn btn-green btn-sm btn-full" style="margin-top:8px;" ${act ? "disabled" : ""} onclick="claimOrder('${o.id}')">Accept Delivery</button>
-        </div>`).join("");
-    }
-
-    async function toggleRiderDuty() { const r = state.riders.find(x => x.id === activeRiderSession); if (!r) return; r.online = r.online === false ? true : false; await saveState(); }
-    async function updateRiderZone(z) { const r = state.riders.find(x => x.id === activeRiderSession); if (!r) return; r.zone = z; if (ZONE_COORDS[z]) { r.lat = ZONE_COORDS[z][0]; r.lng = ZONE_COORDS[z][1]; } await saveState(); toast(`Zone updated to ${z}`); }
-    async function claimOrder(id) { const r = state.riders.find(x => x.id === activeRiderSession); const o = state.orders.find(x => x.id === id); if (!r || !o) return; o.status = "rider_assigned"; o.riderName = r.name; o.riderBike = r.bike; await saveState(); toast(`Assigned ${o.id} to ${r.name}`); }
-    async function markIdVerified(id) { const o = state.orders.find(x => x.id === id); if (!o) return; o.idCheckedAtDoor = true; await saveState(); toast("21+ ID Verified! Enter OTP."); }
-    async function completeDelivery(id) { const o = state.orders.find(x => x.id === id); if (!o || !o.idCheckedAtDoor) return toast("Verify 21+ ID first."); if (document.getElementById("rdOtpIn").value.trim() !== o.otp) return toast("Invalid 4-digit OTP."); o.status = "delivered"; await saveState(); toast("Delivery completed!"); }
-
-    /* ---------- SUPER ADMIN PORTAL ---------- */
-    function populateAdminSettings(force) {
-      if (!force && document.activeElement && document.activeElement.closest("#atab-settings")) return;
-      const s = state.settings;
-      setBrand.value = s.brand; setEta.value = s.eta; setTag.value = s.tagline;
-      setAccent.value = s.accentColor || "#C6F627"; setBanner.value = s.announcement || "";
-      setRainOn.checked = s.rainOn; setRainAmt.value = s.rainAmt;
-      setNightOn.checked = s.nightOn; setNightAmt.value = s.nightAmt;
-      setCustomOn.checked = s.customOn; setCustomLbl.value = s.customLbl; setCustomAmt.value = s.customAmt;
-      setMaxCod.value = s.maxCodLimit; setMaxOnline.value = s.maxOnlineLimit;
-      setDelFee.value = s.deliveryFee; setPlatFee.value = s.platformFee;
-      setCups.value = s.cupsPrice; setChakna.value = s.chaknaPrice;
-      setSupPhone.value = s.supportPhone; setSupEmail.value = s.supportEmail;
-      setStorePin.value = s.storePin; setRiderPin.value = s.riderPin; setAdminPin.value = s.adminPin;
-      setFbUrl.value = getFbUrl();
-    }
-
-    function populateAdminPolicies(force) {
-      if (!force && document.activeElement && document.activeElement.closest("#atab-policies")) return;
-      polReturn.value = state.policies.returnPolicy;
-      polRefund.value = state.policies.refundPolicy;
-      polTerms.value = state.policies.termsPolicy;
-    }
-
-    function renderAdmin() {
-      adminAuth.style.display = activeAdminSession ? "none" : "flex";
-      adminApp.style.display = activeAdminSession ? "block" : "none";
-      if (!activeAdminSession) return;
-
-      const s = state.settings;
-      adminDryBtn.textContent = s.dryDay ? "Dry Day: ON" : "Dry Day: OFF";
-      adminDryBtn.className = s.dryDay ? "btn btn-sm btn-red" : "btn btn-sm";
-
-      admOrdersList.innerHTML = state.orders.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No orders on platform yet.</div>` : state.orders.map(o => `
-        <div class="order-item">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong>${o.id} • ${o.shopName} • ₹${o.total}</strong>
-            <div style="display:flex;gap:6px;align-items:center;">
-              <button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button>
-              <select onchange="setOrderStatus('${o.id}', this.value)" style="padding:5px 8px;border-radius:7px;border:1px solid var(--line);font-size:12px;font-weight:700;background:var(--card);color:#FFF;">
-                ${["pending","searching_rider","rider_assigned","picked_up","delivered","rejected","cancelled"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st.replace("_"," ").toUpperCase()}</option>`).join("")}
-              </select>
-            </div>
-          </div>
-          <div style="font-size:12px;color:var(--muted);margin-top:4px;">${o.customerName} (${o.customerPhone}) • OTP: <strong style="color:#FFF;">${o.otp}</strong> • Rider: ${o.riderName || "Unassigned"} ${o.idCheckedAtDoor ? "• ID Verified" : ""}</div>
-        </div>`).join("");
-
-      admCouponsList.innerHTML = state.coupons.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No global coupons yet.</div>` : state.coupons.map(c => `
-        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div><strong>${c.code}</strong> <span class="badge vio">${c.type === "pct" ? c.val + "% OFF" : "₹" + c.val + " OFF"}</span><div style="font-size:11px;color:var(--muted);margin-top:2px;">${c.title} • Min ₹${c.minOrder}</div></div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn btn-sm ${c.active ? "btn-green" : ""}" onclick="toggleGlobalCoupon('${c.id}')">${c.active ? "ON" : "OFF"}</button>
-            <button class="btn btn-sm btn-red" onclick="deleteGlobalCoupon('${c.id}')">Del</button>
-          </div>
-        </div>`).join("");
-
-      admCreditsList.innerHTML = state.creditNotes.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No credit notes issued yet.</div>` : state.creditNotes.map(c => `
-        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div><strong>${c.id}</strong> • ${c.phone} ${c.orderId ? `(${c.orderId})` : ""}<div style="font-size:11px;color:var(--muted);margin-top:2px;">${c.reason} • ${c.date}</div></div>
-          <span class="badge ${c.amt >= 0 ? "ok" : "err"}">${c.amt >= 0 ? "+₹" + c.amt : "-₹" + Math.abs(c.amt)}</span>
-        </div>`).join("");
-
-      const curF = admStockFilter.value || "all";
-      admStockFilter.innerHTML = `<option value="all">All Stores (Global View)</option>` + state.shops.map(sh => `<option value="${sh.id}">${sh.name}</option>`).join("");
-      admStockFilter.value = curF;
-      npShop.innerHTML = state.shops.map(sh => `<option value="${sh.id}">${sh.name}</option>`).join("");
-
-      const filteredProds = curF === "all" ? state.catalog : state.catalog.filter(p => p.shopId === curF);
-      admProdList.innerHTML = filteredProds.map(p => {
-        const sh = state.shops.find(x => x.id === p.shopId)?.name || "Store";
-        return `<div class="order-item">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <div><strong>${p.name}</strong> <span class="badge">${p.cat}</span><div style="font-size:11px;color:var(--muted);">${sh} • ${p.size} • ₹${p.price}</div></div>
-            <button class="btn btn-sm btn-red" onclick="deleteProduct('${p.id}')">Del</button>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px;flex-wrap:wrap;">
-            <div style="display:flex;align-items:center;gap:6px;font-size:12px;">
-              <span>Stock:</span>
-              <button class="btn btn-sm" onclick="adjustStock('${p.id}',-1)">-</button>
-              <strong style="min-width:22px;text-align:center;">${p.stock}</strong>
-              <button class="btn btn-sm" onclick="adjustStock('${p.id}',1)">+</button>
-            </div>
-            <button class="btn btn-sm ${p.globalDisabled ? "btn-red" : "btn-green"}" onclick="toggleGlobalStock('${p.name.replace(/'/g,"\\'")}')">${p.globalDisabled ? "Globally OFF" : "Globally ON"}</button>
-          </div>
-        </div>`;
-      }).join("");
-
-      admShopsList.innerHTML = state.shops.map(sh => `
-        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div><strong>${sh.name}</strong><div style="font-size:11px;color:var(--muted);">${sh.area} • ${sh.license}</div></div>
-          <button class="btn btn-sm btn-red" onclick="deleteShop('${sh.id}')">Remove</button>
-        </div>`).join("");
-
-      admRidersList.innerHTML = state.riders.map(r => `
-        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div><strong>${r.name}</strong> <span class="badge ${r.online !== false ? "ok" : "err"}">${r.online !== false ? "ON" : "OFF"}</span><div style="font-size:11px;color:var(--muted);">${r.bike} • ${r.zone} • ₹${r.payout}/order</div></div>
-          <button class="btn btn-sm btn-red" onclick="deleteRider('${r.id}')">Remove</button>
-        </div>`).join("");
-
-      admCustomersList.innerHTML = state.customers.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No registered customers yet.</div>` : state.customers.map(c => `
-        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div><strong>${c.name}</strong> • ${c.phone}<div style="font-size:11px;color:var(--muted);margin-top:2px;">DOB: ${c.dob} • ID: ${c.idType} • ${c.addr}</div></div>
-          <span class="badge ok">Wallet: ₹${getCustomerWallet(c.phone)}</span>
-        </div>`).join("");
-
-      populateAdminSettings(false);
-      populateAdminPolicies(false);
-    }
-
-    function genRandomCoupon() { cpCode.value = "TRIP" + Math.floor(100 + Math.random() * 899); }
-    async function addGlobalCoupon() {
-      if (!cpCode.value.trim() || !cpVal.value) return toast("Enter coupon code & value.");
-      state.coupons.unshift({ id: "cp_" + Date.now(), code: cpCode.value.trim().toUpperCase(), title: cpTitle.value.trim() || "Special Discount", type: cpType.value, val: Number(cpVal.value), minOrder: Number(cpMin.value) || 0, active: true });
-      cpCode.value = ""; cpTitle.value = ""; cpVal.value = ""; await saveState(); toast("Global coupon published.");
-    }
-    async function toggleGlobalCoupon(id) { const c = state.coupons.find(x => x.id === id); if (!c) return; c.active = !c.active; await saveState(); }
-    async function deleteGlobalCoupon(id) { state.coupons = state.coupons.filter(x => x.id !== id); await saveState(); toast("Coupon deleted."); }
-
-    async function issueCreditNote() {
-      const phone = cnPhone.value.trim(), amt = Number(cnAmt.value);
-      if (!phone || !amt || amt <= 0) return toast("Enter customer phone & valid ₹ amount.");
-      state.creditNotes.unshift({ id: "CN-" + Math.floor(1000 + Math.random() * 9000), phone, orderId: cnOrder.value.trim(), amt, reason: cnReason.value.trim() || "Credit Note Issued", date: new Date().toLocaleDateString() });
-      cnPhone.value = ""; cnOrder.value = ""; cnAmt.value = ""; cnReason.value = "";
-      await saveState(); toast(`₹${amt} Credit Note added to ${phone}'s wallet!`);
-    }
-
-    async function savePolicies() {
-      state.policies.returnPolicy = polReturn.value.trim();
-      state.policies.refundPolicy = polRefund.value.trim();
-      state.policies.termsPolicy = polTerms.value.trim();
-      await saveState(); toast("Policies saved & published.");
-    }
-
-    async function adjustStock(id, d) { const p = state.catalog.find(x => x.id === id); if (!p) return; p.stock = Math.max(0, p.stock + d); await saveState(); }
-    async function toggleGlobalStock(name) { const items = state.catalog.filter(x => x.name === name); const next = !items[0]?.globalDisabled; items.forEach(x => x.globalDisabled = next); await saveState(); toast(`${name} ${next ? "disabled globally" : "enabled globally"}.`); }
-    async function toggleDryDay() { state.settings.dryDay = !state.settings.dryDay; await saveState(); toast("Dry Day updated."); }
-    async function clearAllOrders() { state.orders = []; await saveState(); toast("All orders cleared."); }
-    async function addShop() { if (!nsName.value.trim() || !nsArea.value.trim()) return toast("Enter shop name & area."); state.shops.push({ id: "shop_" + Date.now(), name: nsName.value.trim(), area: nsArea.value.trim(), license: nsLic.value.trim() || "TR/EX/WT/NEW", open: true, lat: Number(nsLat.value) || 23.832, lng: Number(nsLng.value) || 91.286 }); nsName.value = ""; nsArea.value = ""; nsLic.value = ""; await saveState(); toast("Merchant onboarded."); }
-    async function deleteShop(id) { state.shops = state.shops.filter(x => x.id !== id); state.catalog = state.catalog.filter(x => x.shopId !== id); await saveState(); toast("Merchant removed."); }
-    async function addProduct() { if (!npName.value.trim() || !npPrice.value) return toast("Enter product name & price."); state.catalog.push({ id: "p_" + Date.now(), shopId: npShop.value, cat: npCat.value, name: npName.value.trim(), size: npSize.value.trim() || "750 ml", ml: Number(npMl.value) || 0, price: Number(npPrice.value), mrp: Number(npMrp.value) || Number(npPrice.value), stock: Number(npStock.value) || 10, globalDisabled: false }); npName.value = ""; npPrice.value = ""; npMrp.value = ""; await saveState(); toast("Product added."); }
-    async function deleteProduct(id) { state.catalog = state.catalog.filter(x => x.id !== id); await saveState(); toast("Product deleted."); }
-    async function addRider() { if (!nrName.value.trim() || !nrBike.value.trim()) return toast("Enter rider name & bike no."); state.riders.push({ id: "r_" + Date.now(), name: nrName.value.trim(), bike: nrBike.value.trim(), zone: nrZone.value.trim() || "Agartala", payout: Number(nrPay.value) || 40, online: true, lat: Number(nrLat.value) || 23.834, lng: 91.284 }); nrName.value = ""; nrBike.value = ""; nrZone.value = ""; await saveState(); toast("Rider added."); }
-    async function deleteRider(id) { state.riders = state.riders.filter(x => x.id !== id); await saveState(); toast("Rider removed."); }
-
-    async function saveSettings() {
-      const s = state.settings;
-      s.brand = setBrand.value.trim() || "TRIPPPP!"; s.eta = setEta.value.trim() || "DROPPING IN 18 MINS"; s.tagline = setTag.value.trim();
-      s.accentColor = setAccent.value || "#C6F627"; s.announcement = setBanner.value.trim();
-      s.rainOn = setRainOn.checked; s.rainAmt = Number(setRainAmt.value) || 0;
-      s.nightOn = setNightOn.checked; s.nightAmt = Number(setNightAmt.value) || 0;
-      s.customOn = setCustomOn.checked; s.customLbl = setCustomLbl.value.trim() || "Surcharge"; s.customAmt = Number(setCustomAmt.value) || 0;
-      s.maxCodLimit = Number(setMaxCod.value) || 1000; s.maxOnlineLimit = Number(setMaxOnline.value) || 5000;
-      s.deliveryFee = Number(setDelFee.value) || 0; s.platformFee = Number(setPlatFee.value) || 0;
-      s.cupsPrice = Number(setCups.value) || 0; s.chaknaPrice = Number(setChakna.value) || 0;
-      s.supportPhone = setSupPhone.value.trim() || "+91 98620 00000"; s.supportEmail = setSupEmail.value.trim() || "hello@tripppp.in";
-      s.storePin = setStorePin.value.trim() || "1234"; s.riderPin = setRiderPin.value.trim() || "1111"; s.adminPin = setAdminPin.value.trim() || "9999";
-      localStorage.setItem(FB_KEY, setFbUrl.value.trim().replace(/\/$/, ""));
-      await saveState(); toast("Saved, synced & uploaded to Cloud.");
-    }
-    async function resetDemoData() { state = structuredClone(DEFAULT_STATE); cart = {}; await saveState(); toast("Reset to TRIPPPP! defaults."); }
-
-    function renderEverything() {
-      renderCustomer();
-      if (cartModal.style.display === "flex") renderCartModal();
-      renderStore();
-      renderRider();
-      renderAdmin();
-    }
-
-    window.addEventListener("hashchange", routeView);
-    window.addEventListener("storage", (e) => { if (e.key === STORAGE_KEY) { state = loadState(); lastStateStr = JSON.stringify(state); renderEverything(); } });
-    if (channel) channel.onmessage = () => { state = loadState(); lastStateStr = JSON.stringify(state); renderEverything(); };
-    pullCloud();
-    setInterval(pullCloud, 2000);
-    routeView();
-  </script>
-</body>
-</html>
+      if (s.dry
