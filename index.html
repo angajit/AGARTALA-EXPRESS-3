@@ -1387,4 +1387,480 @@
       promoBanner.style.display = s.announcement ? "block" : "none";
       promoBanner.textContent = s.announcement || "";
 
-      if (s.dry
+      if (s.dryDay) {
+        dryDayNotice.style.display = "block";
+        dryDayNotice.innerHTML = `<strong>Tripppp! Notice</strong>${s.dryDayMsg || DEFAULT_STATE.settings.dryDayMsg}`;
+      } else { dryDayNotice.style.display = "none"; }
+
+      const surges = activeSurges();
+      if (surges.length) {
+        surgeStrip.style.display = "block";
+        surgeStrip.textContent = "Active Surcharges: " + surges.map(x => `${x.label} (+₹${x.amt})`).join(" • ");
+      } else { surgeStrip.style.display = "none"; }
+
+      const u = getUser();
+      profileBtn.textContent = u ? `${u.name.split(" ")[0]} • ${u.userId}` : "Sign In";
+      profileBtn.className = u ? "id-pill ok" : "id-pill";
+
+      if (!state.shops.some(x => x.id === selectedShopId) && state.shops.length) selectedShopId = state.shops[0].id;
+      shopCountLbl.textContent = `${state.shops.length} Stores`;
+      shopChips.innerHTML = state.shops.map(sh => `
+        <button class="shop-chip ${sh.id === selectedShopId ? "active" : ""} ${!sh.open ? "closed" : ""}" onclick="selectShop('${sh.id}')">
+          <div class="s-name">${sh.name}</div>
+          <div class="s-meta">${sh.open ? sh.area : "Currently Closed"}</div>
+        </button>`).join("");
+
+      const allOffers = [...state.offers.filter(o => o.shopId === selectedShopId && o.active), ...state.coupons.filter(c => c.active)];
+      if (allOffers.length) {
+        shopOffersStrip.style.display = "flex";
+        shopOffersStrip.innerHTML = allOffers.map(o => `<div class="offer-pill" onclick="appliedOfferCode='${o.code}';toast('Code ${o.code} ready in Cart!')">${o.title} • <strong>${o.code}</strong></div>`).join("");
+      } else { shopOffersStrip.style.display = "none"; }
+
+      const ml = totalMl();
+      mlText.textContent = `${ml} / ${LIMIT_ML} ml`;
+      mlFill.style.width = `${Math.min(100, (ml / LIMIT_ML) * 100)}%`;
+      mlFill.className = ml > 3500 ? "meter-fill warn" : "meter-fill";
+
+      const cats = ["All", "Whisky", "Beer", "Rum", "Vodka", "Mixers"];
+      catPills.innerHTML = cats.map(c => `<button class="cat-pill ${selectedCat === c ? "active" : ""}" onclick="selectedCat='${c}';renderCustomer()">${c}</button>`).join("");
+
+      const q = searchInput.value.trim().toLowerCase();
+      const items = state.catalog.filter(p => p.shopId === selectedShopId && (selectedCat === "All" || p.cat === selectedCat) && (!q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
+
+      prodGrid.innerHTML = items.length === 0
+        ? `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;">No products found in this store.</div>`
+        : items.map(p => {
+          const qty = cart[p.id] || 0, oos = p.globalDisabled || p.stock <= 0;
+          const [bg, fg] = CAT_COLORS[p.cat] || ["#20202A", "#A1A1AA"];
+          return `
+            <div class="p-card ${oos ? "oos" : ""}">
+              <div class="p-art" style="background:${bg};">
+                <span class="p-vol">${p.size}</span><span class="p-cat-tag">${p.cat}</span>
+                ${!oos && p.stock <= 4 ? `<span class="p-low">Only ${p.stock} left</span>` : ""}
+                ${bottleSVG(fg)}
+              </div>
+              <div class="p-body">
+                <div class="p-name">${p.name}</div>
+                <div class="p-foot">
+                  <div><span class="p-price">₹${p.price}</span>${p.mrp > p.price ? `<span class="p-mrp">₹${p.mrp}</span>` : ""}</div>
+                  ${oos ? `<span class="btn-oos">OUT OF STOCK</span>` : (qty === 0
+                    ? `<button class="btn-add" onclick="updateQty('${p.id}',1)">ADD</button>`
+                    : `<div class="stepper"><button onclick="updateQty('${p.id}',-1)">-</button><span>${qty}</span><button onclick="updateQty('${p.id}',1)">+</button></div>`)}
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+
+      const count = Object.values(cart).reduce((a, b) => a + b, 0);
+      navCartBadge.style.display = count > 0 ? "flex" : "none";
+      navCartBadge.textContent = count;
+
+      const ord = u ? state.orders.find(o => o.customerPhone === u.phone) : null;
+      if (!ord) { activeOrderCard.style.display = "none"; return; }
+      const idx = { pending: 0, searching_rider: 1, rider_assigned: 2, picked_up: 3, delivered: 4 }[ord.status] ?? -1;
+      const modifiable = canModifyOrder(ord), isClosed = ["rejected", "cancelled"].includes(ord.status);
+
+      activeOrderCard.style.display = "block";
+      activeOrderCard.innerHTML = `
+        <div class="sec-title" style="margin-bottom:4px;"><span>Live Order ${ord.id}</span><span class="badge ${isClosed ? "err" : "ok"}">${ord.status.replace("_", " ")}</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="font-size:13px;font-weight:800;">${ord.shopName} • ₹${ord.total} (COD)</div>
+          <button class="btn btn-sm" onclick="openInvoiceModal('${ord.id}')">A4 Bill</button>
+        </div>
+        ${ord.status === "searching_rider" ? `<div style="font-size:12px;color:var(--amber);font-weight:700;margin-top:4px;">Finding closest rider near ${ord.shopName}...</div>` : ""}
+        ${ord.riderName ? `<div style="font-size:12px;color:var(--muted);margin-top:3px;">Rider: <strong style="color:#FFF;">${ord.riderName}</strong> (${ord.riderBike}) ${ord.idCheckedAtDoor ? "• <span style='color:var(--accent);font-weight:800;'>21+ ID Verified</span>" : ""}</div>` : ""}
+        ${!isClosed ? `
+          <div class="steps">
+            <div class="step ${idx >= 0 ? "done" : ""}">Placed</div><div class="step ${idx >= 1 ? "done" : ""}">Finding</div>
+            <div class="step ${idx >= 2 ? "done" : ""}">Assigned</div><div class="step ${idx >= 3 ? "done" : ""}">On Way</div><div class="step ${idx >= 4 ? "done" : ""}">Done</div>
+          </div>
+          ${modifiable ? `<div style="display:flex;gap:8px;margin-top:10px;"><button class="btn btn-sm btn-green" style="flex:1;" onclick="openAddMoreModal('${ord.id}')">+ Add Items</button><button class="btn btn-sm btn-red" style="flex:1;" onclick="cancelCustomerOrder('${ord.id}')">Cancel Order</button></div>` : ""}
+          ${ord.status !== "delivered" ? `<div class="otp-strip"><span>Show original <strong>${ord.idType}</strong> & share OTP</span><strong style="font-size:16px;letter-spacing:2px;color:var(--accent);">${ord.otp}</strong></div>` : ""}
+        ` : `<div style="font-size:12px;color:var(--red);margin-top:6px;">Order was ${ord.status}.</div>`}`;
+      if (document.getElementById("cust-sec-orders").style.display === "flex") renderCustomerOrdersTab();
+    }
+
+    function renderCartModal() {
+      const s = state.settings, first = isFirstOrder(), u = getUser();
+      cmCupsSub.textContent = `Market rate add-on — ₹${s.cupsPrice}`; cmCupsQty.textContent = cupsQty;
+      cmChaknaBadge.textContent = first ? "FREE 1st" : `₹${s.chaknaPrice}`;
+      cmChaknaSub.textContent = first ? "Complimentary on your first order" : "Standard snack add-on";
+
+      const entries = Object.entries(cart);
+      cartItemsList.innerHTML = entries.length === 0 ? `<div style="text-align:center;color:var(--muted);padding:16px 0;font-size:13px;">Your cart is empty.</div>` : entries.map(([id, qt]) => {
+        const p = state.catalog.find(x => x.id === id);
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px;">
+          <div><strong>${p.name}</strong> <span style="color:var(--muted);">(${p.size})</span></div>
+          <div style="display:flex;align-items:center;gap:10px;"><span style="font-weight:800;">₹${p.price * qt}</span><div class="stepper"><button onclick="updateQty('${p.id}',-1)">-</button><span>${qt}</span><button onclick="updateQty('${p.id}',1)">+</button></div></div>
+        </div>`;
+      }).join("");
+
+      const sub = entries.reduce((sum, [id, qt]) => { const p = state.catalog.find(x => x.id === id); return sum + (p ? p.price * qt : 0); }, 0);
+      const add = (cupsQty * Number(s.cupsPrice)) + (chaknaToggle.checked ? (first ? 0 : Number(s.chaknaPrice)) : 0);
+      const disc = calcDiscount(sub);
+      bDiscRow.style.display = disc > 0 ? "flex" : "none"; bDisc.textContent = `-₹${disc}`;
+
+      const surges = activeSurges(), surgeTotal = surges.reduce((a, x) => a + x.amt, 0);
+      bSurgeRows.innerHTML = surges.map(x => `<div class="bill-row" style="color:var(--amber);font-weight:600;"><span>${x.label}</span><span>+₹${x.amt}</span></div>`).join("");
+
+      const preWallet = sub > 0 ? Math.max(0, sub - disc) + add + Number(s.deliveryFee) + Number(s.platformFee) + surgeTotal : 0;
+      const wBal = u ? getCustomerWallet(u.phone) : 0;
+      walletUseRow.style.display = wBal > 0 ? "flex" : "none"; cmWalletAvail.textContent = `₹${wBal}`;
+      const walUsed = (wBal > 0 && useWalletToggle.checked) ? Math.min(wBal, preWallet) : 0;
+      bWalRow.style.display = walUsed > 0 ? "flex" : "none"; bWal.textContent = `-₹${walUsed}`;
+
+      const tot = Math.max(0, preWallet - walUsed);
+      bSub.textContent = `₹${sub}`; bAdd.textContent = `₹${add}`; bDel.textContent = `₹${s.deliveryFee}`; bPlat.textContent = `₹${s.platformFee}`; bTotal.textContent = `₹${tot}`;
+      codCapNote.textContent = `Available up to ₹${s.maxCodLimit}`; onlineCapNote.textContent = `Coming soon (limit ₹${s.maxOnlineLimit})`;
+
+      const overCod = tot > Number(s.maxCodLimit);
+      codWarn.style.display = overCod ? "block" : "none";
+      codWarn.textContent = `COD is only allowed up to ₹${s.maxCodLimit}. Reduce cart by ₹${tot - Number(s.maxCodLimit)}.`;
+      placeOrderBtn.disabled = sub === 0 || overCod || s.dryDay;
+      placeOrderBtn.textContent = u ? (s.dryDay ? "Deliveries Paused (Dry Day)" : "Place COD Order") : "Sign In / Sign Up to Order";
+    }
+
+    async function placeOrder() {
+      const u = getUser();
+      if (!u) { closeModal("cartModal"); toast("Sign In or Sign Up to place orders."); return openAccountModal(); }
+      if (u.status === "restricted") return toast("Your account is restricted from placing orders. Contact Support.");
+      const s = state.settings;
+      if (s.dryDay) return toast("Deliveries are paused for Dry Day.");
+      const shop = state.shops.find(x => x.id === selectedShopId);
+      if (!shop || !shop.open) return toast("Selected store is closed.");
+
+      const items = Object.entries(cart).map(([id, qty]) => { const p = state.catalog.find(x => x.id === id); return { id, name: p.name, size: p.size, ml: p.ml, price: p.price, qty }; });
+      if (!items.length) return toast("Cart is empty.");
+
+      const first = isFirstOrder(), sub = items.reduce((a, i) => a + i.price * i.qty, 0);
+      const add = (cupsQty * Number(s.cupsPrice)) + (chaknaToggle.checked ? (first ? 0 : Number(s.chaknaPrice)) : 0);
+      const disc = calcDiscount(sub), surgeTotal = activeSurges().reduce((a, x) => a + x.amt, 0);
+      const preWallet = Math.max(0, sub - disc) + add + Number(s.deliveryFee) + Number(s.platformFee) + surgeTotal;
+      const wBal = getCustomerWallet(u.phone);
+      const walUsed = (wBal > 0 && useWalletToggle.checked) ? Math.min(wBal, preWallet) : 0;
+      const total = Math.max(0, preWallet - walUsed);
+
+      if (total > Number(s.maxCodLimit)) return toast(`COD limit is ₹${s.maxCodLimit}.`);
+      items.forEach(i => { const p = state.catalog.find(x => x.id === i.id); if (p) p.stock = Math.max(0, p.stock - i.qty); });
+
+      const newId = "TRP-" + Math.floor(1000 + Math.random() * 9000);
+      if (walUsed > 0) state.creditNotes.unshift({ id: "CN-USE-" + Math.floor(1000 + Math.random() * 9000), phone: u.phone, orderId: newId, amt: -walUsed, reason: "Redeemed on " + newId, date: new Date().toLocaleDateString() });
+
+      state.orders.unshift({
+        id: newId, otp: String(Math.floor(1000 + Math.random() * 9000)), shopId: shop.id, shopName: shop.name,
+        customerName: u.name, customerPhone: u.phone, customerAddr: u.addr, idType: u.idType,
+        items, cupsQty, chaknaFree: chaknaToggle.checked && first, chaknaPaid: chaknaToggle.checked && !first,
+        discount: disc, promoCode: disc > 0 ? appliedOfferCode : "", walletUsed: walUsed,
+        totalMl: totalMl(), total, paymentMode: "COD", status: "pending", invoiceNo: null, riderName: null, riderBike: null, idCheckedAtDoor: false,
+        placedAtMs: Date.now(), createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      cart = {}; cupsQty = 0; appliedOfferCode = ""; useWalletToggle.checked = false; closeModal("cartModal");
+
+      animSub.textContent = `${newId} sent to ${shop.name} • ₹${total} COD`;
+      orderAnimOverlay.style.display = "flex";
+      await saveState();
+      setTimeout(() => { orderAnimOverlay.style.display = "none"; }, 1700);
+    }
+
+    /* ---------- STORE & RIDER PORTALS ---------- */
+    function renderStore() {
+      const prevSel = authStoreSel.value;
+      authStoreSel.innerHTML = state.shops.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+      if (prevSel && state.shops.some(s => s.id === prevSel)) authStoreSel.value = prevSel;
+      const unlocked = activeStoreSession && state.shops.some(s => s.id === activeStoreSession);
+      storeAuth.style.display = unlocked ? "none" : "flex"; storeApp.style.display = unlocked ? "block" : "none";
+      if (!unlocked) return;
+
+      const shop = state.shops.find(s => s.id === activeStoreSession);
+      storeNameHead.textContent = shop.name; storeLicSub.textContent = `${shop.area} • ${shop.license}`;
+      storeOpenBtn.textContent = shop.open ? "OPEN" : "CLOSED"; storeOpenBtn.className = shop.open ? "btn btn-sm btn-green" : "btn btn-sm btn-red";
+
+      const list = state.orders.filter(o => o.shopId === shop.id);
+      const pend = list.filter(o => o.status === "pending"), act = list.filter(o => ["searching_rider", "rider_assigned", "picked_up"].includes(o.status));
+      stKpiPend.textContent = pend.length; stKpiAct.textContent = act.length;
+      stKpiRev.textContent = `₹${list.filter(o => o.status === "delivered").reduce((a, o) => a + o.total, 0)}`;
+
+      stPendingList.innerHTML = pend.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No incoming orders.</div>` : pend.map(o => `
+        <div class="order-item">
+          <div style="display:flex;justify-content:space-between;"><strong>${o.id} • ₹${o.total}</strong><span class="badge">${o.totalMl} ml</span></div>
+          <div style="font-size:12px;color:var(--muted);margin:4px 0;">${o.customerName} (${o.customerPhone}) • ${o.customerAddr}</div>
+          <div style="font-size:12px;line-height:1.45;">${o.items.map(i => `${i.qty}× ${i.name} (${i.size})`).join("<br>")}</div>
+          <div style="display:flex;gap:8px;margin-top:10px;"><button class="btn btn-green btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','searching_rider')">Accept & Find Rider</button><button class="btn btn-red btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','rejected')">Decline</button></div>
+        </div>`).join("");
+
+      stActiveList.innerHTML = act.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No active deliveries.</div>` : act.map(o => `
+        <div class="order-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong>${o.id} (${o.invoiceNo})</strong>
+            <select onchange="setOrderStatus('${o.id}', this.value)" style="padding:4px 7px;border-radius:7px;border:1px solid var(--line);font-size:12px;font-weight:700;background:var(--card);color:#FFF;">
+              ${["searching_rider","rider_assigned","picked_up","delivered"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st.replace("_"," ").toUpperCase()}</option>`).join("")}
+            </select>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:5px;">${o.riderName ? `Rider: <strong style="color:#FFF;">${o.riderName}</strong>` : "Finding rider..."}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;"><span style="font-size:12px;color:var(--muted);">₹${o.total}</span><button class="btn btn-sm btn-dark" onclick="openInvoiceModal('${o.id}')">A4 Bill</button></div>
+        </div>`).join("");
+
+      stHistoryList.innerHTML = list.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No orders yet.</div>` : list.map(o => `
+        <div class="order-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${o.id}</strong> • ${o.customerName}<div style="font-size:11px;color:var(--muted);">${o.createdAt} • ₹${o.total}</div></div><button class="btn btn-sm btn-dark" onclick="openInvoiceModal('${o.id}')">A4 Bill</button></div>
+        </div>`).join("");
+
+      const myProds = state.catalog.filter(p => p.shopId === shop.id);
+      stStockList.innerHTML = myProds.map(p => `
+        <div class="order-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <div><strong>${p.name}</strong> <span class="badge">${p.cat}</span><div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price}</div></div>
+            <div style="display:flex;gap:5px;"><button class="btn btn-sm" onclick="editStoreProduct('${p.id}')">Edit</button><button class="btn btn-sm btn-red" onclick="deleteProduct('${p.id}')">Del</button></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><span>Stock:</span><button class="btn btn-sm" onclick="adjustStock('${p.id}',-1)">-</button><strong>${p.stock}</strong><button class="btn btn-sm" onclick="adjustStock('${p.id}',1)">+</button></div>
+            <button class="btn btn-sm ${p.stock === 0 ? "btn-red" : "btn-amber"}" onclick="toggleStoreOOS('${p.id}')">${p.stock === 0 ? "Mark In Stock" : "Out of Stock"}</button>
+          </div>
+        </div>`).join("");
+
+      const myOffers = state.offers.filter(o => o.shopId === shop.id);
+      stOffersList.innerHTML = myOffers.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No offers yet.</div>` : myOffers.map(o => `
+        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><strong>${o.title}</strong> <span class="badge ok">${o.code}</span><div style="font-size:11px;color:var(--muted);">${o.type === "pct" ? o.val + "% Off" : "₹" + o.val + " Off"} • Min ₹${o.minOrder}</div></div>
+          <div style="display:flex;gap:6px;"><button class="btn btn-sm ${o.active ? "btn-green" : ""}" onclick="toggleOfferActive('${o.id}')">${o.active ? "ON" : "OFF"}</button><button class="btn btn-sm btn-red" onclick="deleteOffer('${o.id}')">Del</button></div>
+        </div>`).join("");
+    }
+
+    function editStoreProduct(id) { const p = state.catalog.find(x => x.id === id); if (!p) return; stEditProdId.value = p.id; stPCat.value = p.cat; stPName.value = p.name; stPSize.value = p.size; stPMl.value = p.ml; stPPrice.value = p.price; stPMrp.value = p.mrp; stPStock.value = p.stock; stProdFormTitle.textContent = "Edit Product"; stCancelEditBtn.style.display = "inline-flex"; }
+    function resetStoreProdForm() { stEditProdId.value = ""; stPName.value = ""; stPPrice.value = ""; stPMrp.value = ""; stPStock.value = 15; stProdFormTitle.textContent = "Add New Product"; stCancelEditBtn.style.display = "none"; }
+    async function saveStoreProduct() {
+      if (!stPName.value.trim() || !stPPrice.value) return toast("Enter name & price.");
+      const id = stEditProdId.value;
+      if (id) { const p = state.catalog.find(x => x.id === id); if (p) { p.cat = stPCat.value; p.name = stPName.value.trim(); p.size = stPSize.value.trim() || "750 ml"; p.ml = Number(stPMl.value) || 0; p.price = Number(stPPrice.value); p.mrp = Number(stPMrp.value) || p.price; p.stock = Number(stPStock.value) || 0; } toast("Product updated."); }
+      else { state.catalog.push({ id: "p_" + Date.now(), shopId: activeStoreSession, cat: stPCat.value, name: stPName.value.trim(), size: stPSize.value.trim() || "750 ml", ml: Number(stPMl.value) || 0, price: Number(stPPrice.value), mrp: Number(stPMrp.value) || Number(stPPrice.value), stock: Number(stPStock.value) || 10, globalDisabled: false }); toast("Product added."); }
+      resetStoreProdForm(); await saveState();
+    }
+    async function toggleStoreOOS(id) { const p = state.catalog.find(x => x.id === id); if (!p) return; p.stock = p.stock === 0 ? 10 : 0; await saveState(); }
+    async function addStoreOffer() { if (!ofTitle.value.trim() || !ofCode.value.trim() || !ofVal.value) return toast("Fill offer details."); state.offers.push({ id: "of_" + Date.now(), shopId: activeStoreSession, title: ofTitle.value.trim(), code: ofCode.value.trim().toUpperCase(), type: ofType.value, val: Number(ofVal.value), minOrder: Number(ofMin.value) || 0, active: true }); ofTitle.value = ""; ofCode.value = ""; ofVal.value = ""; await saveState(); toast("Offer published."); }
+    async function toggleOfferActive(id) { const o = state.offers.find(x => x.id === id); if (!o) return; o.active = !o.active; await saveState(); }
+    async function deleteOffer(id) { state.offers = state.offers.filter(x => x.id !== id); await saveState(); toast("Offer deleted."); }
+    async function toggleCurrentStoreOpen() { const s = state.shops.find(x => x.id === activeStoreSession); if (!s) return; s.open = !s.open; await saveState(); }
+    async function setOrderStatus(id, status) { const o = state.orders.find(x => x.id === id); if (!o) return; o.status = status; if (status === "searching_rider" && !o.invoiceNo) o.invoiceNo = "INV-TRP-" + Math.floor(1000 + Math.random() * 9000); await saveState(); toast(`Order ${id} → ${status.replace("_", " ")}`); }
+
+    function renderRider() {
+      const prevSel = authRiderSel.value;
+      authRiderSel.innerHTML = state.riders.map(r => `<option value="${r.id}">${r.name} (${r.zone})</option>`).join("");
+      if (prevSel && state.riders.some(r => r.id === prevSel)) authRiderSel.value = prevSel;
+      const unlocked = activeRiderSession && state.riders.some(r => r.id === activeRiderSession);
+      riderAuth.style.display = unlocked ? "none" : "flex"; riderApp.style.display = unlocked ? "block" : "none";
+      if (!unlocked) return;
+
+      const r = state.riders.find(x => x.id === activeRiderSession);
+      riderNameHead.textContent = r.name; riderBikeSub.textContent = `${r.bike} • Zone: ${r.zone}`;
+      const isOnline = r.online !== false;
+      riderDutyBtn.textContent = isOnline ? "ONLINE" : "OFFLINE"; riderDutyBtn.className = isOnline ? "btn btn-sm btn-green" : "btn btn-sm btn-red";
+      if (ZONE_COORDS[r.zone]) riderZoneSel.value = r.zone;
+
+      const done = state.orders.filter(o => o.status === "delivered" && o.riderName === r.name);
+      rdDone.textContent = done.length; rdEarn.textContent = `₹${done.length * r.payout}`; rdRate.textContent = `₹${r.payout}`;
+      rdHistoryList.innerHTML = done.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No completed deliveries yet.</div>` : done.map(o => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${o.id}</strong> • ${o.shopName}<div style="font-size:11px;color:var(--muted);">${o.customerAddr}</div></div><span class="badge ok">+₹${r.payout}</span></div>`).join("");
+
+      const act = state.orders.find(o => o.riderName === r.name && ["rider_assigned", "picked_up"].includes(o.status));
+      const activeKey = act ? `${act.id}|${act.status}|${act.idCheckedAtDoor}|${act.total}` : "NONE";
+      if (activeKey !== lastRiderActiveKey) {
+        lastRiderActiveKey = activeKey;
+        if (act) {
+          rdActiveWrap.style.display = "block";
+          rdActiveBox.innerHTML = `
+            <div style="display:flex;justify-content:space-between;"><strong>${act.id} • ${act.invoiceNo}</strong><span class="badge ok">Collect ₹${act.total} COD</span></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px;"><strong>Pickup:</strong> ${act.shopName}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;"><strong>Drop:</strong> ${act.customerName} (${act.customerPhone}) — ${act.customerAddr}</div>
+            <div style="display:flex;gap:8px;margin-top:10px;"><a href="tel:${act.customerPhone}" class="btn btn-sm" style="flex:1;">Call Customer</a><a href="https://maps.google.com/?q=${encodeURIComponent(act.customerAddr + ', Agartala')}" target="_blank" class="btn btn-sm btn-violet" style="flex:1;">Open Maps</a></div>
+            ${act.status === "rider_assigned"
+              ? `<button class="btn btn-green btn-full" style="margin-top:12px;" onclick="setOrderStatus('${act.id}','picked_up')">Confirm Pickup & Original Invoice</button>`
+              : (!act.idCheckedAtDoor
+                ? `<div style="margin-top:12px;padding:12px;background:var(--amber-bg);border:1px solid rgba(251,191,36,0.4);border-radius:10px;font-size:12px;color:var(--amber);"><strong>Step 1: Doorstep ID Check</strong><br/>Verify original <strong>${act.idType}</strong> (Age 21+).</div><button class="btn btn-green btn-full" style="margin-top:10px;" onclick="markIdVerified('${act.id}')">Mark 21+ ID Verified</button>`
+                : `<div style="margin-top:12px;padding:10px 12px;background:rgba(255,208,0,0.12);border:1px solid var(--accent);border-radius:10px;font-size:12px;color:var(--accent);font-weight:800;">✓ 21+ ID Verified — Step 2: Enter OTP</div><input id="rdOtpIn" type="tel" inputmode="numeric" maxlength="4" placeholder="Enter 4-Digit Customer OTP" style="width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;margin-top:8px;font-weight:800;letter-spacing:3px;background:var(--bg-2);color:#FFF;" /><button class="btn btn-green btn-full" style="margin-top:10px;" onclick="completeDelivery('${act.id}')">Verify OTP & Mark Delivered</button>`)}`;
+        } else { rdActiveWrap.style.display = "none"; rdActiveBox.innerHTML = ""; }
+      }
+
+      if (!isOnline) { rdAvailList.innerHTML = `<div style="font-size:12px;color:var(--red);font-weight:700;">You are Offline.</div>`; return; }
+      const avail = state.orders.filter(o => o.status === "searching_rider").map(o => {
+        const sh = state.shops.find(x => x.id === o.shopId) || { lat: 23.83, lng: 91.28 };
+        const d = distKm(r.lat, r.lng, sh.lat, sh.lng);
+        const isClosest = d === Math.min(...state.riders.map(x => distKm(x.lat, x.lng, sh.lat, sh.lng)));
+        return { o, d, isClosest };
+      }).sort((a, b) => a.d - b.d);
+
+      rdAvailList.innerHTML = avail.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No pickups right now.</div>` : avail.map(({ o, d, isClosest }) => `
+        <div class="order-item" style="${isClosest ? "border-color:var(--accent);" : ""}">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${o.shopName}</strong><span class="badge ${isClosest ? "ok" : ""}">${d} km ${isClosest ? "• CLOSEST" : ""}</span></div>
+          <div style="font-size:12px;color:var(--muted);margin:4px 0;">${o.id} • Earn ₹${r.payout} • ${o.customerAddr}</div>
+          <button class="btn btn-green btn-sm btn-full" style="margin-top:8px;" ${act ? "disabled" : ""} onclick="claimOrder('${o.id}')">Accept Delivery</button>
+        </div>`).join("");
+    }
+
+    async function toggleRiderDuty() { const r = state.riders.find(x => x.id === activeRiderSession); if (!r) return; r.online = r.online === false ? true : false; await saveState(); }
+    async function updateRiderZone(z) { const r = state.riders.find(x => x.id === activeRiderSession); if (!r) return; r.zone = z; if (ZONE_COORDS[z]) { r.lat = ZONE_COORDS[z][0]; r.lng = ZONE_COORDS[z][1]; } await saveState(); toast(`Zone: ${z}`); }
+    async function claimOrder(id) { const r = state.riders.find(x => x.id === activeRiderSession), o = state.orders.find(x => x.id === id); if (!r || !o) return; o.status = "rider_assigned"; o.riderName = r.name; o.riderBike = r.bike; await saveState(); toast(`Assigned ${o.id}`); }
+    async function markIdVerified(id) { const o = state.orders.find(x => x.id === id); if (!o) return; o.idCheckedAtDoor = true; await saveState(); toast("ID Verified!"); }
+    async function completeDelivery(id) { const o = state.orders.find(x => x.id === id); if (!o || !o.idCheckedAtDoor) return toast("Verify ID first."); if (document.getElementById("rdOtpIn").value.trim() !== o.otp) return toast("Invalid OTP."); o.status = "delivered"; await saveState(); toast("Delivered!"); }
+
+    /* ---------- SUPER ADMIN PORTAL & CUSTOMER CRM ---------- */
+    function populateAdminSettings(force) {
+      if (!force && document.activeElement && document.activeElement.closest("#atab-settings")) return;
+      const s = state.settings;
+      setBrand.value = s.brand; setEta.value = s.eta; setTag.value = s.tagline;
+      setAccent.value = s.accentColor || "#FFD000"; setBanner.value = s.announcement || ""; setDryMsg.value = s.dryDayMsg || DEFAULT_STATE.settings.dryDayMsg;
+      setRainOn.checked = s.rainOn; setRainAmt.value = s.rainAmt; setNightOn.checked = s.nightOn; setNightAmt.value = s.nightAmt;
+      setCustomOn.checked = s.customOn; setCustomLbl.value = s.customLbl; setCustomAmt.value = s.customAmt;
+      setMaxCod.value = s.maxCodLimit; setMaxOnline.value = s.maxOnlineLimit; setDelFee.value = s.deliveryFee; setPlatFee.value = s.platformFee;
+      setCups.value = s.cupsPrice; setChakna.value = s.chaknaPrice; setSupPhone.value = s.supportPhone; setSupEmail.value = s.supportEmail;
+      setStorePin.value = s.storePin; setRiderPin.value = s.riderPin; setAdminPin.value = s.adminPin; setFbUrl.value = getFbUrl();
+    }
+    function populateAdminPolicies(force) {
+      if (!force && document.activeElement && document.activeElement.closest("#atab-policies")) return;
+      polReturn.value = state.policies.returnPolicy; polRefund.value = state.policies.refundPolicy; polTerms.value = state.policies.termsPolicy;
+    }
+
+    function openEditCustModal(phone) {
+      const c = state.customers.find(x => x.phone === phone); if (!c) return;
+      ecOrigPhone.value = c.phone; ecUserId.value = c.userId; ecName.value = c.name; ecPhone.value = c.phone;
+      ecDob.value = c.dob; ecAddr.value = c.addr; ecIdType.value = c.idType; ecStatus.value = c.status || "active";
+      editCustModal.style.display = "flex";
+    }
+    async function saveAdminCustEdit() {
+      const c = state.customers.find(x => x.phone === ecOrigPhone.value); if (!c) return;
+      c.name = ecName.value.trim(); c.phone = ecPhone.value.trim(); c.dob = ecDob.value;
+      c.addr = ecAddr.value.trim(); c.idType = ecIdType.value; c.status = ecStatus.value;
+      closeModal("editCustModal"); await saveState(); toast(`Customer ${c.userId} updated!`);
+    }
+    async function setCustomerStatus(phone, status) {
+      const c = state.customers.find(x => x.phone === phone); if (!c) return;
+      c.status = status; await saveState(); toast(`${c.userId} set to ${status.toUpperCase()}`);
+    }
+
+    function renderAdmin() {
+      adminAuth.style.display = activeAdminSession ? "none" : "flex"; adminApp.style.display = activeAdminSession ? "block" : "none";
+      if (!activeAdminSession) return;
+
+      const s = state.settings;
+      adminDryBtn.textContent = s.dryDay ? "Dry Day: ON" : "Dry Day: OFF"; adminDryBtn.className = s.dryDay ? "btn btn-sm btn-amber" : "btn btn-sm";
+
+      admOrdersList.innerHTML = state.orders.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No orders yet.</div>` : state.orders.map(o => `
+        <div class="order-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong>${o.id} • ${o.shopName} • ₹${o.total}</strong>
+            <div style="display:flex;gap:6px;"><button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button>
+              <select onchange="setOrderStatus('${o.id}', this.value)" style="padding:5px 8px;border-radius:7px;border:1px solid var(--line);font-size:12px;font-weight:700;background:var(--card);color:#FFF;">
+                ${["pending","searching_rider","rider_assigned","picked_up","delivered","rejected","cancelled"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st.replace("_"," ").toUpperCase()}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">${o.customerName} (${o.customerPhone}) • OTP: <strong style="color:#FFF;">${o.otp}</strong> • Rider: ${o.riderName || "Unassigned"}</div>
+        </div>`).join("");
+
+      const cq = (document.getElementById("admCustSearch")?.value || "").trim().toLowerCase();
+      const filteredCusts = state.customers.filter(c => !cq || `${c.userId} ${c.name} ${c.phone} ${c.addr} ${c.status}`.toLowerCase().includes(cq));
+      admCustCount.textContent = `${filteredCusts.length} Users`;
+      admCustomersList.innerHTML = filteredCusts.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No matching customers found.</div>` : filteredCusts.map(c => `
+        <div class="order-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <strong>${c.name}</strong> <span class="badge vio">${c.userId}</span>
+              <span class="badge ${c.status === "active" ? "ok" : (c.status === "restricted" ? "warn" : "err")}">${(c.status || "active").toUpperCase()}</span>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">Phone: ${c.phone} • DOB: ${c.dob} • ID: ${c.idType} • Wallet: ₹${getCustomerWallet(c.phone)}</div>
+              <div style="font-size:11px;color:var(--muted);">Address: ${c.addr}</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="btn btn-sm" onclick="openEditCustModal('${c.phone}')">Edit</button>
+              <select onchange="setCustomerStatus('${c.phone}', this.value)" style="padding:5px 7px;border-radius:7px;border:1px solid var(--line);font-size:11px;font-weight:700;background:var(--card);color:#FFF;">
+                ${["active","restricted","suspended","disabled","blocked"].map(st => `<option value="${st}" ${(c.status || "active") === st ? "selected" : ""}>${st.toUpperCase()}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+        </div>`).join("");
+
+      admCouponsList.innerHTML = state.coupons.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No coupons.</div>` : state.coupons.map(c => `
+        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div><strong>${c.code}</strong> <span class="badge vio">${c.type === "pct" ? c.val + "% OFF" : "₹" + c.val + " OFF"}</span><div style="font-size:11px;color:var(--muted);">${c.title} • Min ₹${c.minOrder}</div></div>
+          <div style="display:flex;gap:6px;"><button class="btn btn-sm ${c.active ? "btn-green" : ""}" onclick="toggleGlobalCoupon('${c.id}')">${c.active ? "ON" : "OFF"}</button><button class="btn btn-sm btn-red" onclick="deleteGlobalCoupon('${c.id}')">Del</button></div>
+        </div>`).join("");
+
+      admCreditsList.innerHTML = state.creditNotes.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No credit notes yet.</div>` : state.creditNotes.map(c => `
+        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><strong>${c.id}</strong> • ${c.phone} ${c.orderId ? `(${c.orderId})` : ""}<div style="font-size:11px;color:var(--muted);">${c.reason} • ${c.date}</div></div>
+          <span class="badge ${c.amt >= 0 ? "ok" : "err"}">${c.amt >= 0 ? "+₹" + c.amt : "-₹" + Math.abs(c.amt)}</span>
+        </div>`).join("");
+
+      const curF = admStockFilter.value || "all";
+      admStockFilter.innerHTML = `<option value="all">All Stores</option>` + state.shops.map(sh => `<option value="${sh.id}">${sh.name}</option>`).join("");
+      admStockFilter.value = curF; npShop.innerHTML = state.shops.map(sh => `<option value="${sh.id}">${sh.name}</option>`).join("");
+
+      admProdList.innerHTML = (curF === "all" ? state.catalog : state.catalog.filter(p => p.shopId === curF)).map(p => `
+        <div class="order-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${p.name}</strong> <span class="badge">${p.cat}</span><div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price}</div></div><button class="btn btn-sm btn-red" onclick="deleteProduct('${p.id}')">Del</button></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;"><span>Stock:</span><button class="btn btn-sm" onclick="adjustStock('${p.id}',-1)">-</button><strong>${p.stock}</strong><button class="btn btn-sm" onclick="adjustStock('${p.id}',1)">+</button></div>
+            <button class="btn btn-sm ${p.globalDisabled ? "btn-red" : "btn-green"}" onclick="toggleGlobalStock('${p.name.replace(/'/g,"\\'")}')">${p.globalDisabled ? "Globally OFF" : "Globally ON"}</button>
+          </div>
+        </div>`).join("");
+
+      admShopsList.innerHTML = state.shops.map(sh => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${sh.name}</strong><div style="font-size:11px;color:var(--muted);">${sh.area} • ${sh.license}</div></div><button class="btn btn-sm btn-red" onclick="deleteShop('${sh.id}')">Remove</button></div>`).join("");
+      admRidersList.innerHTML = state.riders.map(r => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${r.name}</strong> <span class="badge ${r.online !== false ? "ok" : "err"}">${r.online !== false ? "ON" : "OFF"}</span><div style="font-size:11px;color:var(--muted);">${r.bike} • ${r.zone}</div></div><button class="btn btn-sm btn-red" onclick="deleteRider('${r.id}')">Remove</button></div>`).join("");
+
+      populateAdminSettings(false); populateAdminPolicies(false);
+    }
+
+    function genRandomCoupon() { cpCode.value = "TRIP" + Math.floor(100 + Math.random() * 899); }
+    async function addGlobalCoupon() { if (!cpCode.value.trim() || !cpVal.value) return toast("Enter code & value."); state.coupons.unshift({ id: "cp_" + Date.now(), code: cpCode.value.trim().toUpperCase(), title: cpTitle.value.trim() || "Special Discount", type: cpType.value, val: Number(cpVal.value), minOrder: Number(cpMin.value) || 0, active: true }); cpCode.value = ""; cpTitle.value = ""; cpVal.value = ""; await saveState(); toast("Coupon published."); }
+    async function toggleGlobalCoupon(id) { const c = state.coupons.find(x => x.id === id); if (!c) return; c.active = !c.active; await saveState(); }
+    async function deleteGlobalCoupon(id) { state.coupons = state.coupons.filter(x => x.id !== id); await saveState(); }
+    async function issueCreditNote() {
+      const ident = cnPhone.value.trim(), amt = Number(cnAmt.value);
+      if (!ident || !amt || amt <= 0) return toast("Enter phone/User ID & valid ₹ amount.");
+      const cust = state.customers.find(c => c.phone === ident || (c.userId || "").toUpperCase() === ident.toUpperCase());
+      const targetPhone = cust ? cust.phone : ident;
+      state.creditNotes.unshift({ id: "CN-" + Math.floor(1000 + Math.random() * 9000), phone: targetPhone, orderId: cnOrder.value.trim(), amt, reason: cnReason.value.trim() || "Credit Note Issued", date: new Date().toLocaleDateString() });
+      cnPhone.value = ""; cnOrder.value = ""; cnAmt.value = ""; cnReason.value = ""; await saveState(); toast(`₹${amt} Credit Note issued!`);
+    }
+    async function savePolicies() { state.policies.returnPolicy = polReturn.value.trim(); state.policies.refundPolicy = polRefund.value.trim(); state.policies.termsPolicy = polTerms.value.trim(); await saveState(); toast("Policies saved."); }
+    async function adjustStock(id, d) { const p = state.catalog.find(x => x.id === id); if (!p) return; p.stock = Math.max(0, p.stock + d); await saveState(); }
+    async function toggleGlobalStock(name) { const items = state.catalog.filter(x => x.name === name); const next = !items[0]?.globalDisabled; items.forEach(x => x.globalDisabled = next); await saveState(); }
+    async function toggleDryDay() { state.settings.dryDay = !state.settings.dryDay; await saveState(); toast(state.settings.dryDay ? "Dry Day notification ON." : "Dry Day notification OFF."); }
+    async function clearAllOrders() { state.orders = []; await saveState(); toast("Orders cleared."); }
+    async function addShop() { if (!nsName.value.trim() || !nsArea.value.trim()) return toast("Enter shop details."); state.shops.push({ id: "shop_" + Date.now(), name: nsName.value.trim(), area: nsArea.value.trim(), license: nsLic.value.trim() || "TR/EX/WT/NEW", open: true, lat: Number(nsLat.value) || 23.832, lng: Number(nsLng.value) || 91.286 }); nsName.value = ""; nsArea.value = ""; nsLic.value = ""; await saveState(); toast("Store onboarded."); }
+    async function deleteShop(id) { state.shops = state.shops.filter(x => x.id !== id); state.catalog = state.catalog.filter(x => x.shopId !== id); await saveState(); }
+    async function addProduct() { if (!npName.value.trim() || !npPrice.value) return toast("Enter product details."); state.catalog.push({ id: "p_" + Date.now(), shopId: npShop.value, cat: npCat.value, name: npName.value.trim(), size: npSize.value.trim() || "750 ml", ml: Number(npMl.value) || 0, price: Number(npPrice.value), mrp: Number(npMrp.value) || Number(npPrice.value), stock: Number(npStock.value) || 10, globalDisabled: false }); npName.value = ""; npPrice.value = ""; npMrp.value = ""; await saveState(); toast("Product added."); }
+    async function deleteProduct(id) { state.catalog = state.catalog.filter(x => x.id !== id); await saveState(); }
+    async function addRider() { if (!nrName.value.trim() || !nrBike.value.trim()) return toast("Enter rider details."); state.riders.push({ id: "r_" + Date.now(), name: nrName.value.trim(), bike: nrBike.value.trim(), zone: nrZone.value.trim() || "Agartala", payout: Number(nrPay.value) || 40, online: true, lat: Number(nrLat.value) || 23.834, lng: 91.284 }); nrName.value = ""; nrBike.value = ""; nrZone.value = ""; await saveState(); toast("Rider added."); }
+    async function deleteRider(id) { state.riders = state.riders.filter(x => x.id !== id); await saveState(); }
+
+    async function saveSettings() {
+      const s = state.settings;
+      s.brand = setBrand.value.trim() || "Tripppp!"; s.eta = setEta.value.trim() || "DROPPING IN 18 MINS"; s.tagline = setTag.value.trim();
+      s.accentColor = setAccent.value || "#FFD000"; s.announcement = setBanner.value.trim(); s.dryDayMsg = setDryMsg.value.trim() || DEFAULT_STATE.settings.dryDayMsg;
+      s.rainOn = setRainOn.checked; s.rainAmt = Number(setRainAmt.value) || 0; s.nightOn = setNightOn.checked; s.nightAmt = Number(setNightAmt.value) || 0;
+      s.customOn = setCustomOn.checked; s.customLbl = setCustomLbl.value.trim() || "Surcharge"; s.customAmt = Number(setCustomAmt.value) || 0;
+      s.maxCodLimit = Number(setMaxCod.value) || 1000; s.maxOnlineLimit = Number(setMaxOnline.value) || 5000;
+      s.deliveryFee = Number(setDelFee.value) || 0; s.platformFee = Number(setPlatFee.value) || 0;
+      s.cupsPrice = Number(setCups.value) || 0; s.chaknaPrice = Number(setChakna.value) || 0;
+      s.supportPhone = setSupPhone.value.trim() || "+91 98620 00000"; s.supportEmail = setSupEmail.value.trim() || "hello@tripppp.in";
+      s.storePin = setStorePin.value.trim() || "1234"; s.riderPin = setRiderPin.value.trim() || "1111"; s.adminPin = setAdminPin.value.trim() || "9999";
+      localStorage.setItem(FB_KEY, setFbUrl.value.trim().replace(/\/$/, ""));
+      await saveState(); toast("Saved, synced & uploaded!");
+    }
+    async function resetDemoData() { state = structuredClone(DEFAULT_STATE); cart = {}; await saveState(); toast("Reset to Tripppp! defaults."); }
+
+    function renderEverything() {
+      renderCustomer();
+      if (cartModal.style.display === "flex") renderCartModal();
+      renderStore();
+      renderRider();
+      renderAdmin();
+    }
+
+    window.addEventListener("hashchange", routeView);
+    window.addEventListener("storage", (e) => { if (e.key === STORAGE_KEY) { state = loadState(); lastStateStr = JSON.stringify(state); renderEverything(); } });
+    if (channel) channel.onmessage = () => { state = loadState(); lastStateStr = JSON.stringify(state); renderEverything(); };
+    pullCloud();
+    setInterval(pullCloud, 2000);
+    routeView();
+  </script>
+</body>
+</html>
