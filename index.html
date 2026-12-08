@@ -30,13 +30,12 @@
     .splash { position: fixed; inset: 0; background: #000; z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; transition: opacity 0.35s ease; }
     .splash.hide { opacity: 0; pointer-events: none; }
     .splash-bar { width: 140px; height: 3px; background: #1E1E24; border-radius: 99px; overflow: hidden; margin-top: 26px; }
-    .splash-fill { height: 100%; width: 0%; background: var(--accent); animation: splashLoad 0.85s ease forwards; }
+    .splash-fill { height: 100%; width: 0%; background: var(--accent); animation: splashLoad 0.8s ease forwards; }
     @keyframes splashLoad { to { width: 100%; } }
 
-    /* Crisp Official Logo */
+    /* Official Logo */
     .tripppp-logo { display: inline-flex; align-items: center; user-select: none; }
-    .tripppp-logo img { height: 30px; width: auto; display: block; object-fit: contain; }
-    .tripppp-logo svg { height: 30px; width: auto; display: block; }
+    .tripppp-logo img, .tripppp-logo svg { height: 30px; width: auto; display: block; object-fit: contain; }
     .tripppp-logo.lg img, .tripppp-logo.lg svg { height: 46px; }
     .tripppp-logo.sm img, .tripppp-logo.sm svg { height: 24px; }
 
@@ -46,13 +45,13 @@
     .user-circle.ok { border-color: var(--accent); color: var(--accent); background: rgba(255,208,0,0.1); }
 
     .loc-bar { padding: 4px 18px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .loc-btn { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: none; color: #FFF; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .loc-txt { display: inline-flex; align-items: center; gap: 6px; color: #FFF; font-size: 14px; font-weight: 700; }
     .search-wrap { padding: 0 18px 16px; position: relative; }
     .search-wrap input { width: 100%; padding: 13px 16px 13px 44px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: #FFF; font-weight: 500; }
     .search-wrap input:focus { outline: none; border-color: var(--accent); }
     .search-icon { position: absolute; left: 34px; top: 50%; transform: translateY(-65%); color: var(--muted); font-size: 15px; pointer-events: none; }
 
-    /* Spacious Container */
+    /* Container */
     .wrap { max-width: 980px; margin: 0 auto; padding: 0 18px 20px; display: flex; flex-direction: column; gap: 22px; }
     .view { display: none; width: 100%; overflow-x: hidden; }
     .view.active { display: block; }
@@ -75,12 +74,12 @@
     .sec-head h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
     .sec-link { font-size: 12px; font-weight: 700; color: var(--accent); background: none; border: none; cursor: pointer; }
 
-    /* 4x2 Categories Grid (Matches Mockup) */
+    /* 4-Col Categories Grid */
     .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .cat-tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 7px; cursor: pointer; transition: border-color 0.15s; }
     .cat-tile.active { border-color: var(--accent); background: rgba(255,208,0,0.08); }
     .cat-tile img { width: 46px; height: 46px; object-fit: cover; border-radius: 11px; background: #0A0A0D; }
-    .cat-tile span { font-size: 11px; font-weight: 600; color: #D4D4D8; }
+    .cat-tile span { font-size: 11px; font-weight: 600; color: #D4D4D8; text-align: center; }
     .cat-tile.active span { color: var(--accent); font-weight: 800; }
 
     /* Promo Card */
@@ -93,14 +92,15 @@
     .promo-pill small { display: block; font-size: 9px; color: var(--muted); }
     .promo-pill strong { font-size: 13px; color: var(--accent); letter-spacing: 0.6px; }
 
-    /* Spacious Product Cards */
+    /* Product Cards */
     .prod-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (min-width: 720px) { .prod-grid { grid-template-columns: repeat(3, 1fr); } }
     .p-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; }
     .p-card.oos { opacity: 0.4; }
-    .p-img-wrap { width: 100%; height: 118px; border-radius: 14px; overflow: hidden; background: #09090C; position: relative; }
+    .p-img-wrap { width: 100%; height: 122px; border-radius: 14px; overflow: hidden; background: #09090C; position: relative; }
     .p-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .p-size-pill { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.78); border: 1px solid var(--line); color: #FFF; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+    .p-disc-pill { position: absolute; top: 8px; right: 8px; background: var(--accent); color: #000; font-size: 9px; font-weight: 900; padding: 3px 6px; border-radius: 6px; }
     .p-name { font-size: 13px; font-weight: 700; line-height: 1.3; color: #FFF; min-height: 34px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .p-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .p-price { font-size: 16px; font-weight: 800; color: #FFF; }
@@ -110,19 +110,17 @@
     .stepper button { width: 26px; height: 30px; border: none; background: transparent; color: var(--accent-ink); font-size: 15px; font-weight: 900; cursor: pointer; }
     .stepper span { min-width: 20px; text-align: center; font-size: 12px; font-weight: 900; }
 
-    /* Clean Docked Bottom Navigation (No Overlap) */
+    /* Docked Bottom Nav */
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(12,12,16,0.96); backdrop-filter: blur(18px); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); z-index: 60; }
     .nav-btn { background: transparent; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 10px; font-weight: 700; cursor: pointer; position: relative; }
     .nav-btn.active { color: var(--accent); }
     .nav-ico { font-size: 18px; line-height: 1; }
     .nav-badge { position: absolute; top: -3px; right: 24%; background: var(--accent); color: var(--accent-ink); font-size: 10px; font-weight: 900; min-width: 17px; height: 17px; border-radius: 99px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
 
-    /* Account Menu List (Matches Mockup) */
+    /* Account Menu & Timeline */
     .menu-list { display: flex; flex-direction: column; gap: 8px; }
     .menu-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: #FFF; font-size: 14px; font-weight: 600; cursor: pointer; }
     .menu-row span:last-child { color: var(--muted); }
-
-    /* Vertical Order Timeline (Matches Mockup) */
     .v-timeline { display: flex; flex-direction: column; gap: 14px; margin: 14px 0; padding-left: 10px; border-left: 2px solid var(--line); }
     .v-step { position: relative; padding-left: 16px; }
     .v-step::before { content: ""; position: absolute; left: -17px; top: 3px; width: 12px; height: 12px; border-radius: 99px; background: var(--card-2); border: 2px solid var(--muted); }
@@ -130,14 +128,12 @@
     .v-step strong { font-size: 13px; display: block; color: var(--muted); }
     .v-step.done strong { color: #FFF; }
     .v-step small { font-size: 11px; color: var(--muted); }
-
-    /* Star Rating */
     .stars { display: flex; gap: 8px; justify-content: center; margin: 12px 0; }
-    .star-btn { font-size: 32px; background: none; border: none; color: #333; cursor: pointer; transition: transform 0.12s; }
+    .star-btn { font-size: 32px; background: none; border: none; color: #333; cursor: pointer; }
     .star-btn.on { color: var(--accent); transform: scale(1.1); }
 
-    /* Shared UI Components */
-    .pro-hero { background: linear-gradient(180deg, #121218 0%, #000 100%); border-bottom: 1px solid var(--line); padding: 18px 18px; }
+    /* Shared Backend UI */
+    .pro-hero { background: linear-gradient(180deg, #121218 0%, #000 100%); border-bottom: 1px solid var(--line); padding: 18px; }
     .pro-hero-top { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .role-tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--accent); background: rgba(255,208,0,0.1); border: 1px solid rgba(255,208,0,0.28); padding: 3px 9px; border-radius: 99px; margin-bottom: 6px; }
 
@@ -283,11 +279,7 @@
 
     <div id="custHeaderSub">
       <div class="loc-bar">
-        <button class="loc-btn" onclick="openStorePickerModal()">
-          <span style="color:var(--accent);">📍</span>
-          <span id="activeStoreLbl">Agartala • Battala Fine Spirits</span>
-          <span style="color:var(--muted);font-size:12px;">▾</span>
-        </button>
+        <div class="loc-txt"><span style="color:var(--accent);">📍</span><span>Agartala • Tripppp! Express</span></div>
         <span id="uiEta" style="font-size:11px;font-weight:800;color:var(--accent);">18 MINS</span>
       </div>
       <div class="search-wrap">
@@ -299,6 +291,7 @@
     <!-- TAB 1: HOME -->
     <div id="cust-sec-home" class="wrap">
       <div id="dryDayNotice" class="dry-notice"></div>
+      <div id="storeClosedNotice" class="dry-notice"></div>
       <div id="surgeStrip" class="surge-strip"></div>
       <div id="activeOrderCard" class="card" style="display:none;"></div>
 
@@ -332,7 +325,7 @@
         </div>
       </div>
 
-      <!-- 4x2 Categories -->
+      <!-- Categories -->
       <div>
         <div class="sec-head">
           <h3>Categories</h3>
@@ -365,7 +358,7 @@
         <div class="meter-track"><div id="mlFill" class="meter-fill"></div></div>
       </div>
 
-      <!-- Top Picks -->
+      <!-- Products -->
       <div>
         <div class="sec-head">
           <h3 id="prodSecTitle">Top Picks for You</h3>
@@ -375,7 +368,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: MY ORDERS (WITH FILTERS + RIDER RATING) -->
+    <!-- TAB 2: MY ORDERS -->
     <div id="cust-sec-orders" class="wrap" style="display:none;padding-top:12px;">
       <div class="sec-head" style="margin-bottom:0;"><h3>My Orders</h3></div>
       <div class="sub-tabs">
@@ -387,12 +380,12 @@
       <div id="custOrdersTabBody"></div>
     </div>
 
-    <!-- TAB 3: ACCOUNT PAGE (MATCHES MOCKUP) -->
+    <!-- TAB 3: ACCOUNT PAGE -->
     <div id="cust-sec-account" class="wrap" style="display:none;padding-top:12px;">
       <div id="accPageBody"></div>
     </div>
 
-    <!-- CLEAN DOCKED BOTTOM NAVIGATION -->
+    <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-cnav="home" onclick="switchCustNav('home')"><span class="nav-ico">⌂</span><span>Home</span></button>
       <button class="nav-btn" data-cnav="orders" onclick="switchCustNav('orders')"><span class="nav-ico">☰</span><span>Orders</span></button>
@@ -401,66 +394,124 @@
     </nav>
   </section>
 
-  <!-- ==================== 2. STORE TABLET PORTAL ==================== -->
+  <!-- ==================== 2. YOUR MAIN STORE PORTAL (#store) ==================== -->
   <section id="view-store" class="view">
     <div id="storeAuth" class="auth-screen">
       <div class="auth-card">
         <div class="tripppp-logo sm" data-logo></div>
-        <h2>Partner Tablet</h2>
-        <p>Select your licensed Agartala store and enter your Merchant PIN.</p>
-        <div class="field"><label>Select Store</label><select id="authStoreSel"></select></div>
-        <div class="field"><label>Merchant PIN</label><input id="authStorePin" type="password" inputmode="numeric" placeholder="Enter PIN" /></div>
-        <button class="btn btn-gold btn-full" onclick="loginPortal('store')">Unlock Store Tablet</button>
+        <h2>Main Store Portal</h2>
+        <p>Solo Operator Console. Enter your Store PIN to manage orders, categories, products & offers.</p>
+        <div class="field"><label>Store PIN</label><input id="authStorePin" type="password" inputmode="numeric" placeholder="Enter PIN" /></div>
+        <button class="btn btn-gold btn-full" onclick="loginPortal('store')">Unlock Main Store</button>
       </div>
     </div>
+
     <div id="storeApp" style="display:none;">
       <div class="pro-hero"><div class="pro-hero-top">
-        <div><span class="role-tag">MERCHANT CONSOLE</span><div style="font-size:20px;font-weight:800;" id="storeNameHead">Store Console</div><div style="font-size:12px;color:var(--muted);" id="storeLicSub"></div></div>
-        <div style="display:flex;gap:8px;"><button id="storeOpenBtn" class="btn btn-sm" onclick="toggleCurrentStoreOpen()">OPEN</button><button class="btn btn-sm" onclick="logoutPortal('store')">Lock</button></div>
+        <div>
+          <span class="role-tag">SOLO MAIN STORE</span>
+          <div class="tripppp-logo sm" data-logo></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="storeOpenBtn" class="btn btn-sm" onclick="toggleMainStoreOpen()">OPEN</button>
+          <button class="btn btn-sm" onclick="logoutPortal('store')">Lock</button>
+        </div>
       </div></div>
+
       <div class="wrap" style="padding-top:16px;">
         <div class="kpi-grid">
           <div class="kpi"><div class="k-lbl">Pending</div><div class="k-val" id="stKpiPend">0</div></div>
           <div class="kpi"><div class="k-lbl">In Transit</div><div class="k-val" id="stKpiAct">0</div></div>
           <div class="kpi"><div class="k-lbl">Sales</div><div class="k-val" id="stKpiRev" style="color:var(--accent);">₹0</div></div>
         </div>
+
         <div class="sub-tabs">
           <button class="a-tab active" data-sttab="live" onclick="switchStoreTab('live')">Live Orders</button>
+          <button class="a-tab" data-sttab="stock" onclick="switchStoreTab('stock')">Products & Stock</button>
+          <button class="a-tab" data-sttab="cats" onclick="switchStoreTab('cats')">Categories</button>
+          <button class="a-tab" data-sttab="offers" onclick="switchStoreTab('offers')">Offers & Discounts</button>
           <button class="a-tab" data-sttab="history" onclick="switchStoreTab('history')">History & Bills</button>
-          <button class="a-tab" data-sttab="stock" onclick="switchStoreTab('stock')">Inventory</button>
-          <button class="a-tab" data-sttab="offers" onclick="switchStoreTab('offers')">Offers</button>
         </div>
-        <div id="sttab-live" class="grid-2"><div class="card"><div class="sec-title">Incoming Orders</div><div id="stPendingList"></div></div><div class="card"><div class="sec-title">Active Dispatch</div><div id="stActiveList"></div></div></div>
-        <div id="sttab-history" class="card" style="display:none;"><div class="sec-title">All Store Orders & A4 Bills</div><div id="stHistoryList"></div></div>
+
+        <!-- Store: Live Orders -->
+        <div id="sttab-live" class="grid-2">
+          <div class="card"><div class="sec-title">Incoming Orders (Accept to Dispatch Rider)</div><div id="stPendingList"></div></div>
+          <div class="card"><div class="sec-title">Active Dispatch</div><div id="stActiveList"></div></div>
+        </div>
+
+        <!-- Store: Full Products & Stock Manager -->
         <div id="sttab-stock" class="grid-2" style="display:none;">
           <div class="card">
             <div class="sec-title" id="stProdFormTitle">Add New Product</div>
             <input type="hidden" id="stEditProdId" />
-            <div class="field"><label>Category</label><select id="stPCat"><option>Whisky</option><option>Beer</option><option>Rum</option><option>Vodka</option><option>Wine</option><option>Mixers</option></select></div>
-            <div class="field"><label>Product Name</label><input id="stPName" placeholder="e.g., Jameson Irish Whiskey" /></div>
-            <div class="grid-2"><div class="field"><label>Size</label><input id="stPSize" placeholder="750 ml" /></div><div class="field"><label>Volume (ml)</label><input id="stPMl" type="number" value="750" /></div></div>
-            <div class="grid-2"><div class="field"><label>Price (₹)</label><input id="stPPrice" type="number" placeholder="950" /></div><div class="field"><label>MRP (₹)</label><input id="stPMrp" type="number" placeholder="1050" /></div></div>
-            <div class="field"><label>Stock</label><input id="stPStock" type="number" value="15" /></div>
-            <div style="display:flex;gap:8px;"><button class="btn btn-gold" style="flex:1;" onclick="saveStoreProduct()">Save Product</button><button id="stCancelEditBtn" class="btn" style="display:none;" onclick="resetStoreProdForm()">Cancel</button></div>
+            <div class="field"><label>Category</label><select id="stPCat"></select></div>
+            <div class="field"><label>Product Name</label><input id="stPName" placeholder="e.g., Johnnie Walker Red Label" /></div>
+            <div class="field"><label>Product Photo URL</label><input id="stPImg" placeholder="https://... (leave blank for category photo)" /></div>
+            <div class="field"><label>Description & Details</label><textarea id="stPDesc" rows="3" placeholder="Tasting notes, origin, or serving details..."></textarea></div>
+            <div class="grid-2">
+              <div class="field"><label>Size Label</label><input id="stPSize" placeholder="750 ml" /></div>
+              <div class="field"><label>Volume (ml)</label><input id="stPMl" type="number" value="750" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Selling Price (₹)</label><input id="stPPrice" type="number" placeholder="950" /></div>
+              <div class="field"><label>MRP (₹)</label><input id="stPMrp" type="number" placeholder="1050" /></div>
+            </div>
+            <div class="field"><label>Stock Units</label><input id="stPStock" type="number" value="15" /></div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-gold" style="flex:1;" onclick="saveStoreProduct()">Save Product</button>
+              <button id="stCancelEditBtn" class="btn" style="display:none;" onclick="resetStoreProdForm()">Cancel</button>
+            </div>
           </div>
-          <div class="card"><div class="sec-title">Store Inventory</div><div id="stStockList" style="max-height:520px;overflow-y:auto;"></div></div>
+          <div class="card">
+            <div class="sec-title">All Products (<span id="stProdCount">0</span>)</div>
+            <div id="stStockList" style="max-height:600px;overflow-y:auto;"></div>
+          </div>
         </div>
+
+        <!-- Store: Category Manager (Add / Edit / Delete) -->
+        <div id="sttab-cats" class="grid-2" style="display:none;">
+          <div class="card">
+            <div class="sec-title" id="stCatFormTitle">Add Category</div>
+            <input type="hidden" id="stEditCatId" />
+            <div class="field"><label>Category Name</label><input id="stCatName" placeholder="e.g., Single Malt, Gin, Snacks" /></div>
+            <div class="field"><label>Category Photo URL</label><input id="stCatImg" placeholder="https://..." /></div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-gold" style="flex:1;" onclick="saveCategory()">Save Category</button>
+              <button id="stCancelCatBtn" class="btn" style="display:none;" onclick="resetCatForm()">Cancel</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="sec-title">Active Categories</div>
+            <div id="stCatList"></div>
+          </div>
+        </div>
+
+        <!-- Store: Offers & Discounts -->
         <div id="sttab-offers" class="grid-2" style="display:none;">
           <div class="card">
-            <div class="sec-title">Create Store Offer</div>
-            <div class="field"><label>Title</label><input id="ofTitle" placeholder="Flat ₹50 Off" /></div>
-            <div class="field"><label>Code</label><input id="ofCode" placeholder="SAVE50" style="text-transform:uppercase;" /></div>
-            <div class="grid-2"><div class="field"><label>Type</label><select id="ofType"><option value="flat">Flat ₹</option><option value="pct">% Off</option></select></div><div class="field"><label>Value</label><input id="ofVal" type="number" placeholder="50" /></div></div>
-            <div class="field"><label>Min Order (₹)</label><input id="ofMin" type="number" value="500" /></div>
+            <div class="sec-title">Create Offer / Promo Code</div>
+            <div class="field"><label>Offer Title</label><input id="ofTitle" placeholder="e.g., Weekend Flat ₹50 Off" /></div>
+            <div class="field"><label>Promo Code</label><input id="ofCode" placeholder="e.g., TRIP50" style="text-transform:uppercase;" /></div>
+            <div class="grid-2">
+              <div class="field"><label>Type</label><select id="ofType"><option value="flat">Flat ₹ Off</option><option value="pct">Percentage % Off</option></select></div>
+              <div class="field"><label>Value</label><input id="ofVal" type="number" placeholder="50" /></div>
+            </div>
+            <div class="field"><label>Min Order Value (₹)</label><input id="ofMin" type="number" value="400" /></div>
             <button class="btn btn-gold btn-full" onclick="addStoreOffer()">+ Publish Offer</button>
           </div>
-          <div class="card"><div class="sec-title">Active Store Offers</div><div id="stOffersList"></div></div>
+          <div class="card"><div class="sec-title">Active Offers & Coupons</div><div id="stOffersList"></div></div>
+        </div>
+
+        <!-- Store: History & Bills -->
+        <div id="sttab-history" class="card" style="display:none;">
+          <div class="sec-title">Order History & A4 Invoices</div>
+          <div id="stHistoryList"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 3. RIDER PORTAL ==================== -->
+  <!-- ==================== 3. RIDER PORTAL (#rider) ==================== -->
   <section id="view-rider" class="view">
     <div id="riderAuth" class="auth-screen">
       <div class="auth-card">
@@ -495,14 +546,14 @@
         </div>
         <div id="rdtab-active" style="display:flex;flex-direction:column;gap:14px;">
           <div id="rdActiveWrap" class="card" style="display:none;"><div class="sec-title">Active Delivery</div><div id="rdActiveBox"></div></div>
-          <div class="card"><div class="sec-title"><span>Nearby Pickups</span><span class="badge ok">Live GPS</span></div><div id="rdAvailList"></div></div>
+          <div class="card"><div class="sec-title"><span>Ready for Pickup</span><span class="badge ok">Live</span></div><div id="rdAvailList"></div></div>
         </div>
-        <div id="rdtab-history" class="card" style="display:none;"><div class="sec-title">Completed Deliveries & Customer Ratings</div><div id="rdHistoryList"></div></div>
+        <div id="rdtab-history" class="card" style="display:none;"><div class="sec-title">Completed Deliveries & Ratings</div><div id="rdHistoryList"></div></div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 4. SUPER ADMIN PORTAL ==================== -->
+  <!-- ==================== 4. SUPER ADMIN PORTAL (#admin) ==================== -->
   <section id="view-admin" class="view">
     <div id="adminAuth" class="auth-screen">
       <div class="auth-card">
@@ -528,11 +579,9 @@
           <button class="a-tab" data-atab="customers" onclick="switchAdminTab('customers')">Customers CRM</button>
           <button class="a-tab" data-atab="coupons" onclick="switchAdminTab('coupons')">Coupons</button>
           <button class="a-tab" data-atab="credits" onclick="switchAdminTab('credits')">Credit Notes</button>
-          <button class="a-tab" data-atab="stock" onclick="switchAdminTab('stock')">Stock</button>
-          <button class="a-tab" data-atab="shops" onclick="switchAdminTab('shops')">Merchants</button>
           <button class="a-tab" data-atab="riders" onclick="switchAdminTab('riders')">Riders</button>
           <button class="a-tab" data-atab="policies" onclick="switchAdminTab('policies')">Policies</button>
-          <button class="a-tab" data-atab="settings" onclick="switchAdminTab('settings')">Frontend & Fees</button>
+          <button class="a-tab" data-atab="settings" onclick="switchAdminTab('settings')">Frontend, Fees & Razorpay</button>
         </div>
 
         <div id="atab-orders" class="card"><div class="sec-title"><span>Live Orders</span><button class="btn btn-sm btn-red" onclick="clearAllOrders()">Clear Orders</button></div><div id="admOrdersList"></div></div>
@@ -550,7 +599,7 @@
             <div class="field"><label>Min Order (₹)</label><input id="cpMin" type="number" value="400" /></div>
             <button class="btn btn-gold btn-full" onclick="addGlobalCoupon()">+ Publish Coupon</button>
           </div>
-          <div class="card"><div class="sec-title">Global Coupons</div><div id="admCouponsList"></div></div>
+          <div class="card"><div class="sec-title">Active Coupons</div><div id="admCouponsList"></div></div>
         </div>
         <div id="atab-credits" class="grid-2" style="display:none;">
           <div class="card">
@@ -562,23 +611,6 @@
             <button class="btn btn-gold btn-full" onclick="issueCreditNote()">+ Issue Credit Note</button>
           </div>
           <div class="card"><div class="sec-title">Credit Notes Ledger</div><div id="admCreditsList"></div></div>
-        </div>
-        <div id="atab-stock" class="grid-2" style="display:none;">
-          <div class="card">
-            <div class="sec-title">Add Product</div>
-            <div class="field"><label>Store</label><select id="npShop"></select></div>
-            <div class="field"><label>Category</label><select id="npCat"><option>Whisky</option><option>Beer</option><option>Rum</option><option>Vodka</option><option>Wine</option><option>Mixers</option></select></div>
-            <div class="field"><label>Name</label><input id="npName" placeholder="Product Name" /></div>
-            <div class="grid-2"><div class="field"><label>Size</label><input id="npSize" placeholder="750 ml" /></div><div class="field"><label>ml</label><input id="npMl" type="number" value="750" /></div></div>
-            <div class="grid-2"><div class="field"><label>Price</label><input id="npPrice" type="number" placeholder="950" /></div><div class="field"><label>MRP</label><input id="npMrp" type="number" placeholder="1050" /></div></div>
-            <div class="field"><label>Stock</label><input id="npStock" type="number" value="15" /></div>
-            <button class="btn btn-gold btn-full" onclick="addProduct()">+ Add Product</button>
-          </div>
-          <div class="card"><div class="sec-title">Stock Control</div><div class="field"><select id="admStockFilter" onchange="renderAdmin()"></select></div><div id="admProdList" style="max-height:480px;overflow-y:auto;"></div></div>
-        </div>
-        <div id="atab-shops" class="grid-2" style="display:none;">
-          <div class="card"><div class="sec-title">Onboard Store</div><div class="field"><label>Name</label><input id="nsName" /></div><div class="field"><label>Area</label><input id="nsArea" /></div><div class="field"><label>License</label><input id="nsLic" /></div><div class="grid-2"><div class="field"><label>Lat</label><input id="nsLat" type="number" step="0.001" value="23.832" /></div><div class="field"><label>Lng</label><input id="nsLng" type="number" step="0.001" value="91.286" /></div></div><button class="btn btn-gold btn-full" onclick="addShop()">+ Onboard Store</button></div>
-          <div class="card"><div class="sec-title">Stores</div><div id="admShopsList"></div></div>
         </div>
         <div id="atab-riders" class="grid-2" style="display:none;">
           <div class="card"><div class="sec-title">Onboard Rider</div><div class="field"><label>Name</label><input id="nrName" /></div><div class="field"><label>Bike</label><input id="nrBike" /></div><div class="field"><label>Zone</label><input id="nrZone" /></div><div class="grid-2"><div class="field"><label>Payout</label><input id="nrPay" type="number" value="40" /></div><div class="field"><label>Lat</label><input id="nrLat" type="number" step="0.001" value="23.834" /></div></div><button class="btn btn-gold btn-full" onclick="addRider()">+ Add Rider</button></div>
@@ -592,9 +624,10 @@
           <button class="btn btn-gold btn-full" onclick="savePolicies()">Save Policies</button>
         </div>
         <div id="atab-settings" class="card" style="display:none;">
-          <div class="sec-title">Frontend & Notifications</div>
+          <div class="sec-title">Frontend, Notifications & Razorpay</div>
           <div class="grid-2"><div class="field"><label>ETA Label</label><input id="setEta" /></div><div class="field"><label>Accent</label><input id="setAccent" type="color" style="height:44px;padding:4px;" /></div></div>
           <div class="field"><label>Dry Day Notification</label><input id="setDryMsg" /></div>
+          <div class="field"><label>Razorpay Key ID (For Future Online Payments)</label><input id="setRzpKey" placeholder="rzp_live_... (Coming Soon)" /></div>
           <div class="sec-title" style="margin-top:12px;">Surcharges</div>
           <div class="toggle-row"><div><strong>Rain Surge</strong></div><div style="display:flex;gap:8px;align-items:center;"><input id="setRainAmt" type="number" style="width:74px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:#FFF;" /><input id="setRainOn" type="checkbox" style="width:20px;height:20px;accent-color:var(--accent);" /></div></div>
           <div class="toggle-row"><div><strong>Late Night</strong></div><div style="display:flex;gap:8px;align-items:center;"><input id="setNightAmt" type="number" style="width:74px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:#FFF;" /><input id="setNightOn" type="checkbox" style="width:20px;height:20px;accent-color:var(--accent);" /></div></div>
@@ -615,12 +648,8 @@
   </section>
 
   <!-- ==================== MODALS ==================== -->
-  <!-- Product Detail Modal (Matches Mockup) -->
-  <div id="prodDetailModal" class="modal-bg">
-    <div class="sheet" id="prodDetailBody"></div>
-  </div>
-
-  <!-- Rate Delivery Partner Modal -->
+  <div id="prodDetailModal" class="modal-bg"><div class="sheet" id="prodDetailBody"></div></div>
+  <div id="trackModal" class="modal-bg"><div class="sheet" id="trackModalBody"></div></div>
   <div id="rateRiderModal" class="modal-bg">
     <div class="sheet" style="text-align:center;">
       <div class="sheet-head"><h3>Rate Delivery Partner</h3><button class="close-x" onclick="closeModal('rateRiderModal')">✕</button></div>
@@ -630,25 +659,10 @@
         <button class="star-btn" onclick="pickStar(3)">★</button><button class="star-btn" onclick="pickStar(4)">★</button>
         <button class="star-btn" onclick="pickStar(5)">★</button>
       </div>
-      <div class="field"><input id="rateNoteIn" placeholder="Add a quick compliment or note (optional)" /></div>
+      <div class="field"><input id="rateNoteIn" placeholder="Add a quick note (optional)" /></div>
       <button class="btn btn-gold btn-full" onclick="submitRiderRating()">Submit Rating</button>
     </div>
   </div>
-
-  <!-- Vertical Track Order Modal -->
-  <div id="trackModal" class="modal-bg">
-    <div class="sheet" id="trackModalBody"></div>
-  </div>
-
-  <!-- Store Picker Modal -->
-  <div id="storePickerModal" class="modal-bg">
-    <div class="sheet">
-      <div class="sheet-head"><h3>Select Agartala Store</h3><button class="close-x" onclick="closeModal('storePickerModal')">✕</button></div>
-      <div id="storePickerList"></div>
-    </div>
-  </div>
-
-  <!-- Help & Policies Modal -->
   <div id="helpModal" class="modal-bg">
     <div class="sheet">
       <div class="sheet-head"><h3>Help & Policies</h3><button class="close-x" onclick="closeModal('helpModal')">✕</button></div>
@@ -662,8 +676,6 @@
       <div id="polDisplayBox" style="font-size:12px;color:var(--muted);line-height:1.6;white-space:pre-line;background:var(--bg-2);padding:12px;border-radius:12px;border:1px solid var(--line);"></div>
     </div>
   </div>
-
-  <!-- Edit Profile / Auth Popup Modal -->
   <div id="accountModal" class="modal-bg">
     <div class="sheet">
       <div class="sheet-head"><div class="tripppp-logo sm" data-logo></div><button class="close-x" onclick="closeModal('accountModal')">✕</button></div>
@@ -694,8 +706,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Wallet Modal -->
   <div id="walletModal" class="modal-bg">
     <div class="sheet">
       <div class="sheet-head"><h3>Wallet & Credit Notes</h3><button class="close-x" onclick="closeModal('walletModal')">✕</button></div>
@@ -706,8 +716,6 @@
       <div id="custCreditsList"></div>
     </div>
   </div>
-
-  <!-- Admin Edit Customer Modal -->
   <div id="editCustModal" class="modal-bg">
     <div class="sheet">
       <div class="sheet-head"><h3>Edit Customer</h3><button class="close-x" onclick="closeModal('editCustModal')">✕</button></div>
@@ -722,8 +730,6 @@
       <button class="btn btn-gold btn-full" onclick="saveAdminCustEdit()">Save & Sync</button>
     </div>
   </div>
-
-  <!-- A4 Bill Modal -->
   <div id="invoiceModal" class="modal-bg">
     <div class="sheet wide">
       <div class="sheet-head"><h3>A4 Tax Invoice</h3><button class="close-x" onclick="closeModal('invoiceModal')">✕</button></div>
@@ -731,13 +737,7 @@
       <div style="display:flex;gap:10px;margin-top:14px;"><button class="btn btn-gold" style="flex:1;" onclick="window.print()">Print / Save A4 PDF</button><button class="btn" onclick="closeModal('invoiceModal')">Close</button></div>
     </div>
   </div>
-
-  <!-- Add More Items Modal -->
-  <div id="addMoreModal" class="modal-bg">
-    <div class="sheet"><div class="sheet-head"><h3>Add More Items</h3><button class="close-x" onclick="closeModal('addMoreModal')">✕</button></div><div id="addMoreList"></div></div>
-  </div>
-
-  <!-- Cart & Checkout Modal -->
+  <div id="addMoreModal" class="modal-bg"><div class="sheet"><div class="sheet-head"><h3>Add More Items</h3><button class="close-x" onclick="closeModal('addMoreModal')">✕</button></div><div id="addMoreList"></div></div></div>
   <div id="cartModal" class="modal-bg">
     <div class="sheet">
       <div class="sheet-head"><h3>My Cart & Checkout</h3><button class="close-x" onclick="closeModal('cartModal')">✕</button></div>
@@ -770,7 +770,7 @@
       </div>
       <div style="margin-top:12px;">
         <div class="pay-box selected"><div><strong>Cash on Delivery (COD)</strong><div id="codCapNote" style="font-size:11px;color:var(--muted);"></div></div><span class="badge ok">ACTIVE</span></div>
-        <div class="pay-box disabled"><div><strong>UPI / Online Payment</strong><div id="onlineCapNote" style="font-size:11px;color:var(--muted);"></div></div><span class="badge">COMING SOON</span></div>
+        <div class="pay-box disabled"><div><strong>Razorpay (UPI / Cards)</strong><div id="onlineCapNote" style="font-size:11px;color:var(--muted);"></div></div><span class="badge">COMING SOON</span></div>
         <div id="codWarn" style="display:none;margin-top:8px;padding:9px 11px;background:var(--red-bg);border:1px solid rgba(255,77,79,0.4);border-radius:9px;color:var(--red);font-size:12px;font-weight:700;"></div>
       </div>
       <button id="placeOrderBtn" class="btn btn-gold btn-full" style="margin-top:14px;padding:14px;font-size:14px;" onclick="placeOrder()">Place Order</button>
@@ -778,66 +778,52 @@
   </div>
 
   <script>
-    /* Sharp, Clean Tripppp! Logo (Auto-uses logo.png if uploaded to GitHub, else crisp SVG) */
     const TRIPPPP_LOGO_HTML = `<img src="logo.png" alt="Tripppp!" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><svg style="display:none;" viewBox="0 0 260 56" xmlns="http://www.w3.org/2000/svg"><text x="6" y="45" font-family="'Arial Black','SF Pro Display',sans-serif" font-weight="900" font-style="italic" font-size="46" letter-spacing="-2.5"><tspan fill="#FFFFFF">Tri</tspan><tspan fill="#FFD000">pppp!</tspan></text></svg>`;
-
     const FALLBACK_IMG = "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=300&q=80";
-    const CAT_PHOTOS = {
-      Whisky: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=240&q=80",
-      Beer: "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=240&q=80",
-      Rum: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=240&q=80",
-      Vodka: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=240&q=80",
-      Wine: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=240&q=80",
-      Mixers: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=240&q=80",
-      Snacks: "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=240&q=80",
-      All: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=240&q=80"
-    };
 
     const DEFAULT_FB_URL = "https://agartala-express-test-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const STORAGE_KEY = "tripppp_suite_v10";
-    const FB_KEY = "tripppp_fb_url_v10";
-    const USER_KEY = "tripppp_logged_phone_v10";
+    const STORAGE_KEY = "tripppp_solo_v11";
+    const FB_KEY = "tripppp_fb_url_v11";
+    const USER_KEY = "tripppp_logged_phone_v11";
     const LIMIT_ML = 4435;
-    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("tripppp_v10") : null;
+    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("tripppp_v11") : null;
     const ZONE_COORDS = { "Battala": [23.829, 91.278], "GB Bazar": [23.858, 91.292], "Kaman Chowmuhani": [23.834, 91.284], "Math Chowmuhani": [23.831, 91.289], "Krishnanagar": [23.839, 91.277] };
 
     const DEFAULT_STATE = {
       settings: {
-        brand: "Tripppp!", eta: "18 MINS", accentColor: "#FFD000",
-        dryDayMsg: "Heads up! In observance of a notified Dry Day in Tripura, deliveries are paused for today. We'll be right back as soon as stores reopen!",
+        brand: "Tripppp!", eta: "18 MINS", accentColor: "#FFD000", storeOpen: true, rzpKey: "",
+        dryDayMsg: "Heads up! In observance of a notified Dry Day in Tripura, deliveries are paused for today. We'll be right back soon!",
         supportPhone: "+91 98620 00000", supportEmail: "hello@tripppp.in",
         deliveryFee: 49, platformFee: 15, cupsPrice: 30, chaknaPrice: 40, maxCodLimit: 1000, maxOnlineLimit: 5000,
         rainOn: false, rainAmt: 25, nightOn: false, nightAmt: 30, customOn: false, customLbl: "Peak Hour Surge", customAmt: 20,
         dryDay: false, storePin: "1234", riderPin: "1111", adminPin: "9999"
       },
       policies: {
-        returnPolicy: "• Sealed bottles with damaged packaging, broken seals, or wrong items delivered can be returned immediately at the doorstep.\n• Opened bottles are non-returnable under Tripura Excise rules.",
+        returnPolicy: "• Sealed bottles with damaged packaging, broken seals, or wrong items delivered can be returned immediately at the doorstep.\n• Opened bottles are non-returnable.",
         refundPolicy: "• Approved refunds are credited instantly as Tripppp! Credit Notes to your account wallet.",
         termsPolicy: "• Strictly for adults aged 21+.\n• Original photo ID must be verified at handover.\n• Legal retail limit: 4.435 L per order."
       },
-      shops: [
-        { id: "shop_1", name: "Battala Fine Spirits", area: "Battala, Agartala", license: "TR/EX/WT/014", open: true, lat: 23.829, lng: 91.278 },
-        { id: "shop_2", name: "GB Bazar Cellars", area: "GB Bazar, Agartala", license: "TR/EX/WT/029", open: true, lat: 23.858, lng: 91.292 },
-        { id: "shop_3", name: "Kaman Chowmuhani Liquors", area: "Central Agartala", license: "TR/EX/WT/042", open: true, lat: 23.834, lng: 91.284 }
+      categories: [
+        { id: "c1", name: "Whisky", img: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=240&q=80" },
+        { id: "c2", name: "Beer", img: "https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=240&q=80" },
+        { id: "c3", name: "Rum", img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=240&q=80" },
+        { id: "c4", name: "Vodka", img: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=240&q=80" },
+        { id: "c5", name: "Wine", img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=240&q=80" },
+        { id: "c6", name: "Mixers", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=240&q=80" },
+        { id: "c7", name: "Snacks", img: "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=240&q=80" }
       ],
       riders: [
         { id: "r1", name: "Rohan Das", bike: "TR-01-AQ-4821", zone: "Battala", payout: 40, online: true, lat: 23.830, lng: 91.279 },
-        { id: "r2", name: "Subham Roy", bike: "TR-01-BL-1904", zone: "GB Bazar", payout: 40, online: true, lat: 23.856, lng: 91.291 },
-        { id: "r3", name: "Bikram Deb", bike: "TR-01-CD-6612", zone: "Kaman Chowmuhani", payout: 40, online: true, lat: 23.835, lng: 91.285 }
+        { id: "r2", name: "Subham Roy", bike: "TR-01-BL-1904", zone: "GB Bazar", payout: 40, online: true, lat: 23.856, lng: 91.291 }
       ],
       catalog: [
-        { id: "p1", shopId: "shop_1", cat: "Whisky", name: "Johnnie Walker Red Label", size: "750 ml", ml: 750, price: 980, mrp: 1050, stock: 12, globalDisabled: false },
-        { id: "p2", shopId: "shop_1", cat: "Vodka", name: "Smirnoff Vodka", size: "750 ml", ml: 750, price: 950, mrp: 990, stock: 14, globalDisabled: false },
-        { id: "p3", shopId: "shop_1", cat: "Whisky", name: "Royal Stag Deluxe", size: "750 ml", ml: 750, price: 740, mrp: 790, stock: 18, globalDisabled: false },
-        { id: "p4", shopId: "shop_1", cat: "Beer", name: "Kingfisher Strong", size: "650 ml", ml: 650, price: 170, mrp: 190, stock: 24, globalDisabled: false },
-        { id: "p5", shopId: "shop_1", cat: "Rum", name: "Old Monk XXX Rum", size: "750 ml", ml: 750, price: 620, mrp: 660, stock: 10, globalDisabled: false },
-        { id: "p6", shopId: "shop_1", cat: "Mixers", name: "Schweppes Soda + Ice", size: "1 L", ml: 0, price: 85, mrp: 100, stock: 30, globalDisabled: false },
-        { id: "p7", shopId: "shop_2", cat: "Whisky", name: "Signature Premier", size: "750 ml", ml: 750, price: 920, mrp: 980, stock: 14, globalDisabled: false },
-        { id: "p8", shopId: "shop_2", cat: "Beer", name: "Budweiser Magnum", size: "650 ml", ml: 650, price: 210, mrp: 230, stock: 20, globalDisabled: false },
-        { id: "p9", shopId: "shop_3", cat: "Whisky", name: "McDowell's No.1", size: "375 ml", ml: 375, price: 320, mrp: 350, stock: 25, globalDisabled: false },
-        { id: "p10", shopId: "shop_3", cat: "Beer", name: "Tuborg Strong", size: "650 ml", ml: 650, price: 165, mrp: 185, stock: 22, globalDisabled: false }
+        { id: "p1", cat: "Whisky", name: "Johnnie Walker Red Label", size: "750 ml", ml: 750, price: 980, mrp: 1050, stock: 12, img: "", desc: "Smooth, vibrant Scotch whisky with hints of spice and smokiness." },
+        { id: "p2", cat: "Vodka", name: "Smirnoff Vodka", size: "750 ml", ml: 750, price: 950, mrp: 990, stock: 14, img: "", desc: "Triple-distilled, extraordinarily pure and smooth classic vodka." },
+        { id: "p3", cat: "Whisky", name: "Royal Stag Deluxe", size: "750 ml", ml: 750, price: 740, mrp: 790, stock: 18, img: "", desc: "Rich blend of grain spirits and imported Scotch malts." },
+        { id: "p4", cat: "Beer", name: "Kingfisher Strong", size: "650 ml", ml: 650, price: 170, mrp: 190, stock: 24, img: "", desc: "Crisp, chilled strong lager brewed for bold refreshment." },
+        { id: "p5", cat: "Rum", name: "Old Monk XXX Rum", size: "750 ml", ml: 750, price: 620, mrp: 660, stock: 10, img: "", desc: "Iconic vatted dark rum with rich caramel and vanilla notes." },
+        { id: "p6", cat: "Mixers", name: "Schweppes Soda + Ice", size: "1 L", ml: 0, price: 85, mrp: 100, stock: 30, img: "", desc: "Sparkling mixer paired with party-ready ice." }
       ],
-      offers: [{ id: "of1", shopId: "shop_1", title: "Flat ₹40 Off on ₹500+", code: "BATTALA40", type: "flat", val: 40, minOrder: 500, active: true }],
       coupons: [{ id: "cp1", code: "TRIP50", title: "Flat ₹50 Off", type: "flat", val: 50, minOrder: 400, active: true }],
       creditNotes: [], customers: [], orders: []
     };
@@ -848,10 +834,9 @@
       d.settings.brand = "Tripppp!";
       if (!d.settings.accentColor || d.settings.accentColor === "#0C831F") d.settings.accentColor = "#FFD000";
       d.policies = Object.assign(structuredClone(DEFAULT_STATE.policies), d.policies || {});
-      d.shops = Array.isArray(d.shops) ? d.shops : structuredClone(DEFAULT_STATE.shops);
+      d.categories = Array.isArray(d.categories) && d.categories.length ? d.categories : structuredClone(DEFAULT_STATE.categories);
       d.riders = Array.isArray(d.riders) ? d.riders : structuredClone(DEFAULT_STATE.riders);
       d.catalog = Array.isArray(d.catalog) ? d.catalog : structuredClone(DEFAULT_STATE.catalog);
-      d.offers = Array.isArray(d.offers) ? d.offers : [];
       d.coupons = Array.isArray(d.coupons) ? d.coupons : structuredClone(DEFAULT_STATE.coupons);
       d.creditNotes = Array.isArray(d.creditNotes) ? d.creditNotes : [];
       d.customers = Array.isArray(d.customers) ? d.customers.map(c => ({ ...c, userId: c.userId || ("TRP-" + String(c.phone || "").slice(-4)), status: c.status || "active" })) : [];
@@ -860,8 +845,8 @@
     }
 
     let state = loadState(), lastStateStr = JSON.stringify(state), lastRiderActiveKey = "";
-    let selectedShopId = state.shops[0]?.id || "", selectedCat = "All", orderFilter = "all", cart = {}, cupsQty = 0, appliedOfferCode = "", activeModifyOrderId = "", ratingOrderId = "", selectedStars = 5;
-    let activeStoreSession = sessionStorage.getItem("ag_store_id") || "", activeRiderSession = sessionStorage.getItem("ag_rider_id") || "", activeAdminSession = sessionStorage.getItem("ag_admin_ok") === "1";
+    let selectedCat = "All", orderFilter = "all", cart = {}, cupsQty = 0, appliedOfferCode = "", activeModifyOrderId = "", ratingOrderId = "", selectedStars = 5;
+    let activeStoreSession = sessionStorage.getItem("ag_store_ok") === "1", activeRiderSession = sessionStorage.getItem("ag_rider_id") || "", activeAdminSession = sessionStorage.getItem("ag_admin_ok") === "1";
 
     function loadState() { try { const raw = localStorage.getItem(STORAGE_KEY); if (!raw) { localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_STATE)); return structuredClone(DEFAULT_STATE); } return normalizeState(JSON.parse(raw)); } catch { return structuredClone(DEFAULT_STATE); } }
     async function saveState() {
@@ -872,10 +857,9 @@
     async function forceSyncUpload() { await saveState(); toast("Synced & uploaded!"); }
     async function pullCloud() {
       const fb = getFbUrl(); if (!fb) return;
-      try { const res = await fetch(`${fb}/state.json`); const d = await res.json(); if (d && d.shops) { const norm = normalizeState(d), nextStr = JSON.stringify(norm); if (nextStr !== lastStateStr) { state = norm; lastStateStr = nextStr; localStorage.setItem(STORAGE_KEY, nextStr); renderEverything(); } } } catch {}
+      try { const res = await fetch(`${fb}/state.json`); const d = await res.json(); if (d && d.catalog) { const norm = normalizeState(d), nextStr = JSON.stringify(norm); if (nextStr !== lastStateStr) { state = norm; lastStateStr = nextStr; localStorage.setItem(STORAGE_KEY, nextStr); renderEverything(); } } } catch {}
     }
 
-    function distKm(lat1, lng1, lat2, lng2) { const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180; const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2; return +(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1); }
     function toast(msg) {
       let el = document.getElementById("toast");
       if (!el) { el = document.createElement("div"); el.id = "toast"; el.style.cssText = "position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#FFD000;color:#000;padding:11px 18px;border-radius:99px;font-size:13px;font-weight:800;z-index:999;box-shadow:0 10px 28px rgba(0,0,0,0.6);transition:opacity 0.2s;max-width:90vw;text-align:center;"; document.body.appendChild(el); }
@@ -883,14 +867,11 @@
     }
     function activeSurges() { const s = state.settings, list = []; if (s.rainOn && Number(s.rainAmt) > 0) list.push({ label: "Rain Surge", amt: Number(s.rainAmt) }); if (s.nightOn && Number(s.nightAmt) > 0) list.push({ label: "Late Night", amt: Number(s.nightAmt) }); if (s.customOn && Number(s.customAmt) > 0) list.push({ label: s.customLbl || "Surcharge", amt: Number(s.customAmt) }); return list; }
     function getCustomerWallet(phone) { return phone ? state.creditNotes.filter(c => c.phone === phone).reduce((sum, c) => sum + Number(c.amt || 0), 0) : 0; }
-    function getRiderAvgRating(riderName) {
-      const rated = state.orders.filter(o => o.riderName === riderName && o.riderRating);
-      if (!rated.length) return "5.0";
-      return (rated.reduce((a, o) => a + Number(o.riderRating), 0) / rated.length).toFixed(1);
-    }
+    function getRiderAvgRating(riderName) { const rated = state.orders.filter(o => o.riderName === riderName && o.riderRating); return rated.length ? (rated.reduce((a, o) => a + Number(o.riderRating), 0) / rated.length).toFixed(1) : "5.0"; }
+    function getCatImg(catName) { const c = state.categories.find(x => x.name === catName); return (c && c.img) ? c.img : FALLBACK_IMG; }
 
     /* ---------- SPLASH & CAROUSEL ---------- */
-    setTimeout(() => { splashScreen.classList.add("hide"); }, 850);
+    setTimeout(() => { splashScreen.classList.add("hide"); }, 800);
     let heroIdx = 0;
     setInterval(() => {
       const el = document.getElementById("heroCarousel"); if (!el || !el.offsetParent) return;
@@ -911,7 +892,7 @@
       renderEverything();
       if (view === "customer" && !sessionStorage.getItem("tripppp_offer_seen")) {
         sessionStorage.setItem("tripppp_offer_seen", "1");
-        setTimeout(() => { welcomeOfferModal.style.display = "flex"; }, 1400);
+        setTimeout(() => { welcomeOfferModal.style.display = "flex"; }, 1300);
       }
     }
 
@@ -925,29 +906,24 @@
       if (tab === "account") renderAccountPage();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
+    function setOrderFilter(f) { orderFilter = f; document.querySelectorAll(".a-tab[data-ofilt]").forEach(b => b.classList.toggle("active", b.dataset.ofilt === f)); renderCustomerOrdersTab(); }
 
-    function setOrderFilter(f) {
-      orderFilter = f;
-      document.querySelectorAll(".a-tab[data-ofilt]").forEach(b => b.classList.toggle("active", b.dataset.ofilt === f));
-      renderCustomerOrdersTab();
-    }
-
-    /* ---------- PRODUCT DETAIL & TRACKING & RATING ---------- */
+    /* ---------- PRODUCT DETAIL, TRACKING & RATING ---------- */
     function openProdDetail(id) {
       const p = state.catalog.find(x => x.id === id); if (!p) return;
-      const imgUrl = p.img || CAT_PHOTOS[p.cat] || FALLBACK_IMG;
+      const imgUrl = p.img || getCatImg(p.cat);
       const pctOff = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
-      const oos = p.globalDisabled || p.stock <= 0;
+      const oos = p.stock <= 0;
       prodDetailBody.innerHTML = `
         <div class="sheet-head"><h3>Product Details</h3><button class="close-x" onclick="closeModal('prodDetailModal')">✕</button></div>
-        <img src="${imgUrl}" onerror="this.src='${FALLBACK_IMG}'" style="width:100%;height:200px;object-fit:cover;border-radius:16px;margin-bottom:14px;" />
+        <img src="${imgUrl}" onerror="this.src='${FALLBACK_IMG}'" style="width:100%;height:210px;object-fit:cover;border-radius:16px;margin-bottom:14px;" />
         <div style="font-size:20px;font-weight:800;">${p.name}</div>
         <div style="font-size:12px;color:var(--accent);margin-top:4px;">★ 4.8 <span style="color:var(--muted);">• ${p.cat} • ${p.size}</span></div>
         <div style="display:flex;align-items:center;gap:10px;margin:12px 0;">
           <span style="font-size:22px;font-weight:900;">₹${p.price}</span>
           ${p.mrp > p.price ? `<span style="font-size:14px;color:var(--muted);text-decoration:line-through;">₹${p.mrp}</span><span class="badge ok">${pctOff}% OFF</span>` : ""}
         </div>
-        <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:16px;">Authentic, sealed retail bottle sourced directly from licensed Agartala partners. Delivered chilled to your doorstep.</p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:18px;">${p.desc || "Authentic, sealed bottle delivered chilled to your doorstep in Agartala."}</p>
         <button class="btn btn-gold btn-full" ${oos ? "disabled" : ""} onclick="updateQty('${p.id}',1);closeModal('prodDetailModal');toast('Added to Cart')">${oos ? "Out of Stock" : "Add to Cart — ₹" + p.price}</button>`;
       prodDetailModal.style.display = "flex";
     }
@@ -958,9 +934,9 @@
       trackModalBody.innerHTML = `
         <div class="sheet-head"><h3>Track Order ${o.id}</h3><button class="close-x" onclick="closeModal('trackModal')">✕</button></div>
         <div class="v-timeline">
-          <div class="v-step ${idx >= 0 ? "done" : ""}"><strong>Order Placed</strong><small>${o.createdAt} • ${o.shopName}</small></div>
-          <div class="v-step ${idx >= 1 ? "done" : ""}"><strong>Store Accepted & Packing</strong><small>${o.invoiceNo || "Waiting for store confirmation"}</small></div>
-          <div class="v-step ${idx >= 2 ? "done" : ""}"><strong>Rider Assigned</strong><small>${o.riderName ? `${o.riderName} (${o.riderBike}) • ★ ${getRiderAvgRating(o.riderName)}` : "Finding closest partner..."}</small></div>
+          <div class="v-step ${idx >= 0 ? "done" : ""}"><strong>Order Placed</strong><small>${o.createdAt} • Tripppp! Express</small></div>
+          <div class="v-step ${idx >= 1 ? "done" : ""}"><strong>Order Accepted & Packing</strong><small>${o.invoiceNo || "Confirming order..."}</small></div>
+          <div class="v-step ${idx >= 2 ? "done" : ""}"><strong>Rider Assigned</strong><small>${o.riderName ? `${o.riderName} (${o.riderBike}) • ★ ${getRiderAvgRating(o.riderName)}` : "Assigning delivery partner..."}</small></div>
           <div class="v-step ${idx >= 3 ? "done" : ""}"><strong>Out for Delivery</strong><small>${o.idCheckedAtDoor ? "21+ ID Verified at Doorstep" : "Keep original " + o.idType + " ready"}</small></div>
           <div class="v-step ${idx >= 4 ? "done" : ""}"><strong>Delivered</strong><small>${o.status === "delivered" ? "Handover complete" : "Expected in ~18 mins"}</small></div>
         </div>
@@ -968,111 +944,53 @@
       trackModal.style.display = "flex";
     }
 
-    function openRateRiderModal(orderId) {
-      const o = state.orders.find(x => x.id === orderId); if (!o) return;
-      ratingOrderId = orderId; selectedStars = 5;
-      rateRiderSub.textContent = `How was your delivery with ${o.riderName || "your Tripppp! Rider"}?`;
-      rateNoteIn.value = "";
-      pickStar(5);
-      rateRiderModal.style.display = "flex";
-    }
-    function pickStar(n) {
-      selectedStars = n;
-      document.querySelectorAll("#starContainer .star-btn").forEach((b, i) => b.classList.toggle("on", i < n));
-    }
-    async function submitRiderRating() {
-      const o = state.orders.find(x => x.id === ratingOrderId); if (!o) return;
-      o.riderRating = selectedStars;
-      o.riderReview = rateNoteIn.value.trim();
-      closeModal("rateRiderModal");
-      await saveState();
-      toast(`Thanks! Rated ${selectedStars}★`);
-    }
+    function openRateRiderModal(orderId) { const o = state.orders.find(x => x.id === orderId); if (!o) return; ratingOrderId = orderId; selectedStars = 5; rateRiderSub.textContent = `How was your delivery with ${o.riderName || "your Tripppp! Rider"}?`; rateNoteIn.value = ""; pickStar(5); rateRiderModal.style.display = "flex"; }
+    function pickStar(n) { selectedStars = n; document.querySelectorAll("#starContainer .star-btn").forEach((b, i) => b.classList.toggle("on", i < n)); }
+    async function submitRiderRating() { const o = state.orders.find(x => x.id === ratingOrderId); if (!o) return; o.riderRating = selectedStars; o.riderReview = rateNoteIn.value.trim(); closeModal("rateRiderModal"); await saveState(); toast(`Thanks! Rated ${selectedStars}★`); }
 
     /* ---------- ACCOUNT PAGE ---------- */
     function renderAccountPage() {
       const u = getUser();
       if (!u) {
-        accPageBody.innerHTML = `
-          <div class="card" style="text-align:center;padding:28px 20px;">
-            <div class="tripppp-logo sm" style="margin-bottom:12px;">${TRIPPPP_LOGO_HTML}</div>
-            <h3 style="font-size:20px;font-weight:800;">Sign In to Tripppp!</h3>
-            <p style="font-size:13px;color:var(--muted);margin:6px 0 18px;">Access your User ID, Wallet Credits, Orders & fast checkout.</p>
-            <button class="btn btn-gold btn-full" onclick="openAccountModal()">Sign In / Create Account</button>
-          </div>
-          <div class="menu-list" style="margin-top:14px;">
-            <div class="menu-row" onclick="openHelpModal()"><span>Help, Support & Policies</span><span>›</span></div>
-          </div>`;
+        accPageBody.innerHTML = `<div class="card" style="text-align:center;padding:28px 20px;"><div class="tripppp-logo sm" style="margin-bottom:12px;">${TRIPPPP_LOGO_HTML}</div><h3 style="font-size:20px;font-weight:800;">Sign In to Tripppp!</h3><p style="font-size:13px;color:var(--muted);margin:6px 0 18px;">Access your User ID, Wallet Credits & Orders.</p><button class="btn btn-gold btn-full" onclick="openAccountModal()">Sign In / Create Account</button></div><div class="menu-list" style="margin-top:14px;"><div class="menu-row" onclick="openHelpModal()"><span>Help, Support & Policies</span><span>›</span></div></div>`;
         return;
       }
-      const wBal = getCustomerWallet(u.phone);
       accPageBody.innerHTML = `
         <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <div class="user-circle ok" style="width:48px;height:48px;font-size:18px;">${u.name[0].toUpperCase()}</div>
-            <div>
-              <div style="font-size:16px;font-weight:800;">${u.name}</div>
-              <div style="font-size:12px;color:var(--muted);">${u.phone} • <span style="color:var(--accent);font-weight:700;">${u.userId}</span></div>
-            </div>
-          </div>
+          <div style="display:flex;align-items:center;gap:12px;"><div class="user-circle ok" style="width:48px;height:48px;font-size:18px;">${u.name[0].toUpperCase()}</div><div><div style="font-size:16px;font-weight:800;">${u.name}</div><div style="font-size:12px;color:var(--muted);">${u.phone} • <span style="color:var(--accent);font-weight:700;">${u.userId}</span></div></div></div>
           <button class="btn btn-sm" onclick="openAccountModal()">Edit</button>
         </div>
         <div class="menu-list" style="margin-top:14px;">
           <div class="menu-row" onclick="switchCustNav('orders')"><span>My Orders & A4 Invoices</span><span>›</span></div>
-          <div class="menu-row" onclick="openWalletModal()"><span>Wallet & Credit Notes (₹${wBal})</span><span>›</span></div>
+          <div class="menu-row" onclick="openWalletModal()"><span>Wallet & Credit Notes (₹${getCustomerWallet(u.phone)})</span><span>›</span></div>
           <div class="menu-row" onclick="openHelpModal()"><span>Help, Support & Policies</span><span>›</span></div>
           <div class="menu-row" style="color:var(--red);" onclick="customerSignOut()"><span>Sign Out</span><span>›</span></div>
         </div>`;
     }
+    function openWalletModal() { const u = getUser(); if (!u) return; custWalletBal.textContent = `₹${getCustomerWallet(u.phone)}`; const list = state.creditNotes.filter(c => c.phone === u.phone); custCreditsList.innerHTML = list.map(c => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${c.id}</strong><div style="font-size:11px;color:var(--muted);">${c.reason} • ${c.date}</div></div><span class="badge ${c.amt >= 0 ? "ok" : "err"}">${c.amt >= 0 ? "+₹" + c.amt : "-₹" + Math.abs(c.amt)}</span></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No credit notes yet.</div>`; walletModal.style.display = "flex"; }
 
-    function openWalletModal() {
-      const u = getUser(); if (!u) return;
-      custWalletBal.textContent = `₹${getCustomerWallet(u.phone)}`;
-      const list = state.creditNotes.filter(c => c.phone === u.phone);
-      custCreditsList.innerHTML = list.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No credit notes yet.</div>` : list.map(c => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${c.id}</strong><div style="font-size:11px;color:var(--muted);">${c.reason} • ${c.date}</div></div><span class="badge ${c.amt >= 0 ? "ok" : "err"}">${c.amt >= 0 ? "+₹" + c.amt : "-₹" + Math.abs(c.amt)}</span></div>`).join("");
-      walletModal.style.display = "flex";
-    }
-
-    function openStorePickerModal() {
-      storePickerList.innerHTML = state.shops.map(sh => `
-        <div class="order-item" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;${sh.id === selectedShopId ? "border-color:var(--accent);" : ""}" onclick="selectShop('${sh.id}');closeModal('storePickerModal')">
-          <div><strong>${sh.name}</strong><div style="font-size:11px;color:var(--muted);">${sh.area}</div></div>
-          <span class="badge ${sh.open ? "ok" : "err"}">${sh.open ? "OPEN" : "CLOSED"}</span>
-        </div>`).join("");
-      storePickerModal.style.display = "flex";
-    }
-
+    /* ---------- PORTAL AUTH & TABS ---------- */
     function loginPortal(type) {
       const s = state.settings;
-      if (type === "store") { if (authStorePin.value !== s.storePin) return toast("Incorrect PIN."); activeStoreSession = authStoreSel.value; sessionStorage.setItem("ag_store_id", activeStoreSession); authStorePin.value = ""; }
+      if (type === "store") { if (authStorePin.value !== s.storePin) return toast("Incorrect PIN."); activeStoreSession = true; sessionStorage.setItem("ag_store_ok", "1"); authStorePin.value = ""; }
       else if (type === "rider") { if (authRiderPin.value !== s.riderPin) return toast("Incorrect PIN."); activeRiderSession = authRiderSel.value; sessionStorage.setItem("ag_rider_id", activeRiderSession); authRiderPin.value = ""; }
       else if (type === "admin") { if (authAdminPin.value !== s.adminPin) return toast("Incorrect PIN."); activeAdminSession = true; sessionStorage.setItem("ag_admin_ok", "1"); authAdminPin.value = ""; }
       renderEverything();
     }
     function logoutPortal(type) {
-      if (type === "store") { activeStoreSession = ""; sessionStorage.removeItem("ag_store_id"); }
+      if (type === "store") { activeStoreSession = false; sessionStorage.removeItem("ag_store_ok"); }
       if (type === "rider") { activeRiderSession = ""; sessionStorage.removeItem("ag_rider_id"); lastRiderActiveKey = ""; }
       if (type === "admin") { activeAdminSession = false; sessionStorage.removeItem("ag_admin_ok"); }
       renderEverything();
     }
-    function switchStoreTab(t) { ["live", "history", "stock", "offers"].forEach(id => { const el = document.getElementById("sttab-" + id); if (el) el.style.display = (id === t) ? (id === "history" ? "block" : "grid") : "none"; }); document.querySelectorAll(".a-tab[data-sttab]").forEach(b => b.classList.toggle("active", b.dataset.sttab === t)); }
+    function switchStoreTab(t) { ["live", "stock", "cats", "offers", "history"].forEach(id => { const el = document.getElementById("sttab-" + id); if (el) el.style.display = (id === t) ? (id === "history" ? "block" : "grid") : "none"; }); document.querySelectorAll(".a-tab[data-sttab]").forEach(b => b.classList.toggle("active", b.dataset.sttab === t)); }
     function switchRiderTab(t) { document.getElementById("rdtab-active").style.display = t === "active" ? "flex" : "none"; document.getElementById("rdtab-history").style.display = t === "history" ? "block" : "none"; document.querySelectorAll(".a-tab[data-rdtab]").forEach(b => b.classList.toggle("active", b.dataset.rdtab === t)); }
-    function switchAdminTab(t) { ["orders", "customers", "coupons", "credits", "stock", "shops", "riders", "policies", "settings"].forEach(id => { const el = document.getElementById("atab-" + id); if (el) el.style.display = (id === t) ? (["orders", "customers", "policies", "settings"].includes(id) ? "block" : "grid") : "none"; }); document.querySelectorAll(".a-tab[data-atab]").forEach(b => b.classList.toggle("active", b.dataset.atab === t)); if (t === "settings") populateAdminSettings(true); if (t === "policies") populateAdminPolicies(true); }
+    function switchAdminTab(t) { ["orders", "customers", "coupons", "credits", "riders", "policies", "settings"].forEach(id => { const el = document.getElementById("atab-" + id); if (el) el.style.display = (id === t) ? (["orders", "customers", "policies", "settings"].includes(id) ? "block" : "grid") : "none"; }); document.querySelectorAll(".a-tab[data-atab]").forEach(b => b.classList.toggle("active", b.dataset.atab === t)); if (t === "settings") populateAdminSettings(true); if (t === "policies") populateAdminPolicies(true); }
     function closeModal(id) { document.getElementById(id).style.display = "none"; }
 
     /* ---------- CUSTOMER AUTH ---------- */
-    function getUser() {
-      const phone = localStorage.getItem(USER_KEY); if (!phone) return null;
-      const u = state.customers.find(c => c.phone === phone) || null;
-      if (u && ["blocked", "suspended", "disabled"].includes(u.status)) { localStorage.removeItem(USER_KEY); toast(`Account ${u.status}.`); return null; }
-      return u;
-    }
-    function openAccountModal() {
-      const u = getUser();
-      if (u) { accLoggedOut.style.display = "none"; accLoggedIn.style.display = "block"; uName.value = u.name; uDob.value = u.dob; uPhone.value = u.phone; uAddr.value = u.addr; uIdType.value = u.idType; }
-      else { accLoggedOut.style.display = "block"; accLoggedIn.style.display = "none"; switchAuthTab("signin"); }
-      accountModal.style.display = "flex";
-    }
+    function getUser() { const phone = localStorage.getItem(USER_KEY); if (!phone) return null; const u = state.customers.find(c => c.phone === phone) || null; if (u && ["blocked", "suspended", "disabled"].includes(u.status)) { localStorage.removeItem(USER_KEY); toast(`Account ${u.status}.`); return null; } return u; }
+    function openAccountModal() { const u = getUser(); if (u) { accLoggedOut.style.display = "none"; accLoggedIn.style.display = "block"; uName.value = u.name; uDob.value = u.dob; uPhone.value = u.phone; uAddr.value = u.addr; uIdType.value = u.idType; } else { accLoggedOut.style.display = "block"; accLoggedIn.style.display = "none"; switchAuthTab("signin"); } accountModal.style.display = "flex"; }
     function switchAuthTab(t) { document.getElementById("auth-signin").style.display = t === "signin" ? "block" : "none"; document.getElementById("auth-signup").style.display = t === "signup" ? "block" : "none"; document.querySelectorAll(".a-tab[data-authtab]").forEach(b => b.classList.toggle("active", b.dataset.authtab === t)); }
     async function customerSignUp() {
       const name = suName.value.trim(), phone = suPhone.value.trim(), pass = suPass.value.trim(), dob = suDob.value, addr = suAddr.value.trim(), idType = suIdType.value;
@@ -1101,11 +1019,10 @@
       if (orderFilter === "ongoing") myOrders = myOrders.filter(o => ["pending","searching_rider","rider_assigned","picked_up"].includes(o.status));
       else if (orderFilter === "delivered") myOrders = myOrders.filter(o => o.status === "delivered");
       else if (orderFilter === "cancelled") myOrders = myOrders.filter(o => ["cancelled","rejected"].includes(o.status));
-
-      custOrdersTabBody.innerHTML = myOrders.length === 0 ? `<div class="card" style="font-size:13px;color:var(--muted);text-align:center;padding:24px;">No orders in this section.</div>` : myOrders.map(o => `
+      custOrdersTabBody.innerHTML = myOrders.map(o => `
         <div class="order-item">
           <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${o.id} • ₹${o.total}</strong><span class="badge ${["cancelled","rejected"].includes(o.status) ? "err" : (o.status === "delivered" ? "grn" : "ok")}">${o.status.replace("_", " ")}</span></div>
-          <div style="font-size:11px;color:var(--muted);margin-top:4px;">${o.shopName} • ${o.createdAt}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">Tripppp! Express • ${o.createdAt}</div>
           <div style="font-size:12px;margin-top:6px;">${o.items.map(i => `${i.qty}× ${i.name}`).join(", ")}</div>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
             <button class="btn btn-sm" onclick="openTrackModal('${o.id}')">Track</button>
@@ -1113,7 +1030,7 @@
             ${o.status === "delivered" && !o.riderRating ? `<button class="btn btn-sm btn-gold" onclick="openRateRiderModal('${o.id}')">★ Rate Rider</button>` : ""}
             ${o.riderRating ? `<span class="badge ok">Rated ${o.riderRating}★</span>` : ""}
           </div>
-        </div>`).join("");
+        </div>`).join("") || `<div class="card" style="font-size:13px;color:var(--muted);text-align:center;padding:24px;">No orders in this section.</div>`;
     }
 
     function openHelpModal() { const s = state.settings, cleanPhone = (s.supportPhone || "").replace(/[^0-9+]/g, ""); helpPhoneTxt.textContent = s.supportPhone; helpEmailTxt.textContent = s.supportEmail; helpCallBtn.href = `tel:${cleanPhone}`; helpWaBtn.href = `https://wa.me/${cleanPhone.replace("+", "")}`; switchPolTab("return"); helpModal.style.display = "flex"; }
@@ -1121,12 +1038,11 @@
 
     function openInvoiceModal(orderId) {
       const o = state.orders.find(x => x.id === orderId); if (!o) return;
-      const sh = state.shops.find(x => x.id === o.shopId) || { name: o.shopName, area: "Agartala, Tripura", license: "TR/EX/WT" };
       const itemSub = o.items.reduce((a, i) => a + i.price * i.qty, 0), disc = o.discount || 0, wal = o.walletUsed || 0;
       const otherFees = Math.max(0, o.total - Math.max(0, itemSub - disc - wal));
       invoicePrintArea.innerHTML = `
         <div class="a4-top">
-          <div><div style="font-size:18px;font-weight:900;font-style:italic;">Tripppp!</div><div style="font-size:14px;font-weight:800;">${sh.name}</div><div>${sh.area} • ${sh.license}</div></div>
+          <div><div style="font-size:20px;font-weight:900;font-style:italic;">Tripppp!</div><div>Agartala Express Delivery</div></div>
           <div style="text-align:right;"><div style="font-size:14px;font-weight:800;">TAX INVOICE</div><div><strong>Invoice:</strong> ${o.invoiceNo || "PENDING"}</div><div><strong>Order:</strong> ${o.id}</div><div><strong>Time:</strong> ${o.createdAt}</div></div>
         </div>
         <div class="a4-grid"><div><strong>${o.customerName}</strong><div>${o.customerPhone}</div><div>${o.customerAddr}</div></div><div><div><strong>Payment:</strong> ${o.paymentMode || "COD"}</div><div><strong>Volume:</strong> ${o.totalMl} ml</div><div><strong>Rider:</strong> ${o.riderName || "Pending"}</div></div></div>
@@ -1142,20 +1058,19 @@
     function updateQty(id, d, ev) {
       if (ev) ev.stopPropagation();
       const p = state.catalog.find(x => x.id === id); if (!p) return;
-      if (d > 0) { if (p.globalDisabled || p.stock <= 0) return toast("Out of stock."); if ((cart[id] || 0) + d > p.stock) return toast(`Only ${p.stock} left.`); if (totalMl() + p.ml > LIMIT_ML) return toast("Exceeds 4.435L limit."); }
+      if (d > 0) { if (p.stock <= 0) return toast("Out of stock."); if ((cart[id] || 0) + d > p.stock) return toast(`Only ${p.stock} left.`); if (totalMl() + p.ml > LIMIT_ML) return toast("Exceeds 4.435L limit."); }
       const n = (cart[id] || 0) + d; if (n <= 0) delete cart[id]; else cart[id] = n;
       renderCustomer(); if (cartModal.style.display === "flex") renderCartModal();
     }
     function changeCups(d) { cupsQty = Math.max(0, cupsQty + d); renderCartModal(); }
-    function selectShop(id) { if (id !== selectedShopId && Object.keys(cart).length) { cart = {}; appliedOfferCode = ""; toast("Cart cleared."); } selectedShopId = id; renderCustomer(); }
     function openCartModal() { promoInput.value = appliedOfferCode; renderCartModal(); cartModal.style.display = "flex"; }
-    function findValidCoupon(code) { const c = code.toUpperCase(); return state.offers.find(x => x.shopId === selectedShopId && x.active && x.code.toUpperCase() === c) || state.coupons.find(x => x.active && x.code.toUpperCase() === c) || null; }
+    function findValidCoupon(code) { return state.coupons.find(x => x.active && x.code.toUpperCase() === code.toUpperCase()) || null; }
     function applyPromoCode() { const code = promoInput.value.trim().toUpperCase(); if (!code) { appliedOfferCode = ""; renderCartModal(); return; } const cp = findValidCoupon(code); if (!cp) return toast("Invalid coupon."); appliedOfferCode = cp.code.toUpperCase(); renderCartModal(); toast(`Coupon ${appliedOfferCode} applied!`); }
     function calcDiscount(sub) { if (!appliedOfferCode) return 0; const cp = findValidCoupon(appliedOfferCode); if (!cp || sub < Number(cp.minOrder || 0)) return 0; return cp.type === "pct" ? Math.round(sub * (Number(cp.val) / 100)) : Math.min(sub, Number(cp.val)); }
     function canModifyOrder(o) { return o && !["delivered", "rejected", "cancelled"].includes(o.status) && (["pending", "searching_rider"].includes(o.status) || (o.placedAtMs && Date.now() - o.placedAtMs < 60000)); }
     async function cancelCustomerOrder(id) { const o = state.orders.find(x => x.id === id); if (!o || !canModifyOrder(o)) return toast("Cannot cancel."); o.status = "cancelled"; o.items.forEach(i => { const p = state.catalog.find(x => x.id === i.id); if (p) p.stock += i.qty; }); if (o.walletUsed > 0) state.creditNotes.unshift({ id: "CN-REF-" + Math.floor(1000 + Math.random() * 9000), phone: o.customerPhone, orderId: o.id, amt: o.walletUsed, reason: "Cancelled order refund", date: new Date().toLocaleDateString() }); await saveState(); toast("Order cancelled."); }
     function openAddMoreModal(id) { activeModifyOrderId = id; renderAddMoreModal(); addMoreModal.style.display = "flex"; }
-    function renderAddMoreModal() { const o = state.orders.find(x => x.id === activeModifyOrderId); if (!o || !canModifyOrder(o)) { closeModal("addMoreModal"); return; } addMoreList.innerHTML = state.catalog.filter(p => p.shopId === o.shopId && !p.globalDisabled && p.stock > 0).map(p => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);"><div><div style="font-size:13px;font-weight:700;">${p.name}</div><div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price}</div></div><button class="btn-plus" onclick="addItemToActiveOrder('${o.id}','${p.id}')">+</button></div>`).join(""); }
+    function renderAddMoreModal() { const o = state.orders.find(x => x.id === activeModifyOrderId); if (!o || !canModifyOrder(o)) { closeModal("addMoreModal"); return; } addMoreList.innerHTML = state.catalog.filter(p => p.stock > 0).map(p => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);"><div><div style="font-size:13px;font-weight:700;">${p.name}</div><div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price}</div></div><button class="btn-plus" onclick="addItemToActiveOrder('${o.id}','${p.id}')">+</button></div>`).join(""); }
     async function addItemToActiveOrder(orderId, prodId) { const o = state.orders.find(x => x.id === orderId), p = state.catalog.find(x => x.id === prodId); if (!o || !p || !canModifyOrder(o) || p.stock <= 0 || o.totalMl + p.ml > LIMIT_ML || o.total + p.price > Number(state.settings.maxCodLimit)) return toast("Limit reached."); const ex = o.items.find(i => i.id === p.id); if (ex) ex.qty += 1; else o.items.push({ id: p.id, name: p.name, size: p.size, ml: p.ml, price: p.price, qty: 1 }); p.stock -= 1; o.total += p.price; o.totalMl += p.ml; await saveState(); renderAddMoreModal(); toast(`Added ${p.name}`); }
 
     function renderCustomer() {
@@ -1163,45 +1078,38 @@
       document.documentElement.style.setProperty("--accent", s.accentColor || "#FFD000");
       uiEta.textContent = s.eta || "18 MINS";
 
-      if (s.dryDay) { dryDayNotice.style.display = "block"; dryDayNotice.innerHTML = `<strong>Tripppp! Notice</strong>${s.dryDayMsg || DEFAULT_STATE.settings.dryDayMsg}`; }
-      else { dryDayNotice.style.display = "none"; }
+      if (s.dryDay) { dryDayNotice.style.display = "block"; dryDayNotice.innerHTML = `<strong>Tripppp! Notice</strong>${s.dryDayMsg || DEFAULT_STATE.settings.dryDayMsg}`; } else { dryDayNotice.style.display = "none"; }
+      if (s.storeOpen === false) { storeClosedNotice.style.display = "block"; storeClosedNotice.innerHTML = `<strong>Currently Closed</strong>We're currently offline. Check back shortly!`; } else { storeClosedNotice.style.display = "none"; }
 
       const surges = activeSurges();
-      if (surges.length) { surgeStrip.style.display = "block"; surgeStrip.textContent = "Active Surcharges: " + surges.map(x => `${x.label} (+₹${x.amt})`).join(" • "); }
-      else { surgeStrip.style.display = "none"; }
+      if (surges.length) { surgeStrip.style.display = "block"; surgeStrip.textContent = "Active Surcharges: " + surges.map(x => `${x.label} (+₹${x.amt})`).join(" • "); } else { surgeStrip.style.display = "none"; }
 
-      const u = getUser();
-      profileBtn.textContent = u ? u.name[0].toUpperCase() : "👤";
-      profileBtn.className = u ? "user-circle ok" : "user-circle";
+      const u = getUser(); profileBtn.textContent = u ? u.name[0].toUpperCase() : "👤"; profileBtn.className = u ? "user-circle ok" : "user-circle";
 
-      if (!state.shops.some(x => x.id === selectedShopId) && state.shops.length) selectedShopId = state.shops[0].id;
-      const activeShop = state.shops.find(x => x.id === selectedShopId);
-      activeStoreLbl.textContent = activeShop ? `Agartala • ${activeShop.name}` : "Agartala";
-
-      const cats = ["Whisky", "Beer", "Rum", "Vodka", "Wine", "Mixers", "Snacks", "All"];
-      catGrid.innerHTML = cats.map(c => `
-        <div class="cat-tile ${selectedCat === c ? "active" : ""}" onclick="selectedCat='${c}';renderCustomer()">
-          <img src="${CAT_PHOTOS[c]}" onerror="this.src='${FALLBACK_IMG}'" alt="${c}" />
-          <span>${c === "All" ? "More" : c}</span>
+      const catList = [...state.categories, { id: "all", name: "All", img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=240&q=80" }];
+      catGrid.innerHTML = catList.map(c => `
+        <div class="cat-tile ${selectedCat === c.name ? "active" : ""}" onclick="selectedCat='${c.name}';renderCustomer()">
+          <img src="${c.img || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${c.name}" />
+          <span>${c.name === "All" ? "All" : c.name}</span>
         </div>`).join("");
 
-      const cp = state.coupons.find(x => x.active);
-      if (cp) { fpTitle.textContent = cp.title; fpCode.textContent = cp.code; }
-
+      const cp = state.coupons.find(x => x.active); if (cp) { fpTitle.textContent = cp.title; fpCode.textContent = cp.code; }
       const ml = totalMl(); mlText.textContent = `${ml} / ${LIMIT_ML} ml`; mlFill.style.width = `${Math.min(100, (ml / LIMIT_ML) * 100)}%`; mlFill.className = ml > 3500 ? "meter-fill warn" : "meter-fill";
       prodSecTitle.textContent = selectedCat === "All" ? "Top Picks for You" : `${selectedCat} Collection`;
 
       const q = searchInput.value.trim().toLowerCase();
-      const items = state.catalog.filter(p => p.shopId === selectedShopId && (selectedCat === "All" || p.cat === selectedCat) && (!q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
+      const items = state.catalog.filter(p => (selectedCat === "All" || p.cat === selectedCat) && (!q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
 
-      prodGrid.innerHTML = items.length === 0 ? `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;">No drinks found in this category.</div>` : items.map(p => {
-        const qty = cart[p.id] || 0, oos = p.globalDisabled || p.stock <= 0;
-        const imgUrl = p.img || CAT_PHOTOS[p.cat] || FALLBACK_IMG;
+      prodGrid.innerHTML = items.length === 0 ? `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;">No drinks found.</div>` : items.map(p => {
+        const qty = cart[p.id] || 0, oos = p.stock <= 0;
+        const imgUrl = p.img || getCatImg(p.cat);
+        const pctOff = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
         return `
           <div class="p-card ${oos ? "oos" : ""}" onclick="openProdDetail('${p.id}')">
             <div class="p-img-wrap">
               <img src="${imgUrl}" onerror="this.src='${FALLBACK_IMG}'" alt="${p.name}" />
               <span class="p-size-pill">${p.size}</span>
+              ${pctOff > 0 ? `<span class="p-disc-pill">${pctOff}% OFF</span>` : ""}
             </div>
             <div class="p-name">${p.name}</div>
             <div class="p-foot">
@@ -1219,12 +1127,11 @@
       const ord = u ? state.orders.find(o => o.customerPhone === u.phone) : null;
       if (!ord) { activeOrderCard.style.display = "none"; return; }
       const modifiable = canModifyOrder(ord), isClosed = ["rejected", "cancelled"].includes(ord.status);
-
       activeOrderCard.style.display = "block";
       activeOrderCard.innerHTML = `
         <div class="sec-title" style="margin-bottom:6px;"><span>Latest Order ${ord.id}</span><span class="badge ${isClosed ? "err" : (ord.status === "delivered" ? "grn" : "ok")}">${ord.status.replace("_", " ")}</span></div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div><strong>${ord.shopName} • ₹${ord.total}</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">${ord.riderName ? `Rider: ${ord.riderName} (★ ${getRiderAvgRating(ord.riderName)})` : "Processing order..."}</div></div>
+          <div><strong>Tripppp! Express • ₹${ord.total}</strong><div style="font-size:11px;color:var(--muted);margin-top:2px;">${ord.riderName ? `Rider: ${ord.riderName} (★ ${getRiderAvgRating(ord.riderName)})` : "Processing order..."}</div></div>
           <button class="btn btn-sm btn-gold" onclick="openTrackModal('${ord.id}')">Track</button>
         </div>
         ${modifiable ? `<div style="display:flex;gap:8px;margin-top:10px;"><button class="btn btn-sm" style="flex:1;" onclick="openAddMoreModal('${ord.id}')">+ Add Items</button><button class="btn btn-sm btn-red" style="flex:1;" onclick="cancelCustomerOrder('${ord.id}')">Cancel</button></div>` : ""}
@@ -1254,14 +1161,14 @@
       bSub.textContent = `₹${sub}`; bAdd.textContent = `₹${add}`; bDel.textContent = `₹${s.deliveryFee}`; bPlat.textContent = `₹${s.platformFee}`; bTotal.textContent = `₹${tot}`;
       codCapNote.textContent = `Up to ₹${s.maxCodLimit}`; onlineCapNote.textContent = `Up to ₹${s.maxOnlineLimit}`;
       const overCod = tot > Number(s.maxCodLimit); codWarn.style.display = overCod ? "block" : "none"; codWarn.textContent = `COD limit is ₹${s.maxCodLimit}.`;
-      placeOrderBtn.disabled = sub === 0 || overCod || s.dryDay; placeOrderBtn.textContent = u ? (s.dryDay ? "Paused (Dry Day)" : "Place Order") : "Sign In / Sign Up to Order";
+      placeOrderBtn.disabled = sub === 0 || overCod || s.dryDay || s.storeOpen === false;
+      placeOrderBtn.textContent = u ? (s.dryDay ? "Paused (Dry Day)" : (s.storeOpen === false ? "Store Closed" : "Place Order")) : "Sign In / Sign Up to Order";
     }
 
     async function placeOrder() {
       const u = getUser(); if (!u) { closeModal("cartModal"); toast("Sign In to place orders."); return openAccountModal(); }
       if (u.status === "restricted") return toast("Account restricted.");
-      const s = state.settings, shop = state.shops.find(x => x.id === selectedShopId);
-      if (s.dryDay || !shop || !shop.open) return toast("Ordering unavailable.");
+      const s = state.settings; if (s.dryDay || s.storeOpen === false) return toast("Ordering unavailable.");
       const items = Object.entries(cart).map(([id, qty]) => { const p = state.catalog.find(x => x.id === id); return { id, name: p.name, size: p.size, ml: p.ml, price: p.price, qty }; });
       if (!items.length) return;
       const first = isFirstOrder(), sub = items.reduce((a, i) => a + i.price * i.qty, 0);
@@ -1274,40 +1181,64 @@
       items.forEach(i => { const p = state.catalog.find(x => x.id === i.id); if (p) p.stock = Math.max(0, p.stock - i.qty); });
       const newId = "TRP-" + Math.floor(1000 + Math.random() * 9000);
       if (walUsed > 0) state.creditNotes.unshift({ id: "CN-USE-" + Math.floor(1000 + Math.random() * 9000), phone: u.phone, orderId: newId, amt: -walUsed, reason: "Redeemed on " + newId, date: new Date().toLocaleDateString() });
-      state.orders.unshift({ id: newId, otp: String(Math.floor(1000 + Math.random() * 9000)), shopId: shop.id, shopName: shop.name, customerName: u.name, customerPhone: u.phone, customerAddr: u.addr, idType: u.idType, items, cupsQty, chaknaFree: chaknaToggle.checked && first, chaknaPaid: chaknaToggle.checked && !first, discount: disc, promoCode: disc > 0 ? appliedOfferCode : "", walletUsed: walUsed, totalMl: totalMl(), total, paymentMode: "COD", status: "pending", invoiceNo: null, riderName: null, riderBike: null, idCheckedAtDoor: false, placedAtMs: Date.now(), createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+      state.orders.unshift({ id: newId, otp: String(Math.floor(1000 + Math.random() * 9000)), customerName: u.name, customerPhone: u.phone, customerAddr: u.addr, idType: u.idType, items, cupsQty, chaknaFree: chaknaToggle.checked && first, chaknaPaid: chaknaToggle.checked && !first, discount: disc, promoCode: disc > 0 ? appliedOfferCode : "", walletUsed: walUsed, totalMl: totalMl(), total, paymentMode: "COD", status: "pending", invoiceNo: null, riderName: null, riderBike: null, idCheckedAtDoor: false, placedAtMs: Date.now(), createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
       cart = {}; cupsQty = 0; appliedOfferCode = ""; useWalletToggle.checked = false; closeModal("cartModal");
       animSub.textContent = `Order ID: ${newId} • ₹${total} COD`; orderAnimOverlay.style.display = "flex";
       await saveState();
     }
 
-    /* ---------- STORE, RIDER & ADMIN RENDERERS ---------- */
+    /* ---------- YOUR SOLO MAIN STORE PORTAL ---------- */
     function renderStore() {
-      const prevSel = authStoreSel.value; authStoreSel.innerHTML = state.shops.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
-      if (prevSel && state.shops.some(s => s.id === prevSel)) authStoreSel.value = prevSel;
-      const unlocked = activeStoreSession && state.shops.some(s => s.id === activeStoreSession);
-      storeAuth.style.display = unlocked ? "none" : "flex"; storeApp.style.display = unlocked ? "block" : "none";
-      if (!unlocked) return;
-      const shop = state.shops.find(s => s.id === activeStoreSession);
-      storeNameHead.textContent = shop.name; storeLicSub.textContent = `${shop.area} • ${shop.license}`;
-      storeOpenBtn.textContent = shop.open ? "OPEN" : "CLOSED"; storeOpenBtn.className = shop.open ? "btn btn-sm btn-green" : "btn btn-sm btn-red";
-      const list = state.orders.filter(o => o.shopId === shop.id), pend = list.filter(o => o.status === "pending"), act = list.filter(o => ["searching_rider", "rider_assigned", "picked_up"].includes(o.status));
-      stKpiPend.textContent = pend.length; stKpiAct.textContent = act.length; stKpiRev.textContent = `₹${list.filter(o => o.status === "delivered").reduce((a, o) => a + o.total, 0)}`;
-      stPendingList.innerHTML = pend.map(o => `<div class="order-item"><div style="display:flex;justify-content:space-between;"><strong>${o.id} • ₹${o.total}</strong><span class="badge">${o.totalMl} ml</span></div><div style="font-size:12px;color:var(--muted);margin:4px 0;">${o.customerName} (${o.customerPhone}) • ${o.customerAddr}</div><div style="font-size:12px;">${o.items.map(i => `${i.qty}× ${i.name}`).join("<br>")}</div><div style="display:flex;gap:8px;margin-top:10px;"><button class="btn btn-gold btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','searching_rider')">Accept & Find Rider</button><button class="btn btn-red btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','rejected')">Decline</button></div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No incoming orders.</div>`;
-      stActiveList.innerHTML = act.map(o => `<div class="order-item"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>${o.id}</strong><select onchange="setOrderStatus('${o.id}', this.value)" style="padding:4px 7px;border-radius:7px;border:1px solid var(--line);font-size:11px;font-weight:700;background:var(--card);color:#FFF;">${["searching_rider","rider_assigned","picked_up","delivered"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st.replace("_"," ").toUpperCase()}</option>`).join("")}</select></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;"><span style="font-size:12px;color:var(--muted);">${o.riderName || "Finding rider..."} • ₹${o.total}</span><button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button></div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No active deliveries.</div>`;
-      stHistoryList.innerHTML = list.map(o => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${o.id}</strong> • ${o.customerName}<div style="font-size:11px;color:var(--muted);">${o.createdAt} • ₹${o.total}</div></div><button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No orders yet.</div>`;
-      stStockList.innerHTML = state.catalog.filter(p => p.shopId === shop.id).map(p => `<div class="order-item"><div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${p.name}</strong> <span class="badge">${p.cat}</span><div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price}</div></div><div style="display:flex;gap:5px;"><button class="btn btn-sm" onclick="editStoreProduct('${p.id}')">Edit</button><button class="btn btn-sm btn-red" onclick="deleteProduct('${p.id}')">Del</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;"><div style="display:flex;align-items:center;gap:6px;font-size:12px;"><span>Stock:</span><button class="btn btn-sm" onclick="adjustStock('${p.id}',-1)">-</button><strong>${p.stock}</strong><button class="btn btn-sm" onclick="adjustStock('${p.id}',1)">+</button></div><button class="btn btn-sm ${p.stock === 0 ? "btn-red" : ""}" onclick="toggleStoreOOS('${p.id}')">${p.stock === 0 ? "Mark In Stock" : "Out of Stock"}</button></div></div>`).join("");
-      stOffersList.innerHTML = state.offers.filter(o => o.shopId === shop.id).map(o => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${o.title}</strong> <span class="badge ok">${o.code}</span></div><div style="display:flex;gap:6px;"><button class="btn btn-sm ${o.active ? "btn-gold" : ""}" onclick="toggleOfferActive('${o.id}')">${o.active ? "ON" : "OFF"}</button><button class="btn btn-sm btn-red" onclick="deleteOffer('${o.id}')">Del</button></div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No offers yet.</div>`;
-    }
-    function editStoreProduct(id) { const p = state.catalog.find(x => x.id === id); if (!p) return; stEditProdId.value = p.id; stPCat.value = p.cat; stPName.value = p.name; stPSize.value = p.size; stPMl.value = p.ml; stPPrice.value = p.price; stPMrp.value = p.mrp; stPStock.value = p.stock; stProdFormTitle.textContent = "Edit Product"; stCancelEditBtn.style.display = "inline-flex"; }
-    function resetStoreProdForm() { stEditProdId.value = ""; stPName.value = ""; stPPrice.value = ""; stPMrp.value = ""; stPStock.value = 15; stProdFormTitle.textContent = "Add New Product"; stCancelEditBtn.style.display = "none"; }
-    async function saveStoreProduct() { if (!stPName.value.trim() || !stPPrice.value) return toast("Enter name & price."); const id = stEditProdId.value; if (id) { const p = state.catalog.find(x => x.id === id); if (p) { p.cat = stPCat.value; p.name = stPName.value.trim(); p.size = stPSize.value.trim() || "750 ml"; p.ml = Number(stPMl.value) || 0; p.price = Number(stPPrice.value); p.mrp = Number(stPMrp.value) || p.price; p.stock = Number(stPStock.value) || 0; } } else { state.catalog.push({ id: "p_" + Date.now(), shopId: activeStoreSession, cat: stPCat.value, name: stPName.value.trim(), size: stPSize.value.trim() || "750 ml", ml: Number(stPMl.value) || 0, price: Number(stPPrice.value), mrp: Number(stPMrp.value) || Number(stPPrice.value), stock: Number(stPStock.value) || 10, globalDisabled: false }); } resetStoreProdForm(); await saveState(); toast("Saved."); }
-    async function toggleStoreOOS(id) { const p = state.catalog.find(x => x.id === id); if (!p) return; p.stock = p.stock === 0 ? 10 : 0; await saveState(); }
-    async function addStoreOffer() { if (!ofTitle.value.trim() || !ofCode.value.trim() || !ofVal.value) return toast("Fill details."); state.offers.push({ id: "of_" + Date.now(), shopId: activeStoreSession, title: ofTitle.value.trim(), code: ofCode.value.trim().toUpperCase(), type: ofType.value, val: Number(ofVal.value), minOrder: Number(ofMin.value) || 0, active: true }); ofTitle.value = ""; ofCode.value = ""; ofVal.value = ""; await saveState(); toast("Published."); }
-    async function toggleOfferActive(id) { const o = state.offers.find(x => x.id === id); if (!o) return; o.active = !o.active; await saveState(); }
-    async function deleteOffer(id) { state.offers = state.offers.filter(x => x.id !== id); await saveState(); }
-    async function toggleCurrentStoreOpen() { const s = state.shops.find(x => x.id === activeStoreSession); if (!s) return; s.open = !s.open; await saveState(); }
-    async function setOrderStatus(id, status) { const o = state.orders.find(x => x.id === id); if (!o) return; o.status = status; if (status === "searching_rider" && !o.invoiceNo) o.invoiceNo = "INV-TRP-" + Math.floor(1000 + Math.random() * 9000); await saveState(); toast(`Order ${id} → ${status.replace("_", " ")}`); }
+      storeAuth.style.display = activeStoreSession ? "none" : "flex"; storeApp.style.display = activeStoreSession ? "block" : "none";
+      if (!activeStoreSession) return;
+      const isOpen = state.settings.storeOpen !== false;
+      storeOpenBtn.textContent = isOpen ? "OPEN" : "CLOSED"; storeOpenBtn.className = isOpen ? "btn btn-sm btn-green" : "btn btn-sm btn-red";
 
+      const list = state.orders, pend = list.filter(o => o.status === "pending"), act = list.filter(o => ["searching_rider", "rider_assigned", "picked_up"].includes(o.status));
+      stKpiPend.textContent = pend.length; stKpiAct.textContent = act.length; stKpiRev.textContent = `₹${list.filter(o => o.status === "delivered").reduce((a, o) => a + o.total, 0)}`;
+
+      stPendingList.innerHTML = pend.map(o => `<div class="order-item"><div style="display:flex;justify-content:space-between;"><strong>${o.id} • ₹${o.total}</strong><span class="badge">${o.totalMl} ml</span></div><div style="font-size:12px;color:var(--muted);margin:4px 0;">${o.customerName} (${o.customerPhone}) • ${o.customerAddr}</div><div style="font-size:12px;">${o.items.map(i => `${i.qty}× ${i.name}`).join("<br>")}</div><div style="display:flex;gap:8px;margin-top:10px;"><button class="btn btn-gold btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','searching_rider')">Accept & Dispatch Rider</button><button class="btn btn-red btn-sm" style="flex:1;" onclick="setOrderStatus('${o.id}','rejected')">Decline</button></div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No incoming orders.</div>`;
+      stActiveList.innerHTML = act.map(o => `<div class="order-item"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>${o.id}</strong><select onchange="setOrderStatus('${o.id}', this.value)" style="padding:4px 7px;border-radius:7px;border:1px solid var(--line);font-size:11px;font-weight:700;background:var(--card);color:#FFF;">${["searching_rider","rider_assigned","picked_up","delivered"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st.replace("_"," ").toUpperCase()}</option>`).join("")}</select></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;"><span style="font-size:12px;color:var(--muted);">${o.riderName || "Waiting for rider..."} • ₹${o.total}</span><button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button></div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No active deliveries.</div>`;
+      stHistoryList.innerHTML = list.map(o => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${o.id}</strong> • ${o.customerName}<div style="font-size:11px;color:var(--muted);">${o.createdAt} • ₹${o.total}</div></div><button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No orders yet.</div>`;
+
+      const prevCat = stPCat.value;
+      stPCat.innerHTML = state.categories.map(c => `<option value="${c.name}">${c.name}</option>`).join("");
+      if (prevCat && state.categories.some(c => c.name === prevCat)) stPCat.value = prevCat;
+
+      stProdCount.textContent = state.catalog.length;
+      stStockList.innerHTML = state.catalog.map(p => `<div class="order-item"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div style="display:flex;align-items:center;gap:10px;"><img src="${p.img || getCatImg(p.cat)}" onerror="this.src='${FALLBACK_IMG}'" style="width:42px;height:42px;border-radius:8px;object-fit:cover;" /><div><strong>${p.name}</strong> <span class="badge">${p.cat}</span><div style="font-size:11px;color:var(--muted);">${p.size} • ₹${p.price} (MRP ₹${p.mrp})</div></div></div><div style="display:flex;gap:5px;"><button class="btn btn-sm" onclick="editStoreProduct('${p.id}')">Edit</button><button class="btn btn-sm btn-red" onclick="deleteProduct('${p.id}')">Del</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;"><div style="display:flex;align-items:center;gap:6px;font-size:12px;"><span>Stock:</span><button class="btn btn-sm" onclick="adjustStock('${p.id}',-1)">-</button><strong>${p.stock}</strong><button class="btn btn-sm" onclick="adjustStock('${p.id}',1)">+</button></div><button class="btn btn-sm ${p.stock === 0 ? "btn-red" : ""}" onclick="toggleStoreOOS('${p.id}')">${p.stock === 0 ? "Mark In Stock" : "Out of Stock"}</button></div></div>`).join("");
+
+      stCatList.innerHTML = state.categories.map(c => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div style="display:flex;align-items:center;gap:10px;"><img src="${c.img || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" style="width:40px;height:40px;border-radius:8px;object-fit:cover;" /><strong>${c.name}</strong></div><div style="display:flex;gap:6px;"><button class="btn btn-sm" onclick="editCategory('${c.id}')">Edit</button><button class="btn btn-sm btn-red" onclick="deleteCategory('${c.id}')">Del</button></div></div>`).join("");
+      stOffersList.innerHTML = state.coupons.map(o => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${o.title}</strong> <span class="badge ok">${o.code}</span><div style="font-size:11px;color:var(--muted);">${o.type === "pct" ? o.val + "% OFF" : "₹" + o.val + " OFF"} • Min ₹${o.minOrder}</div></div><div style="display:flex;gap:6px;"><button class="btn btn-sm ${o.active ? "btn-gold" : ""}" onclick="toggleGlobalCoupon('${o.id}')">${o.active ? "ON" : "OFF"}</button><button class="btn btn-sm btn-red" onclick="deleteGlobalCoupon('${o.id}')">Del</button></div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No offers yet.</div>`;
+    }
+
+    function editStoreProduct(id) { const p = state.catalog.find(x => x.id === id); if (!p) return; stEditProdId.value = p.id; stPCat.value = p.cat; stPName.value = p.name; stPImg.value = p.img || ""; stPDesc.value = p.desc || ""; stPSize.value = p.size; stPMl.value = p.ml; stPPrice.value = p.price; stPMrp.value = p.mrp; stPStock.value = p.stock; stProdFormTitle.textContent = "Edit Product"; stCancelEditBtn.style.display = "inline-flex"; }
+    function resetStoreProdForm() { stEditProdId.value = ""; stPName.value = ""; stPImg.value = ""; stPDesc.value = ""; stPPrice.value = ""; stPMrp.value = ""; stPStock.value = 15; stProdFormTitle.textContent = "Add New Product"; stCancelEditBtn.style.display = "none"; }
+    async function saveStoreProduct() {
+      if (!stPName.value.trim() || !stPPrice.value) return toast("Enter name & price.");
+      const id = stEditProdId.value;
+      if (id) { const p = state.catalog.find(x => x.id === id); if (p) { p.cat = stPCat.value; p.name = stPName.value.trim(); p.img = stPImg.value.trim(); p.desc = stPDesc.value.trim(); p.size = stPSize.value.trim() || "750 ml"; p.ml = Number(stPMl.value) || 0; p.price = Number(stPPrice.value); p.mrp = Number(stPMrp.value) || p.price; p.stock = Number(stPStock.value) || 0; } }
+      else { state.catalog.unshift({ id: "p_" + Date.now(), cat: stPCat.value, name: stPName.value.trim(), img: stPImg.value.trim(), desc: stPDesc.value.trim(), size: stPSize.value.trim() || "750 ml", ml: Number(stPMl.value) || 0, price: Number(stPPrice.value), mrp: Number(stPMrp.value) || Number(stPPrice.value), stock: Number(stPStock.value) || 10 }); }
+      resetStoreProdForm(); await saveState(); toast("Product saved!");
+    }
+    function editCategory(id) { const c = state.categories.find(x => x.id === id); if (!c) return; stEditCatId.value = c.id; stCatName.value = c.name; stCatImg.value = c.img || ""; stCatFormTitle.textContent = "Edit Category"; stCancelCatBtn.style.display = "inline-flex"; }
+    function resetCatForm() { stEditCatId.value = ""; stCatName.value = ""; stCatImg.value = ""; stCatFormTitle.textContent = "Add Category"; stCancelCatBtn.style.display = "none"; }
+    async function saveCategory() {
+      if (!stCatName.value.trim()) return toast("Enter category name.");
+      const id = stEditCatId.value;
+      if (id) { const c = state.categories.find(x => x.id === id); if (c) { const oldName = c.name; c.name = stCatName.value.trim(); c.img = stCatImg.value.trim(); state.catalog.forEach(p => { if (p.cat === oldName) p.cat = c.name; }); } }
+      else { state.categories.push({ id: "cat_" + Date.now(), name: stCatName.value.trim(), img: stCatImg.value.trim() || FALLBACK_IMG }); }
+      resetCatForm(); await saveState(); toast("Category saved!");
+    }
+    async function deleteCategory(id) { state.categories = state.categories.filter(x => x.id !== id); await saveState(); toast("Category removed."); }
+    async function toggleStoreOOS(id) { const p = state.catalog.find(x => x.id === id); if (!p) return; p.stock = p.stock === 0 ? 10 : 0; await saveState(); }
+    async function addStoreOffer() { if (!ofTitle.value.trim() || !ofCode.value.trim() || !ofVal.value) return toast("Fill details."); state.coupons.unshift({ id: "cp_" + Date.now(), title: ofTitle.value.trim(), code: ofCode.value.trim().toUpperCase(), type: ofType.value, val: Number(ofVal.value), minOrder: Number(ofMin.value) || 0, active: true }); ofTitle.value = ""; ofCode.value = ""; ofVal.value = ""; await saveState(); toast("Offer published!"); }
+    async function toggleMainStoreOpen() { state.settings.storeOpen = state.settings.storeOpen === false ? true : false; await saveState(); }
+    async function setOrderStatus(id, status) { const o = state.orders.find(x => x.id === id); if (!o) return; o.status = status; if (status === "searching_rider" && !o.invoiceNo) o.invoiceNo = "INV-TRP-" + Math.floor(1000 + Math.random() * 9000); await saveState(); toast(`Order ${id} → ${status.replace("_", " ")}`); }
+    async function adjustStock(id, d) { const p = state.catalog.find(x => x.id === id); if (!p) return; p.stock = Math.max(0, p.stock + d); await saveState(); }
+    async function deleteProduct(id) { state.catalog = state.catalog.filter(x => x.id !== id); await saveState(); }
+
+    /* ---------- RIDER & SUPER ADMIN ---------- */
     function renderRider() {
       const prevSel = authRiderSel.value; authRiderSel.innerHTML = state.riders.map(r => `<option value="${r.id}">${r.name} (${r.zone})</option>`).join("");
       if (prevSel && state.riders.some(r => r.id === prevSel)) authRiderSel.value = prevSel;
@@ -1320,7 +1251,7 @@
       if (ZONE_COORDS[r.zone]) riderZoneSel.value = r.zone;
       const done = state.orders.filter(o => o.status === "delivered" && o.riderName === r.name);
       rdDone.textContent = done.length; rdEarn.textContent = `₹${done.length * r.payout}`; rdRating.textContent = `★ ${getRiderAvgRating(r.name)}`;
-      rdHistoryList.innerHTML = done.map(o => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${o.id}</strong> • ${o.shopName}${o.riderReview ? `<div style="font-size:11px;color:var(--muted);">"${o.riderReview}"</div>` : ""}</div><div style="display:flex;gap:6px;">${o.riderRating ? `<span class="badge ok">${o.riderRating}★</span>` : ""}<span class="badge grn">+₹${r.payout}</span></div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No deliveries yet.</div>`;
+      rdHistoryList.innerHTML = done.map(o => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${o.id}</strong>${o.riderReview ? `<div style="font-size:11px;color:var(--muted);">"${o.riderReview}"</div>` : ""}</div><div style="display:flex;gap:6px;">${o.riderRating ? `<span class="badge ok">${o.riderRating}★</span>` : ""}<span class="badge grn">+₹${r.payout}</span></div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No deliveries yet.</div>`;
 
       const act = state.orders.find(o => o.riderName === r.name && ["rider_assigned", "picked_up"].includes(o.status));
       const activeKey = act ? `${act.id}|${act.status}|${act.idCheckedAtDoor}|${act.total}` : "NONE";
@@ -1330,18 +1261,18 @@
           rdActiveWrap.style.display = "block";
           rdActiveBox.innerHTML = `
             <div style="display:flex;justify-content:space-between;"><strong>${act.id} • ${act.invoiceNo}</strong><span class="badge ok">Collect ₹${act.total} COD</span></div>
-            <div style="font-size:12px;color:var(--muted);margin-top:6px;"><strong>Pickup:</strong> ${act.shopName}<br/><strong>Drop:</strong> ${act.customerName} — ${act.customerAddr}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px;"><strong>Drop:</strong> ${act.customerName} — ${act.customerAddr}</div>
             <div style="display:flex;gap:8px;margin-top:10px;"><a href="tel:${act.customerPhone}" class="btn btn-sm" style="flex:1;">Call Customer</a><a href="https://maps.google.com/?q=${encodeURIComponent(act.customerAddr + ', Agartala')}" target="_blank" class="btn btn-sm" style="flex:1;">Open Maps</a></div>
             ${act.status === "rider_assigned"
-              ? `<button class="btn btn-gold btn-full" style="margin-top:12px;" onclick="setOrderStatus('${act.id}','picked_up')">Confirm Pickup & Invoice</button>`
+              ? `<button class="btn btn-gold btn-full" style="margin-top:12px;" onclick="setOrderStatus('${act.id}','picked_up')">Confirm Pickup</button>`
               : (!act.idCheckedAtDoor
                 ? `<div style="margin-top:12px;padding:12px;background:rgba(255,208,0,0.08);border:1px solid rgba(255,208,0,0.35);border-radius:10px;font-size:12px;"><strong>Step 1: Doorstep ID Check</strong><br/>Verify original <strong>${act.idType}</strong> (Age 21+).</div><button class="btn btn-gold btn-full" style="margin-top:10px;" onclick="markIdVerified('${act.id}')">Mark 21+ ID Verified</button>`
                 : `<div style="margin-top:12px;padding:10px;background:var(--green-bg);border:1px solid var(--green);border-radius:10px;font-size:12px;color:var(--green);font-weight:700;">✓ 21+ ID Verified — Step 2: Enter OTP</div><input id="rdOtpIn" type="tel" inputmode="numeric" maxlength="4" placeholder="Enter 4-Digit OTP" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin-top:8px;font-weight:800;letter-spacing:3px;background:var(--bg-2);color:#FFF;" /><button class="btn btn-gold btn-full" style="margin-top:10px;" onclick="completeDelivery('${act.id}')">Verify OTP & Deliver</button>`)}`;
         } else { rdActiveWrap.style.display = "none"; rdActiveBox.innerHTML = ""; }
       }
       if (!isOnline) { rdAvailList.innerHTML = `<div style="font-size:12px;color:var(--red);">You are Offline.</div>`; return; }
-      const avail = state.orders.filter(o => o.status === "searching_rider").map(o => { const sh = state.shops.find(x => x.id === o.shopId) || { lat: 23.83, lng: 91.28 }; const d = distKm(r.lat, r.lng, sh.lat, sh.lng); return { o, d, isClosest: d === Math.min(...state.riders.map(x => distKm(x.lat, x.lng, sh.lat, sh.lng))) }; }).sort((a, b) => a.d - b.d);
-      rdAvailList.innerHTML = avail.map(({ o, d, isClosest }) => `<div class="order-item" style="${isClosest ? "border-color:var(--accent);" : ""}"><div style="display:flex;justify-content:space-between;"><strong>${o.shopName}</strong><span class="badge ${isClosest ? "ok" : ""}">${d} km ${isClosest ? "• CLOSEST" : ""}</span></div><div style="font-size:12px;color:var(--muted);margin:4px 0;">${o.id} • Earn ₹${r.payout} • ${o.customerAddr}</div><button class="btn btn-gold btn-sm btn-full" style="margin-top:8px;" ${act ? "disabled" : ""} onclick="claimOrder('${o.id}')">Accept Delivery</button></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No pickups right now.</div>`;
+      const avail = state.orders.filter(o => o.status === "searching_rider");
+      rdAvailList.innerHTML = avail.map(o => `<div class="order-item" style="border-color:var(--accent);"><div style="display:flex;justify-content:space-between;"><strong>${o.id} • ₹${o.total} COD</strong><span class="badge ok">Earn ₹${r.payout}</span></div><div style="font-size:12px;color:var(--muted);margin:4px 0;">Drop: ${o.customerAddr}</div><button class="btn btn-gold btn-sm btn-full" style="margin-top:8px;" ${act ? "disabled" : ""} onclick="claimOrder('${o.id}')">Accept Delivery</button></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No pickups right now.</div>`;
     }
     async function toggleRiderDuty() { const r = state.riders.find(x => x.id === activeRiderSession); if (!r) return; r.online = r.online === false ? true : false; await saveState(); }
     async function updateRiderZone(z) { const r = state.riders.find(x => x.id === activeRiderSession); if (!r) return; r.zone = z; if (ZONE_COORDS[z]) { r.lat = ZONE_COORDS[z][0]; r.lng = ZONE_COORDS[z][1]; } await saveState(); toast(`Zone: ${z}`); }
@@ -1349,7 +1280,7 @@
     async function markIdVerified(id) { const o = state.orders.find(x => x.id === id); if (!o) return; o.idCheckedAtDoor = true; await saveState(); }
     async function completeDelivery(id) { const o = state.orders.find(x => x.id === id); if (!o || !o.idCheckedAtDoor) return toast("Verify ID first."); if (document.getElementById("rdOtpIn").value.trim() !== o.otp) return toast("Invalid OTP."); o.status = "delivered"; await saveState(); toast("Delivered!"); }
 
-    function populateAdminSettings(force) { if (!force && document.activeElement && document.activeElement.closest("#atab-settings")) return; const s = state.settings; setEta.value = s.eta; setAccent.value = s.accentColor || "#FFD000"; setDryMsg.value = s.dryDayMsg || DEFAULT_STATE.settings.dryDayMsg; setRainOn.checked = s.rainOn; setRainAmt.value = s.rainAmt; setNightOn.checked = s.nightOn; setNightAmt.value = s.nightAmt; setCustomOn.checked = s.customOn; setCustomLbl.value = s.customLbl; setCustomAmt.value = s.customAmt; setMaxCod.value = s.maxCodLimit; setMaxOnline.value = s.maxOnlineLimit; setDelFee.value = s.deliveryFee; setPlatFee.value = s.platformFee; setCups.value = s.cupsPrice; setChakna.value = s.chaknaPrice; setSupPhone.value = s.supportPhone; setSupEmail.value = s.supportEmail; setStorePin.value = s.storePin; setRiderPin.value = s.riderPin; setAdminPin.value = s.adminPin; setFbUrl.value = getFbUrl(); }
+    function populateAdminSettings(force) { if (!force && document.activeElement && document.activeElement.closest("#atab-settings")) return; const s = state.settings; setEta.value = s.eta; setAccent.value = s.accentColor || "#FFD000"; setDryMsg.value = s.dryDayMsg || DEFAULT_STATE.settings.dryDayMsg; setRzpKey.value = s.rzpKey || ""; setRainOn.checked = s.rainOn; setRainAmt.value = s.rainAmt; setNightOn.checked = s.nightOn; setNightAmt.value = s.nightAmt; setCustomOn.checked = s.customOn; setCustomLbl.value = s.customLbl; setCustomAmt.value = s.customAmt; setMaxCod.value = s.maxCodLimit; setMaxOnline.value = s.maxOnlineLimit; setDelFee.value = s.deliveryFee; setPlatFee.value = s.platformFee; setCups.value = s.cupsPrice; setChakna.value = s.chaknaPrice; setSupPhone.value = s.supportPhone; setSupEmail.value = s.supportEmail; setStorePin.value = s.storePin; setRiderPin.value = s.riderPin; setAdminPin.value = s.adminPin; setFbUrl.value = getFbUrl(); }
     function populateAdminPolicies(force) { if (!force && document.activeElement && document.activeElement.closest("#atab-policies")) return; polReturn.value = state.policies.returnPolicy; polRefund.value = state.policies.refundPolicy; polTerms.value = state.policies.termsPolicy; }
     function openEditCustModal(phone) { const c = state.customers.find(x => x.phone === phone); if (!c) return; ecOrigPhone.value = c.phone; ecUserId.value = c.userId; ecName.value = c.name; ecPhone.value = c.phone; ecDob.value = c.dob; ecAddr.value = c.addr; ecIdType.value = c.idType; ecStatus.value = c.status || "active"; editCustModal.style.display = "flex"; }
     async function saveAdminCustEdit() { const c = state.customers.find(x => x.phone === ecOrigPhone.value); if (!c) return; c.name = ecName.value.trim(); c.phone = ecPhone.value.trim(); c.dob = ecDob.value; c.addr = ecAddr.value.trim(); c.idType = ecIdType.value; c.status = ecStatus.value; closeModal("editCustModal"); await saveState(); toast("Updated!"); }
@@ -1359,16 +1290,13 @@
       adminAuth.style.display = activeAdminSession ? "none" : "flex"; adminApp.style.display = activeAdminSession ? "block" : "none";
       if (!activeAdminSession) return;
       const s = state.settings; adminDryBtn.textContent = s.dryDay ? "Dry Day: ON" : "Dry Day: OFF"; adminDryBtn.className = s.dryDay ? "btn btn-sm btn-red" : "btn btn-sm";
-      admOrdersList.innerHTML = state.orders.map(o => `<div class="order-item"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><strong>${o.id} • ${o.shopName} • ₹${o.total}</strong><div style="display:flex;gap:6px;"><button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button><select onchange="setOrderStatus('${o.id}', this.value)" style="padding:5px 8px;border-radius:7px;border:1px solid var(--line);font-size:11px;font-weight:700;background:var(--card);color:#FFF;">${["pending","searching_rider","rider_assigned","picked_up","delivered","rejected","cancelled"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st.replace("_"," ").toUpperCase()}</option>`).join("")}</select></div></div><div style="font-size:12px;color:var(--muted);margin-top:4px;">${o.customerName} (${o.customerPhone}) • OTP: <strong style="color:#FFF;">${o.otp}</strong> ${o.riderRating ? `• Rider Rated ${o.riderRating}★` : ""}</div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No orders yet.</div>`;
+      admOrdersList.innerHTML = state.orders.map(o => `<div class="order-item"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><strong>${o.id} • ₹${o.total}</strong><div style="display:flex;gap:6px;"><button class="btn btn-sm" onclick="openInvoiceModal('${o.id}')">A4 Bill</button><select onchange="setOrderStatus('${o.id}', this.value)" style="padding:5px 8px;border-radius:7px;border:1px solid var(--line);font-size:11px;font-weight:700;background:var(--card);color:#FFF;">${["pending","searching_rider","rider_assigned","picked_up","delivered","rejected","cancelled"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st.replace("_"," ").toUpperCase()}</option>`).join("")}</select></div></div><div style="font-size:12px;color:var(--muted);margin-top:4px;">${o.customerName} (${o.customerPhone}) • OTP: <strong style="color:#FFF;">${o.otp}</strong> ${o.riderRating ? `• Rider ${o.riderRating}★` : ""}</div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No orders yet.</div>`;
       const cq = (document.getElementById("admCustSearch")?.value || "").trim().toLowerCase();
       const filteredCusts = state.customers.filter(c => !cq || `${c.userId} ${c.name} ${c.phone} ${c.addr} ${c.status}`.toLowerCase().includes(cq));
       admCustCount.textContent = `${filteredCusts.length} Users`;
       admCustomersList.innerHTML = filteredCusts.map(c => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div><strong>${c.name}</strong> <span class="badge ok">${c.userId}</span> <span class="badge ${c.status === "active" ? "grn" : "err"}">${(c.status || "active").toUpperCase()}</span><div style="font-size:11px;color:var(--muted);margin-top:2px;">${c.phone} • Wallet: ₹${getCustomerWallet(c.phone)} • ${c.addr}</div></div><div style="display:flex;gap:6px;"><button class="btn btn-sm" onclick="openEditCustModal('${c.phone}')">Edit</button><select onchange="setCustomerStatus('${c.phone}', this.value)" style="padding:5px 7px;border-radius:7px;border:1px solid var(--line);font-size:11px;font-weight:700;background:var(--card);color:#FFF;">${["active","restricted","suspended","disabled","blocked"].map(st => `<option value="${st}" ${(c.status || "active") === st ? "selected" : ""}>${st.toUpperCase()}</option>`).join("")}</select></div></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No customers found.</div>`;
       admCouponsList.innerHTML = state.coupons.map(c => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${c.code}</strong> <span class="badge ok">${c.type === "pct" ? c.val + "% OFF" : "₹" + c.val + " OFF"}</span></div><div style="display:flex;gap:6px;"><button class="btn btn-sm ${c.active ? "btn-gold" : ""}" onclick="toggleGlobalCoupon('${c.id}')">${c.active ? "ON" : "OFF"}</button><button class="btn btn-sm btn-red" onclick="deleteGlobalCoupon('${c.id}')">Del</button></div></div>`).join("");
       admCreditsList.innerHTML = state.creditNotes.map(c => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${c.id}</strong> • ${c.phone}<div style="font-size:11px;color:var(--muted);">${c.reason}</div></div><span class="badge ${c.amt >= 0 ? "ok" : "err"}">${c.amt >= 0 ? "+₹" + c.amt : "-₹" + Math.abs(c.amt)}</span></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No credit notes.</div>`;
-      const curF = admStockFilter.value || "all"; admStockFilter.innerHTML = `<option value="all">All Stores</option>` + state.shops.map(sh => `<option value="${sh.id}">${sh.name}</option>`).join(""); admStockFilter.value = curF; npShop.innerHTML = state.shops.map(sh => `<option value="${sh.id}">${sh.name}</option>`).join("");
-      admProdList.innerHTML = (curF === "all" ? state.catalog : state.catalog.filter(p => p.shopId === curF)).map(p => `<div class="order-item"><div style="display:flex;justify-content:space-between;"><div><strong>${p.name}</strong> <span class="badge">${p.cat}</span></div><button class="btn btn-sm btn-red" onclick="deleteProduct('${p.id}')">Del</button></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;"><div style="display:flex;align-items:center;gap:6px;font-size:12px;"><span>Stock:</span><button class="btn btn-sm" onclick="adjustStock('${p.id}',-1)">-</button><strong>${p.stock}</strong><button class="btn btn-sm" onclick="adjustStock('${p.id}',1)">+</button></div><button class="btn btn-sm ${p.globalDisabled ? "btn-red" : "btn-green"}" onclick="toggleGlobalStock('${p.name.replace(/'/g,"\\'")}')">${p.globalDisabled ? "OFF" : "ON"}</button></div></div>`).join("");
-      admShopsList.innerHTML = state.shops.map(sh => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${sh.name}</strong><div style="font-size:11px;color:var(--muted);">${sh.area}</div></div><button class="btn btn-sm btn-red" onclick="deleteShop('${sh.id}')">Remove</button></div>`).join("");
       admRidersList.innerHTML = state.riders.map(r => `<div class="order-item" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${r.name}</strong> <span class="badge ok">★ ${getRiderAvgRating(r.name)}</span> <span class="badge ${r.online !== false ? "grn" : "err"}">${r.online !== false ? "ON" : "OFF"}</span></div><button class="btn btn-sm btn-red" onclick="deleteRider('${r.id}')">Remove</button></div>`).join("");
       populateAdminSettings(false); populateAdminPolicies(false);
     }
@@ -1379,18 +1307,12 @@
     async function deleteGlobalCoupon(id) { state.coupons = state.coupons.filter(x => x.id !== id); await saveState(); }
     async function issueCreditNote() { const ident = cnPhone.value.trim(), amt = Number(cnAmt.value); if (!ident || !amt || amt <= 0) return toast("Enter valid details."); const cust = state.customers.find(c => c.phone === ident || (c.userId || "").toUpperCase() === ident.toUpperCase()); state.creditNotes.unshift({ id: "CN-" + Math.floor(1000 + Math.random() * 9000), phone: cust ? cust.phone : ident, orderId: cnOrder.value.trim(), amt, reason: cnReason.value.trim() || "Credit Note", date: new Date().toLocaleDateString() }); cnPhone.value = ""; cnOrder.value = ""; cnAmt.value = ""; cnReason.value = ""; await saveState(); toast(`₹${amt} issued!`); }
     async function savePolicies() { state.policies.returnPolicy = polReturn.value.trim(); state.policies.refundPolicy = polRefund.value.trim(); state.policies.termsPolicy = polTerms.value.trim(); await saveState(); toast("Policies saved."); }
-    async function adjustStock(id, d) { const p = state.catalog.find(x => x.id === id); if (!p) return; p.stock = Math.max(0, p.stock + d); await saveState(); }
-    async function toggleGlobalStock(name) { const items = state.catalog.filter(x => x.name === name); const next = !items[0]?.globalDisabled; items.forEach(x => x.globalDisabled = next); await saveState(); }
     async function toggleDryDay() { state.settings.dryDay = !state.settings.dryDay; await saveState(); }
     async function clearAllOrders() { state.orders = []; await saveState(); toast("Orders cleared."); }
-    async function addShop() { if (!nsName.value.trim()) return; state.shops.push({ id: "shop_" + Date.now(), name: nsName.value.trim(), area: nsArea.value.trim(), license: nsLic.value.trim() || "TR/EX/WT", open: true, lat: Number(nsLat.value) || 23.832, lng: Number(nsLng.value) || 91.286 }); nsName.value = ""; nsArea.value = ""; nsLic.value = ""; await saveState(); }
-    async function deleteShop(id) { state.shops = state.shops.filter(x => x.id !== id); state.catalog = state.catalog.filter(x => x.shopId !== id); await saveState(); }
-    async function addProduct() { if (!npName.value.trim() || !npPrice.value) return; state.catalog.push({ id: "p_" + Date.now(), shopId: npShop.value, cat: npCat.value, name: npName.value.trim(), size: npSize.value.trim() || "750 ml", ml: Number(npMl.value) || 0, price: Number(npPrice.value), mrp: Number(npMrp.value) || Number(npPrice.value), stock: Number(npStock.value) || 10, globalDisabled: false }); npName.value = ""; npPrice.value = ""; npMrp.value = ""; await saveState(); }
-    async function deleteProduct(id) { state.catalog = state.catalog.filter(x => x.id !== id); await saveState(); }
     async function addRider() { if (!nrName.value.trim()) return; state.riders.push({ id: "r_" + Date.now(), name: nrName.value.trim(), bike: nrBike.value.trim(), zone: nrZone.value.trim() || "Agartala", payout: Number(nrPay.value) || 40, online: true, lat: Number(nrLat.value) || 23.834, lng: 91.284 }); nrName.value = ""; nrBike.value = ""; nrZone.value = ""; await saveState(); }
     async function deleteRider(id) { state.riders = state.riders.filter(x => x.id !== id); await saveState(); }
     async function saveSettings() {
-      const s = state.settings; s.eta = setEta.value.trim() || "18 MINS"; s.accentColor = setAccent.value || "#FFD000"; s.dryDayMsg = setDryMsg.value.trim();
+      const s = state.settings; s.eta = setEta.value.trim() || "18 MINS"; s.accentColor = setAccent.value || "#FFD000"; s.dryDayMsg = setDryMsg.value.trim(); s.rzpKey = setRzpKey.value.trim();
       s.rainOn = setRainOn.checked; s.rainAmt = Number(setRainAmt.value) || 0; s.nightOn = setNightOn.checked; s.nightAmt = Number(setNightAmt.value) || 0;
       s.customOn = setCustomOn.checked; s.customLbl = setCustomLbl.value.trim(); s.customAmt = Number(setCustomAmt.value) || 0;
       s.maxCodLimit = Number(setMaxCod.value) || 1000; s.maxOnlineLimit = Number(setMaxOnline.value) || 5000; s.deliveryFee = Number(setDelFee.value) || 0; s.platformFee = Number(setPlatFee.value) || 0;
@@ -1398,7 +1320,7 @@
       s.storePin = setStorePin.value.trim() || "1234"; s.riderPin = setRiderPin.value.trim() || "1111"; s.adminPin = setAdminPin.value.trim() || "9999";
       localStorage.setItem(FB_KEY, setFbUrl.value.trim().replace(/\/$/, "")); await saveState(); toast("Saved & synced!");
     }
-    async function resetDemoData() { state = structuredClone(DEFAULT_STATE); cart = {}; await saveState(); toast("Reset to Tripppp! defaults."); }
+    async function resetDemoData() { state = structuredClone(DEFAULT_STATE); cart = {}; await saveState(); toast("Reset to solo defaults."); }
 
     function renderEverything() { renderCustomer(); if (cartModal.style.display === "flex") renderCartModal(); renderStore(); renderRider(); renderAdmin(); }
     window.addEventListener("hashchange", routeView);
